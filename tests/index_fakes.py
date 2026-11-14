@@ -54,11 +54,11 @@ class VectorStoreFake:
             if bucket[key]["metadata"]["document_id"] == document_id:
                 del bucket[key]
 
-    def query(self, profile, vector, source_keys, limit, *, collection=None):
+    def query(self, profile, vector, source_keys, limit, *, collection=None, candidate_ids=None):
         if self.fail_query:
             raise RuntimeError("filter failed")
         rows = [r for r in self.collections.get(collection or profile["fingerprint"], {}).values()
-                if r["metadata"]["source_key"] in source_keys]
+                if r["metadata"]["source_key"] in source_keys and (candidate_ids is None or r["id"] in candidate_ids)]
         scored = sorted((cosine_distance(vector, r["embedding"]), r["id"]) for r in rows)
         chosen = scored[:limit]
         return [key for _, key in chosen], {key: distance for distance, key in chosen}

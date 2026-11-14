@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "semantic_acceptance": "not_reviewed",
+  "partition": "all",
+  "work_directory": "C:\\Users\\23657\\AppData\\Local\\Temp\\insur-batch10-real-v8fb8tcd",
+  "dataset_sha256": "7ee45cd316820d9fe41d8e9301f4667f7018fbf0cfd888681393fac5212bb2e3",
+  "generation_model": "openai/gpt-oss-120b",
+  "threshold": 0.32,
+  "documents": {},
+  "cases": [],
+  "real_local_embedding": false,
+  "real_generation_api": false,
+  "failure": "PDFQualityError",
+  "failure_code": "unreadable_pages",
+  "failure_pages": [
+    1,
+    5,
+    6,
+    7
+  ],
+  "process_peak_rss_bytes": 193191936
+}

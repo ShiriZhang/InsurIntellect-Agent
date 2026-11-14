@@ -48,10 +48,33 @@ def test_startup_and_history_compatibility_entry_points(tmp_path, monkeypatch):
         await database.init_db()
         await database.init_db()
         async with async_sessionmaker(engine)() as db:
+            assert (await db.execute(text("PRAGMA journal_mode"))).scalar_one() == "wal"
             await ensure_query_history_columns(db)
             assert (await db.execute(text("SELECT count(*) FROM schema_migrations"))).scalar() == 3
         await engine.dispose()
     asyncio.run(scenario())
+
+
+def test_database_backup_includes_recent_commits_in_wal(tmp_path, monkeypatch):
+    from contextlib import closing
+    import sqlite3
+    from pathlib import Path
+    from app.api.endpoints import admin
+
+    source = tmp_path / 'active.db'
+    monkeypatch.setattr(admin.settings, 'DATABASE_URL', f'sqlite:///{source.as_posix()}')
+    monkeypatch.setattr(admin.settings, 'DATA_DIR', str(tmp_path))
+    with closing(sqlite3.connect(source)) as active:
+        assert active.execute('PRAGMA journal_mode=WAL').fetchone() == ('wal',)
+        active.execute('CREATE TABLE history (answer TEXT)')
+        active.commit()
+        active.execute('PRAGMA wal_checkpoint(TRUNCATE)').fetchone()
+        active.execute('INSERT INTO history VALUES (?)', ('recent answer',))
+        active.commit()
+        result = asyncio.run(admin.create_system_backup(include_documents=False))
+        assert result['components'][0]['status'] == 'success'
+        with closing(sqlite3.connect(Path(result['backup_path']) / 'database.db')) as restored:
+            assert restored.execute('SELECT answer FROM history').fetchone() == ('recent answer',)
 
 
 def test_unknown_history_excluded_from_followups(tmp_path):

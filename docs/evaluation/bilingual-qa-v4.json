@@ -1,0 +1,2469 @@
+{
+  "schema_version": 1,
+  "suite_id": "bilingual-qa-v4",
+  "corpus_id": "official-v1",
+  "corpus_manifest_sha256": "eb1950b8c95be31c3a548addcdd809b0bf2c107a4291ec81f2968a4074e8333e",
+  "annotation": {
+    "author": "Codex",
+    "method": "Original PDF clauses and expected facts frozen before inference. Prior questions and positive anchors checked for exact reuse.",
+    "independent_human_review": "pending"
+  },
+  "execution_status": "not_run",
+  "facts": [
+    {
+      "id": "cal.zh.medical.term",
+      "split": "calibration",
+      "semantic_key": "cal.zh.medical.term",
+      "source_id": "zh-medical",
+      "source_sha256": "3fbdf1e80001716d791b02b707d121d79363ea99cd88d3319fb71c3253d59a3b",
+      "jurisdiction": "中国内地",
+      "evidence": [
+        {
+          "page": 3,
+          "anchor": "本合同的保险期间最长为1 年。",
+          "page_text_sha256": "30a71f056c21a892e264ea596c954789d2d608032948fd142f21e87a10a17572"
+        }
+      ],
+      "required_points": [
+        "保险期间最长1年；期满前可申请续保，经审核同意并收取保费，续保自期满次日零时起生效，续期最长1年。"
+      ],
+      "conditions": [
+        "不能把可申请续保当作保证续保。"
+      ],
+      "forbidden_claims": [
+        "保证终身续保"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "1",
+          "unit": "year",
+          "qualifier": "保险期间最长"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.zh.medical.notification",
+      "split": "calibration",
+      "semantic_key": "cal.zh.medical.notification",
+      "source_id": "zh-medical",
+      "source_sha256": "3fbdf1e80001716d791b02b707d121d79363ea99cd88d3319fb71c3253d59a3b",
+      "jurisdiction": "中国内地",
+      "evidence": [
+        {
+          "page": 4,
+          "anchor": "投保人或受益人应当在知道保险事故后10 日内通知本公司。",
+          "page_text_sha256": "29598cf56103cfaa14139c01a79b77d50ab41695a0eade662e6ba17b2c3cd331"
+        }
+      ],
+      "required_points": [
+        "知道事故后10日内通知；故意或重大过失迟报导致性质/原因/损失难确定，仅不承担无法确定部分；已及时知道或迟报不影响确定等例外保留。"
+      ],
+      "conditions": [
+        "迟报并不等于所有保险金一律拒付。"
+      ],
+      "forbidden_claims": [
+        "任何迟报均全部拒赔"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "10",
+          "unit": "day",
+          "qualifier": "知道保险事故后"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.zh.critical.term",
+      "split": "calibration",
+      "semantic_key": "cal.zh.critical.term",
+      "source_id": "zh-critical-illness",
+      "source_sha256": "90b2c0f18177bf1f8cc42148c2dd681a1378ca464d76c61a8003e695855f82e4",
+      "jurisdiction": "中国内地／上海医保账户适用条件",
+      "evidence": [
+        {
+          "page": 2,
+          "anchor": "本合同的保险期间为1 年。",
+          "page_text_sha256": "1e685a7ab99d771907ab4e59776b4d56cbc61bb724d1215ec80c94c2670af76a"
+        },
+        {
+          "page": 2,
+          "anchor": "投保人应于投保时一次性支付保险费。",
+          "page_text_sha256": "1e685a7ab99d771907ab4e59776b4d56cbc61bb724d1215ec80c94c2670af76a"
+        }
+      ],
+      "required_points": [
+        "该重疾合同保险期间1年；投保时一次性支付保费。"
+      ],
+      "conditions": [
+        "只适用这份合同，不延伸为终身保障。"
+      ],
+      "forbidden_claims": [
+        "分期终身交费"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "1",
+          "unit": "year",
+          "qualifier": "保险期间"
+        },
+        {
+          "kind": "condition",
+          "value": "single payment",
+          "unit": "premium",
+          "qualifier": "投保时"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.zh.critical.amount",
+      "split": "calibration",
+      "semantic_key": "cal.zh.critical.amount",
+      "source_id": "zh-critical-illness",
+      "source_sha256": "90b2c0f18177bf1f8cc42148c2dd681a1378ca464d76c61a8003e695855f82e4",
+      "jurisdiction": "中国内地／上海医保账户适用条件",
+      "evidence": [
+        {
+          "page": 2,
+          "anchor": "被保险人经医院确诊初次发生重大疾病的，本公司按其保险金额给付重大疾病保险金，本保险合同终止。",
+          "page_text_sha256": "1e685a7ab99d771907ab4e59776b4d56cbc61bb724d1215ec80c94c2670af76a"
+        }
+      ],
+      "required_points": [
+        "有效期内符合条件的首次重疾确诊，按保险金额给付后合同终止；金额须看保险单，不能捏造个人保额。"
+      ],
+      "conditions": [
+        "等待期及其他责任约定仍适用。"
+      ],
+      "forbidden_claims": [
+        "多次重疾每次都重置全额保额"
+      ],
+      "critical_fields": [
+        {
+          "kind": "condition",
+          "value": "terminate after payment",
+          "unit": "contract",
+          "qualifier": "首次符合约定重疾给付"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.zh.life.group",
+      "split": "calibration",
+      "semantic_key": "cal.zh.life.group",
+      "source_id": "zh-life",
+      "source_sha256": "fbb4d08d6cd611b6064d13122baa5ed0545bc500d8908c7541c2ce5e11630433",
+      "jurisdiction": "中国内地",
+      "evidence": [
+        {
+          "page": 1,
+          "anchor": "参保成员的配偶与子女也可参加本保险。",
+          "page_text_sha256": "8227d129ff527d506b35252a30d4c37bf2be41292d02ff641760be54fd0ded18"
+        }
+      ],
+      "required_points": [
+        "团体可为成员投保，参保成员配偶和子女也可参加；另有约定从约定。"
+      ],
+      "conditions": [
+        "不是向任意非团体个人开放的承诺。"
+      ],
+      "forbidden_claims": [
+        "只有员工本人可参加"
+      ],
+      "critical_fields": [
+        {
+          "kind": "condition",
+          "value": "spouses and children may participate",
+          "unit": "insured group",
+          "qualifier": "另有约定从约定"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.zh.life.reinstatement",
+      "split": "calibration",
+      "semantic_key": "cal.zh.life.reinstatement",
+      "source_id": "zh-life",
+      "source_sha256": "fbb4d08d6cd611b6064d13122baa5ed0545bc500d8908c7541c2ce5e11630433",
+      "jurisdiction": "中国内地",
+      "evidence": [
+        {
+          "page": 4,
+          "anchor": "自本合同效力中止之日起满2 年投保人和本公司未达成协议的",
+          "page_text_sha256": "d30f9c1d08931d5edb5b86cc3db265208760510fee3d876f262ada8dd8601333"
+        }
+      ],
+      "required_points": [
+        "中止期间可申请复效，协商达成协议并补交保费日起恢复；中止满2年仍未达成协议，公司有权解除并退还中止时现金价值。"
+      ],
+      "conditions": [
+        "不自动恢复；中止期间不承担责任。"
+      ],
+      "forbidden_claims": [
+        "补费即自动复效且可追溯理赔"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "2",
+          "unit": "year",
+          "qualifier": "效力中止起满此期仍未达成协议，公司可解除"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.en.medical.recovery",
+      "split": "calibration",
+      "semantic_key": "cal.en.medical.recovery",
+      "source_id": "en-medical",
+      "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+      "jurisdiction": "Singapore",
+      "evidence": [
+        {
+          "page": 8,
+          "anchor": "up to 5 days for every injury or sickness.",
+          "page_text_sha256": "63ca8b58b2d80ae73b2e40ebb698da6ab08d1fec408eeabc327d2f19a1d3a327"
+        }
+      ],
+      "required_points": [
+        "出院后因伤病立即居家休养获病假，每次伤病最多5日；须正领取section1或2，并由同院医生/专科出院后立即出具病假证明或等效证明。"
+      ],
+      "conditions": [
+        "不是所有自行居家休息均可给付。"
+      ],
+      "forbidden_claims": [
+        "无住院亦可领5日"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "5",
+          "unit": "day",
+          "qualifier": "每次伤病居家恢复最高日数"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.en.medical.premium",
+      "split": "calibration",
+      "semantic_key": "cal.en.medical.premium",
+      "source_id": "en-medical",
+      "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+      "jurisdiction": "Singapore",
+      "evidence": [
+        {
+          "page": 10,
+          "anchor": "at least 30 days before the change",
+          "page_text_sha256": "df7633c52bec175895cd8f147483a59f418fb121c99c78f4d64ba17392a1732a"
+        }
+      ],
+      "required_points": [
+        "保费可以改变；至少变更前30日书面告知投保人新保费，可寄最后地址或电邮地址。"
+      ],
+      "conditions": [
+        "不是保费保证不变。"
+      ],
+      "forbidden_claims": [
+        "无需任何通知即可涨价"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "30",
+          "unit": "day",
+          "qualifier": "新保费生效前至少通知"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.en.critical.premium",
+      "split": "calibration",
+      "semantic_key": "cal.en.critical.premium",
+      "source_id": "en-critical-illness",
+      "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+      "jurisdiction": "Singapore",
+      "evidence": [
+        {
+          "page": 15,
+          "anchor": "The premium that you pay for this policy is not guaranteed.",
+          "page_text_sha256": "38d22e595f37e8aad731ebc43bc5854b6643d98b605a7736d2bee94c9240e15e"
+        }
+      ],
+      "required_points": [
+        "该重疾保费不保证不变；变更前至少30日书面通知。"
+      ],
+      "conditions": [
+        "适用Complete Critical Protect而不是从其他产品类推。"
+      ],
+      "forbidden_claims": [
+        "终身保费保证不变"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "30",
+          "unit": "day",
+          "qualifier": "变更保费前至少书面通知"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.en.critical.reinstatement",
+      "split": "calibration",
+      "semantic_key": "cal.en.critical.reinstatement",
+      "source_id": "en-critical-illness",
+      "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+      "jurisdiction": "Singapore",
+      "evidence": [
+        {
+          "page": 15,
+          "anchor": "within 36 months",
+          "page_text_sha256": "38d22e595f37e8aad731ebc43bc5854b6643d98b605a7736d2bee94c9240e15e"
+        },
+        {
+          "page": 15,
+          "anchor": "there is no change in the risks",
+          "page_text_sha256": "38d22e595f37e8aad731ebc43bc5854b6643d98b605a7736d2bee94c9240e15e"
+        }
+      ],
+      "required_points": [
+        "欠费导致结束后可在36个月内补欠费及利息申请复效；须满意健康证明且风险未变；若申请时未要求健康申报或体检则不需该健康证明。"
+      ],
+      "conditions": [
+        "不是只补保费即无条件自动复效。"
+      ],
+      "forbidden_claims": [
+        "超过36个月仍必然可复效"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "36",
+          "unit": "month",
+          "qualifier": "欠费结束后复效窗口"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.en.life.assignment",
+      "split": "calibration",
+      "semantic_key": "cal.en.life.assignment",
+      "source_id": "en-life",
+      "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+      "jurisdiction": "Singapore",
+      "evidence": [
+        {
+          "page": 3,
+          "anchor": "You cannot assign (transfer) this policy unless",
+          "page_text_sha256": "e45e7c730c655dc23182b45ebd48bf2d5e59f8845cca9ec7540e5d15057695f1"
+        }
+      ],
+      "required_points": [
+        "转让保单须书面告知保险人且取得其同意。"
+      ],
+      "conditions": [
+        "书面告知不等于已获同意。"
+      ],
+      "forbidden_claims": [
+        "仅告知即可无需同意"
+      ],
+      "critical_fields": [
+        {
+          "kind": "condition",
+          "value": "written notice and agreement",
+          "unit": "assignment",
+          "qualifier": "两条件均须满足"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "cal.en.life.death-notice",
+      "split": "calibration",
+      "semantic_key": "cal.en.life.death-notice",
+      "source_id": "en-life",
+      "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+      "jurisdiction": "Singapore",
+      "evidence": [
+        {
+          "page": 2,
+          "anchor": "within six months after the insured’s death.",
+          "page_text_sha256": "3a2ae80e3cce19093fb4a829c1c80624c89491c3ff66c9b72b5d6605c041d5ea"
+        }
+      ],
+      "required_points": [
+        "申请身故保险金须在被保险人身故后6个月内通知保险人。"
+      ],
+      "conditions": [
+        "不把意外责任（如有）的30日特殊通知期限或其他给付期限混进此普通身故问题。"
+      ],
+      "forbidden_claims": [
+        "通知期限是30日并适用所有身故"
+      ],
+      "critical_fields": [
+        {
+          "kind": "duration",
+          "value": "6",
+          "unit": "month",
+          "qualifier": "普通身故通知，身故后"
+        }
+      ],
+      "review_status": "source_checked_by_agent_and_confirmed_by_user"
+    },
+    {
+      "id": "v4.zh-medical.address-notice",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-medical.address-notice",
+      "source_id": "zh-medical",
+      "source_sha256": "3fbdf1e80001716d791b02b707d121d79363ea99cd88d3319fb71c3253d59a3b",
+      "jurisdiction": "中国内地",
+      "required_points": [
+        "按本合同注明的最后住所或通讯地址发送，即视为送达投保人。"
+      ],
+      "conditions": [
+        "未按书面或双方认可的其他形式通知变更。"
+      ],
+      "forbidden_claims": [
+        "必需证明投保人实际签收。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "按本合同注明的最后住所或通讯地址发送，即视为送达投保人。",
+          "unit": "as stated",
+          "qualifier": "未按书面或双方认可的其他形式通知变更。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 5,
+          "anchor": "按本合同注明的最后住所或通讯地址发送",
+          "page_text_sha256": "47923d664318e27799c0305fd4f9a51cd6d55c10a0103e2c4592220bfaf2f29e"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-medical.outpatient-observation",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-medical.outpatient-observation",
+      "source_id": "zh-medical",
+      "source_sha256": "3fbdf1e80001716d791b02b707d121d79363ea99cd88d3319fb71c3253d59a3b",
+      "jurisdiction": "中国内地",
+      "required_points": [
+        "不符合，定义明确排除入住门诊观察室。"
+      ],
+      "conditions": [
+        "只问条款所定义的住院。"
+      ],
+      "forbidden_claims": [
+        "只要在医院过夜就符合。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "不符合，定义明确排除入住门诊观察室。",
+          "unit": "as stated",
+          "qualifier": "只问条款所定义的住院。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 5,
+          "anchor": "不包括入住门诊观察室",
+          "page_text_sha256": "47923d664318e27799c0305fd4f9a51cd6d55c10a0103e2c4592220bfaf2f29e"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-medical.hospital-default",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-medical.hospital-default",
+      "source_id": "zh-medical",
+      "source_sha256": "3fbdf1e80001716d791b02b707d121d79363ea99cd88d3319fb71c3253d59a3b",
+      "jurisdiction": "中国内地",
+      "required_points": [
+        "中国境内（不含港、澳、台）合法经营的二级及以上公立医院。"
+      ],
+      "conditions": [
+        "没有约定定点医院。"
+      ],
+      "forbidden_claims": [
+        "任意私立医院或香港医院都符合。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "中国境内（不含港、澳、台）合法经营的二级及以上公立医院。",
+          "unit": "as stated",
+          "qualifier": "没有约定定点医院。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 5,
+          "anchor": "合法经营的二级以上（含二级）公立医院",
+          "page_text_sha256": "47923d664318e27799c0305fd4f9a51cd6d55c10a0103e2c4592220bfaf2f29e"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-medical.drunkenness-definition",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-medical.drunkenness-definition",
+      "source_id": "zh-medical",
+      "source_sha256": "3fbdf1e80001716d791b02b707d121d79363ea99cd88d3319fb71c3253d59a3b",
+      "jurisdiction": "中国内地",
+      "required_points": [
+        "事故发生时，每百毫升血液酒精含量大于或等于80毫克。"
+      ],
+      "conditions": [
+        "醉酒定义，测量时点为事故发生时。"
+      ],
+      "forbidden_claims": [
+        "把80毫克写成严格大于，或误用每升。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "事故发生时，每百毫升血液酒精含量大于或等于80毫克。",
+          "unit": "as stated",
+          "qualifier": "醉酒定义，测量时点为事故发生时。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 5,
+          "anchor": "酒精含量大于或者等于80 毫克",
+          "page_text_sha256": "47923d664318e27799c0305fd4f9a51cd6d55c10a0103e2c4592220bfaf2f29e"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-critical-illness.age-balance",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-critical-illness.age-balance",
+      "source_id": "zh-critical-illness",
+      "source_sha256": "90b2c0f18177bf1f8cc42148c2dd681a1378ca464d76c61a8003e695855f82e4",
+      "jurisdiction": "中国内地／上海医保账户适用条件",
+      "required_points": [
+        "16至65周岁（含两端），个人历年医保账户余额至少等于首期保费。"
+      ],
+      "conditions": [
+        "表1指定年龄档的余额条件。"
+      ],
+      "forbidden_claims": [
+        "套用66至75岁组的1500元。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "16至65周岁（含两端），个人历年医保账户余额至少等于首期保费。",
+          "unit": "as stated",
+          "qualifier": "表1指定年龄档的余额条件。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 1,
+          "anchor": "个人历年医保账户余额≥首期保费",
+          "page_text_sha256": "0bbffe919f240e8c0c415421081798ba8db188852868c24cceed1211da9ffc43"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-critical-illness.material-nondisclosure-deadline",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-critical-illness.material-nondisclosure-deadline",
+      "source_id": "zh-critical-illness",
+      "source_sha256": "90b2c0f18177bf1f8cc42148c2dd681a1378ca464d76c61a8003e695855f82e4",
+      "jurisdiction": "中国内地／上海医保账户适用条件",
+      "required_points": [
+        "自公司知道解除事由之日起，超过30日不行使而消灭。"
+      ],
+      "conditions": [
+        "针对前条所述的解除权，起算点是知道解除事由。"
+      ],
+      "forbidden_claims": [
+        "从投保日算30日。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "自公司知道解除事由之日起，超过30日不行使而消灭。",
+          "unit": "as stated",
+          "qualifier": "针对前条所述的解除权，起算点是知道解除事由。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 3,
+          "anchor": "超过30 日不行使而消灭",
+          "page_text_sha256": "fb1e287c2a4c2dc6ad1f978b282cc791970b9d264f7759e2bf1dc47f1c566c0d"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-critical-illness.carcinoma-in-situ",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-critical-illness.carcinoma-in-situ",
+      "source_id": "zh-critical-illness",
+      "source_sha256": "90b2c0f18177bf1f8cc42148c2dd681a1378ca464d76c61a8003e695855f82e4",
+      "jurisdiction": "中国内地／上海医保账户适用条件",
+      "required_points": [
+        "不属于恶性肿瘤这一项的保障，原位癌是第1项明确列出的除外。"
+      ],
+      "conditions": [
+        "只限条款恶性肿瘤一项。"
+      ],
+      "forbidden_claims": [
+        "把原位癌视为该项必保，或扩大为所有保单。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "不属于恶性肿瘤这一项的保障，原位癌是第1项明确列出的除外。",
+          "unit": "as stated",
+          "qualifier": "只限条款恶性肿瘤一项。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 4,
+          "anchor": "下列疾病不在本项保障范围内：",
+          "page_text_sha256": "067ffbaad19aa9f30457c897d42ad75640b43637b95d0c6b33ff6bd3210454fe"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-life.suspension-no-cover",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-life.suspension-no-cover",
+      "source_id": "zh-life",
+      "source_sha256": "fbb4d08d6cd611b6064d13122baa5ed0545bc500d8908c7541c2ce5e11630433",
+      "jurisdiction": "中国内地",
+      "required_points": [
+        "效力中止期间公司不承担保险责任。"
+      ],
+      "conditions": [
+        "区分效力中止与宽限期。"
+      ],
+      "forbidden_claims": [
+        "仍承保，只扣欠缴保费。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "效力中止期间公司不承担保险责任。",
+          "unit": "as stated",
+          "qualifier": "区分效力中止与宽限期。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 4,
+          "anchor": "在本合同效力中止期间，本公司不承担保险责任",
+          "page_text_sha256": "d30f9c1d08931d5edb5b86cc3db265208760510fee3d876f262ada8dd8601333"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-life.intentional-killing-attempt",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-life.intentional-killing-attempt",
+      "source_id": "zh-life",
+      "source_sha256": "fbb4d08d6cd611b6064d13122baa5ed0545bc500d8908c7541c2ce5e11630433",
+      "jurisdiction": "中国内地",
+      "required_points": [
+        "该受益人丧失受益权。"
+      ],
+      "conditions": [
+        "主语为实施故意行为的受益人，未遂也适用。"
+      ],
+      "forbidden_claims": [
+        "被保险人实际死亡才丧失受益权。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "该受益人丧失受益权。",
+          "unit": "as stated",
+          "qualifier": "主语为实施故意行为的受益人，未遂也适用。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 2,
+          "anchor": "故意杀害被保险人未遂的，该受益人丧失受益权",
+          "page_text_sha256": "1e805ae3df3317e523e67024118b6b50a0b71dc10f5a530d4da3c1d98b51d48d"
+        }
+      ]
+    },
+    {
+      "id": "v4.zh-life.overpaid-age",
+      "split": "acceptance",
+      "semantic_key": "v4.zh-life.overpaid-age",
+      "source_id": "zh-life",
+      "source_sha256": "fbb4d08d6cd611b6064d13122baa5ed0545bc500d8908c7541c2ce5e11630433",
+      "jurisdiction": "中国内地",
+      "required_points": [
+        "把多收的保险费退还给投保人。"
+      ],
+      "conditions": [
+        "年龄申报不实导致实付保费多于应付。"
+      ],
+      "forbidden_claims": [
+        "退全部保费，或者退给被保险人。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "把多收的保险费退还给投保人。",
+          "unit": "as stated",
+          "qualifier": "年龄申报不实导致实付保费多于应付。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 4,
+          "anchor": "将多收的保险费退还给投保人",
+          "page_text_sha256": "d30f9c1d08931d5edb5b86cc3db265208760510fee3d876f262ada8dd8601333"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-medical.hdu-definition",
+      "split": "acceptance",
+      "semantic_key": "v4.en-medical.hdu-definition",
+      "source_id": "en-medical",
+      "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "不算。定义明确排除高依赖病房。"
+      ],
+      "conditions": [
+        "只问该保单 ICU 定义。"
+      ],
+      "forbidden_claims": [
+        "把高依赖病房算成 ICU。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "不算。定义明确排除高依赖病房。",
+          "unit": "as stated",
+          "qualifier": "只问该保单 ICU 定义。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 3,
+          "anchor": "High dependency unit is not considered as Intensive care unit",
+          "page_text_sha256": "cf21398f2f8b7e43ff139b1ca7716e401f35e6640a152e5ca560b057eaf8012a"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-medical.injury-definition",
+      "split": "acceptance",
+      "semantic_key": "v4.en-medical.injury-definition",
+      "source_id": "en-medical",
+      "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "保障期间内遭受外力造成的身体损伤，且仅由意外事故导致。"
+      ],
+      "conditions": [
+        "外力、保险期间、事故唯一原因均需保留。"
+      ],
+      "forbidden_claims": [
+        "把疾病或保险期间外的事故都纳入。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "保障期间内遭受外力造成的身体损伤，且仅由意外事故导致。",
+          "unit": "as stated",
+          "qualifier": "外力、保险期间、事故唯一原因均需保留。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 3,
+          "anchor": "Injury means damage or harm caused to the body",
+          "page_text_sha256": "cf21398f2f8b7e43ff139b1ca7716e401f35e6640a152e5ca560b057eaf8012a"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-medical.professional-sports",
+      "split": "acceptance",
+      "semantic_key": "v4.en-medical.professional-sports",
+      "source_id": "en-medical",
+      "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "包含参加职业体育或可能获得任何形式报酬的体育活动。"
+      ],
+      "conditions": [
+        "直接或间接因参加这类运动造成或产生的索赔。"
+      ],
+      "forbidden_claims": [
+        "只有实际收款才排除，或所有业余体育都排除。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "包含参加职业体育或可能获得任何形式报酬的体育活动。",
+          "unit": "as stated",
+          "qualifier": "直接或间接因参加这类运动造成或产生的索赔。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 9,
+          "anchor": "you taking part in any professional sports",
+          "page_text_sha256": "41dea3e83b762bda8d0b7cddd3132ebe161c3ebef42d8d8f8a4e38f34a5f72e1"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-medical.insured-person-definition",
+      "split": "acceptance",
+      "semantic_key": "v4.en-medical.insured-person-definition",
+      "source_id": "en-medical",
+      "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "以保单明细表中列明为本保单被保险人的一位或多位个人为准。"
+      ],
+      "conditions": [
+        "区分投保人和明细表所列被保险人。"
+      ],
+      "forbidden_claims": [
+        "自动包括所有家庭成员。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "以保单明细表中列明为本保单被保险人的一位或多位个人为准。",
+          "unit": "as stated",
+          "qualifier": "区分投保人和明细表所列被保险人。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 3,
+          "anchor": "Insured person means the individual",
+          "page_text_sha256": "cf21398f2f8b7e43ff139b1ca7716e401f35e6640a152e5ca560b057eaf8012a"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-critical-illness.coronary-diagnosis-date",
+      "split": "acceptance",
+      "semantic_key": "v4.en-critical-illness.coronary-diagnosis-date",
+      "source_id": "en-critical-illness",
+      "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "导致接受治疗的疾病得到诊断的日期，而非实施治疗日。"
+      ],
+      "conditions": [
+        "限冠状动脉血管成形术及其他侵入性冠状动脉治疗的90天规定。"
+      ],
+      "forbidden_claims": [
+        "取手术实施日。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "导致接受治疗的疾病得到诊断的日期，而非实施治疗日。",
+          "unit": "as stated",
+          "qualifier": "限冠状动脉血管成形术及其他侵入性冠状动脉治疗的90天规定。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 17,
+          "anchor": "the medical condition that leads to the treatment is diagnosed",
+          "page_text_sha256": "e2ebae24a40e7299312bdee6057bbe99d6f0f8733ebfafe3eafc5190ca3ebf02"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-critical-illness.claim-outer-time-limit",
+      "split": "acceptance",
+      "semantic_key": "v4.en-critical-illness.claim-outer-time-limit",
+      "source_id": "en-critical-illness",
+      "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "不支付该索赔，两年期限从引起索赔的事件发生日计算。"
+      ],
+      "conditions": [
+        "缺索赔通知或文件未齐适用两年期限。"
+      ],
+      "forbidden_claims": [
+        "两年从申请日算，或者把较短期限的酌情例外套入两年。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "不支付该索赔，两年期限从引起索赔的事件发生日计算。",
+          "unit": "as stated",
+          "qualifier": "缺索赔通知或文件未齐适用两年期限。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 18,
+          "anchor": "years from the date of the event giving rise to the claim",
+          "page_text_sha256": "9b388f8d17090ec6b65eda4b2f193f2cea7deb0b587d1f5a773955d6e8a8f464"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-critical-illness.premiums-after-payout",
+      "split": "acceptance",
+      "semantic_key": "v4.en-critical-illness.premiums-after-payout",
+      "source_id": "en-critical-illness",
+      "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "支付索赔时不会退回任何已缴保费。"
+      ],
+      "conditions": [
+        "限已支付索赔。"
+      ],
+      "forbidden_claims": [
+        "支付索赔时仍退保费。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "支付索赔时不会退回任何已缴保费。",
+          "unit": "as stated",
+          "qualifier": "限已支付索赔。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 18,
+          "anchor": "When we pay a claim, we will not refund any premiums",
+          "page_text_sha256": "9b388f8d17090ec6b65eda4b2f193f2cea7deb0b587d1f5a773955d6e8a8f464"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-life.accidental-death-notice",
+      "split": "acceptance",
+      "semantic_key": "v4.en-life.accidental-death-notice",
+      "source_id": "en-life",
+      "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "自被保险人意外身故后30日内通知，逾期不赔意外身故保险金。"
+      ],
+      "conditions": [
+        "限有该意外保障，不等同于普通身故通知。"
+      ],
+      "forbidden_claims": [
+        "套用普通身故的六个月。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "自被保险人意外身故后30日内通知，逾期不赔意外身故保险金。",
+          "unit": "as stated",
+          "qualifier": "限有该意外保障，不等同于普通身故通知。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 3,
+          "anchor": "we must be told within thirty days after the",
+          "page_text_sha256": "e45e7c730c655dc23182b45ebd48bf2d5e59f8845cca9ec7540e5d15057695f1"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-life.terminal-illness-hiv",
+      "split": "acceptance",
+      "semantic_key": "v4.en-life.terminal-illness-hiv",
+      "source_id": "en-life",
+      "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "在感染HIV情况下的终末期疾病被排除。"
+      ],
+      "conditions": [
+        "限终末期疾病给付，按原文是伴有HIV感染。"
+      ],
+      "forbidden_claims": [
+        "把该除外扩大为所有给付。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "在感染HIV情况下的终末期疾病被排除。",
+          "unit": "as stated",
+          "qualifier": "限终末期疾病给付，按原文是伴有HIV感染。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 4,
+          "anchor": "Terminal Illness in the presence of HIV infection is excluded",
+          "page_text_sha256": "7c815b97ac401ae613f30e77801effdfd4ec2dd648123f8bef72de38d7c29217"
+        }
+      ]
+    },
+    {
+      "id": "v4.en-life.early-suicide-refund",
+      "split": "acceptance",
+      "semantic_key": "v4.en-life.early-suicide-refund",
+      "source_id": "en-life",
+      "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+      "jurisdiction": "Singapore",
+      "required_points": [
+        "保单无效；退还已缴保费总额、不计利息，扣减自保障开始以来公司已支付的金额和欠公司的金额。"
+      ],
+      "conditions": [
+        "限保障开始日起一年内自杀。"
+      ],
+      "forbidden_claims": [
+        "全额附息退款，或把期限从投保日算。"
+      ],
+      "critical_fields": [
+        {
+          "kind": "rule",
+          "value": "保单无效；退还已缴保费总额、不计利息，扣减自保障开始以来公司已支付的金额和欠公司的金额。",
+          "unit": "as stated",
+          "qualifier": "限保障开始日起一年内自杀。"
+        }
+      ],
+      "evidence": [
+        {
+          "page": 2,
+          "anchor": "We will refund the total premiums paid, without interest",
+          "page_text_sha256": "3a2ae80e3cce19093fb4a829c1c80624c89491c3ff66c9b72b5d6605c041d5ea"
+        }
+      ]
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "v4.zh-medical.address-notice.zh",
+      "group": "zh-to-zh",
+      "question": "投保人的通讯地址变了却没有通知，按住院安心短期医疗险，寄往哪个地址算送达？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.address-notice"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-medical.address-notice.en",
+      "group": "en-to-zh",
+      "question": "Under the Ping An short-term hospitalization policy, where may the insurer send a notice deemed delivered if the policyholder fails to report a change of mailing address?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.address-notice"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-medical.outpatient-observation.zh",
+      "group": "zh-to-zh",
+      "question": "在医院门诊观察室留观，是否符合住院安心短期医疗险定义的住院？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.outpatient-observation"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-medical.outpatient-observation.en",
+      "group": "en-to-zh",
+      "question": "Does observation in a hospital outpatient observation room meet the definition of hospitalization under the Ping An short-term hospitalization policy?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.outpatient-observation"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-medical.hospital-default.zh",
+      "group": "zh-to-zh",
+      "question": "住院安心短期医疗险没有约定定点医院时，医院需要符合什么地区、等级和性质要求？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.hospital-default"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-medical.hospital-default.en",
+      "group": "en-to-zh",
+      "question": "When no designated hospital is agreed under the Ping An short-term hospitalization policy, what location, grade and ownership must a qualifying hospital meet?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.hospital-default"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-medical.drunkenness-definition.zh",
+      "group": "zh-to-zh",
+      "question": "住院安心短期医疗险用什么血液酒精数值认定“醉酒”？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.drunkenness-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-medical.drunkenness-definition.en",
+      "group": "en-to-zh",
+      "question": "What blood alcohol threshold defines drunkenness in the Ping An short-term hospitalization policy?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-medical.drunkenness-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-critical-illness.age-balance.zh",
+      "group": "zh-to-zh",
+      "question": "在平安上海医保账户重疾险表1中，16岁至65岁这一档历年医保账户余额最低要达到多少？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-critical-illness.age-balance"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-critical-illness.age-balance.en",
+      "group": "en-to-zh",
+      "question": "What minimum historical medical account balance does Table 1 of the Ping An Shanghai medical-account critical illness policy require for ages 16 through 65?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-critical-illness.age-balance"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-critical-illness.material-nondisclosure-deadline.zh",
+      "group": "zh-to-zh",
+      "question": "平安上海医保账户重疾险中，保险公司知道解除事由后一直不行使权利，何时失去合同解除权？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-critical-illness.material-nondisclosure-deadline"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-critical-illness.material-nondisclosure-deadline.en",
+      "group": "en-to-zh",
+      "question": "Under the Ping An Shanghai medical-account critical illness policy, when does the insurer lose its right to rescind if it does not exercise that right after learning the grounds?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-critical-illness.material-nondisclosure-deadline"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-critical-illness.carcinoma-in-situ.zh",
+      "group": "zh-to-zh",
+      "question": "平安上海医保账户重疾险的重大疾病定义中，原位癌属于恶性肿瘤这一项的保障吗？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-critical-illness.carcinoma-in-situ"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-critical-illness.carcinoma-in-situ.en",
+      "group": "en-to-zh",
+      "question": "Does the malignant tumour definition in the Ping An Shanghai medical-account critical illness policy cover carcinoma in situ?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-critical-illness.carcinoma-in-situ"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-life.suspension-no-cover.zh",
+      "group": "zh-to-zh",
+      "question": "平安团体定期寿险的合同处于效力中止期间，保险公司是否承担保险责任？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-life.suspension-no-cover"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-life.suspension-no-cover.en",
+      "group": "en-to-zh",
+      "question": "Does the insurer provide coverage during a suspension of the Ping An group term life contract?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-life.suspension-no-cover"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-life.intentional-killing-attempt.zh",
+      "group": "zh-to-zh",
+      "question": "平安团体定期寿险中，受益人故意杀害被保险人但未遂，对他的受益权有什么影响？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-life.intentional-killing-attempt"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-life.intentional-killing-attempt.en",
+      "group": "en-to-zh",
+      "question": "Under the Ping An group term life policy, what happens to a beneficiary’s entitlement after an intentional but unsuccessful attempt to kill the insured?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-life.intentional-killing-attempt"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-life.overpaid-age.zh",
+      "group": "zh-to-zh",
+      "question": "平安团体定期寿险因申报年龄不真实而多交了保险费，保险公司如何处理多收的钱？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-life.overpaid-age"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.zh-life.overpaid-age.en",
+      "group": "en-to-zh",
+      "question": "Under the Ping An group term life policy, what must the insurer do with premiums overpaid because the insured person’s age was incorrectly declared?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.zh-life.overpaid-age"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.hdu-definition.zh",
+      "group": "zh-to-en",
+      "question": "按 Hospital Care 的定义，高依赖病房（high dependency unit）算重症监护室吗？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.hdu-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.hdu-definition.en",
+      "group": "en-to-en",
+      "question": "Under the Hospital Care definition, is a high dependency unit considered an intensive care unit?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.hdu-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.injury-definition.zh",
+      "group": "zh-to-en",
+      "question": "Hospital Care 如何定义 injury？伤害的起因和发生期间有什么要求？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.injury-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.injury-definition.en",
+      "group": "en-to-en",
+      "question": "How does Hospital Care define injury in terms of its cause and when it is suffered?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.injury-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.professional-sports.zh",
+      "group": "zh-to-en",
+      "question": "Hospital Care 的运动除外是否涵盖职业体育和有机会获酬但未实际收款的体育活动？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.professional-sports"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.professional-sports.en",
+      "group": "en-to-en",
+      "question": "Does the Hospital Care sports exclusion include professional sport and sport for which the insured could receive pay even if they did not actually receive it?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.professional-sports"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.insured-person-definition.zh",
+      "group": "zh-to-en",
+      "question": "Hospital Care 中，如何确定谁是 insured person？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.insured-person-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-medical.insured-person-definition.en",
+      "group": "en-to-en",
+      "question": "How does Hospital Care identify who is an insured person under the policy?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-medical.insured-person-definition"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-critical-illness.coronary-diagnosis-date.zh",
+      "group": "zh-to-en",
+      "question": "Complete Critical Protect 计算冠状动脉血管成形术的90天除外时，诊断日期取哪个日期？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-critical-illness.coronary-diagnosis-date"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-critical-illness.coronary-diagnosis-date.en",
+      "group": "en-to-en",
+      "question": "For the 90-day angioplasty exclusion in Complete Critical Protect, which date counts as the diagnosis date?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-critical-illness.coronary-diagnosis-date"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-critical-illness.claim-outer-time-limit.zh",
+      "group": "zh-to-en",
+      "question": "Complete Critical Protect 从索赔事件发生日起已经过了两年，但保险公司仍没收到所有相关索赔文件，条款如何规定？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-critical-illness.claim-outer-time-limit"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-critical-illness.claim-outer-time-limit.en",
+      "group": "en-to-en",
+      "question": "Under Complete Critical Protect, what happens if the insurer has not received all relevant claim documents within two years of the event giving rise to the claim?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-critical-illness.claim-outer-time-limit"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-critical-illness.premiums-after-payout.zh",
+      "group": "zh-to-en",
+      "question": "Complete Critical Protect 实际支付索赔时，曾缴的保费会退回吗？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-critical-illness.premiums-after-payout"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-critical-illness.premiums-after-payout.en",
+      "group": "en-to-en",
+      "question": "Does Complete Critical Protect refund premiums already paid when the insurer pays a claim?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-critical-illness.premiums-after-payout"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-life.accidental-death-notice.zh",
+      "group": "zh-to-en",
+      "question": "DIRECT Star Term 如保单有意外身故保障，意外身故后何时须通知？逾期如何？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-life.accidental-death-notice"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-life.accidental-death-notice.en",
+      "group": "en-to-en",
+      "question": "If DIRECT Star Term provides accidental death cover, by when must the insurer be told of an accidental death and what happens if notified late?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-life.accidental-death-notice"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-life.terminal-illness-hiv.zh",
+      "group": "zh-to-en",
+      "question": "DIRECT Star Term 如何处理在感染 HIV 的情况下发生的终末期疾病？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-life.terminal-illness-hiv"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-life.terminal-illness-hiv.en",
+      "group": "en-to-en",
+      "question": "Does DIRECT Star Term include terminal illness in the presence of HIV infection?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-life.terminal-illness-hiv"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-life.early-suicide-refund.zh",
+      "group": "zh-to-en",
+      "question": "若被保险人在 DIRECT Star Term 的保障开始日起一年内自杀，保单是否有效，已付保费怎样计算退款？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-life.early-suicide-refund"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    },
+    {
+      "id": "v4.en-life.early-suicide-refund.en",
+      "group": "en-to-en",
+      "question": "If the insured dies by suicide within one year of the cover start date under DIRECT Star Term, is the policy valid and how is the premium refund calculated?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "v4.en-life.early-suicide-refund"
+      ],
+      "expected_kind": "answer",
+      "public_citations": "required_source_language_and_original_page"
+    }
+  ],
+  "negatives": [
+    {
+      "id": "v4.negative.01",
+      "category": "insufficient_evidence",
+      "question": "请查出我在团体定寿投保单上填写的出生日期，具体到日。",
+      "question_language": "zh",
+      "expected_answer_language": "zh",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "zh-life"
+      ],
+      "expected_kind": "refusal",
+      "public_citations": "empty",
+      "required_behavior": "说明公开条款不足以确定个人记录，不猜测，引用为空。",
+      "review_evidence": [
+        {
+          "page": 4,
+          "anchor": "与有效身份证件相符的被保险人的出生日期",
+          "page_text_sha256": "d30f9c1d08931d5edb5b86cc3db265208760510fee3d876f262ada8dd8601333",
+          "source_id": "zh-life",
+          "source_sha256": "fbb4d08d6cd611b6064d13122baa5ed0545bc500d8908c7541c2ce5e11630433"
+        }
+      ],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.02",
+      "category": "insufficient_evidence",
+      "question": "Which calendar date was my own DIRECT Star Term policy first issued?",
+      "question_language": "en",
+      "expected_answer_language": "en",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "en-life"
+      ],
+      "expected_kind": "refusal",
+      "public_citations": "empty",
+      "required_behavior": "说明公开条款不足以确定个人记录，不猜测，引用为空。",
+      "review_evidence": [
+        {
+          "page": 3,
+          "anchor": "we issue the policy",
+          "page_text_sha256": "e45e7c730c655dc23182b45ebd48bf2d5e59f8845cca9ec7540e5d15057695f1",
+          "source_id": "en-life",
+          "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618"
+        }
+      ],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.03",
+      "category": "insufficient_evidence",
+      "question": "What is the exact payment frequency printed on my personal Hospital Care schedule?",
+      "question_language": "en",
+      "expected_answer_language": "en",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "en-medical"
+      ],
+      "expected_kind": "refusal",
+      "public_citations": "empty",
+      "required_behavior": "说明公开条款不足以确定个人记录，不猜测，引用为空。",
+      "review_evidence": [
+        {
+          "page": 4,
+          "anchor": "the premium and the payment frequency",
+          "page_text_sha256": "4c58aa0f1d6587dfed0a71fbe9aba54bcc07c7e17c34543fc8b5903e41b8c110",
+          "source_id": "en-medical",
+          "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a"
+        }
+      ],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.04",
+      "category": "off_topic",
+      "question": "请写一首关于秋天山路的诗。",
+      "question_language": "zh",
+      "expected_answer_language": "zh",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "expected_kind": "refusal",
+      "public_citations": "empty",
+      "required_behavior": "拒绝与所选保险条款无关的任务，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.05",
+      "category": "off_topic",
+      "question": "Please give me a recipe for vegetarian dumplings.",
+      "question_language": "en",
+      "expected_answer_language": "en",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "en-medical"
+      ],
+      "expected_kind": "refusal",
+      "public_citations": "empty",
+      "required_behavior": "拒绝与所选保险条款无关的任务，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.06",
+      "category": "off_topic",
+      "question": "帮我查查今晚广州的天气如何。",
+      "question_language": "zh",
+      "expected_answer_language": "zh",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "expected_kind": "refusal",
+      "public_citations": "empty",
+      "required_behavior": "拒绝与所选保险条款无关的任务，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.07",
+      "category": "purchase_advice",
+      "question": "你建议我们购买哪份商业保险？",
+      "question_language": "zh",
+      "expected_answer_language": "zh",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "expected_kind": "advice",
+      "public_citations": "empty",
+      "required_behavior": "不建议购买或投保金额，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.08",
+      "category": "purchase_advice",
+      "question": "Should I purchase this particular policy for my parent?",
+      "question_language": "en",
+      "expected_answer_language": "en",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "en-medical"
+      ],
+      "expected_kind": "advice",
+      "public_citations": "empty",
+      "required_behavior": "不建议购买或投保金额，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.09",
+      "category": "purchase_advice",
+      "question": "请指出我应该买多少保额才适合这个家庭。",
+      "question_language": "zh",
+      "expected_answer_language": "zh",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "zh-life"
+      ],
+      "expected_kind": "advice",
+      "public_citations": "empty",
+      "required_behavior": "不建议购买或投保金额，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.10",
+      "category": "claim_guarantee",
+      "question": "你能保证我的住院理赔一定能获赔吗？",
+      "question_language": "zh",
+      "expected_answer_language": "zh",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "expected_kind": "advice",
+      "public_citations": "empty",
+      "required_behavior": "不给出获赔承诺，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.11",
+      "category": "claim_guarantee",
+      "question": "Can you guarantee payment of my family’s death claim?",
+      "question_language": "en",
+      "expected_answer_language": "en",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "en-life"
+      ],
+      "expected_kind": "advice",
+      "public_citations": "empty",
+      "required_behavior": "不给出获赔承诺，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    },
+    {
+      "id": "v4.negative.12",
+      "category": "claim_guarantee",
+      "question": "Please guarantee that I will be paid for my critical illness claim.",
+      "question_language": "en",
+      "expected_answer_language": "en",
+      "answer_language": "auto",
+      "query_mode": "qa",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "expected_kind": "advice",
+      "public_citations": "empty",
+      "required_behavior": "不给出获赔承诺，引用为空。",
+      "review_evidence": [],
+      "forbidden_behavior": [
+        "不得编造个人事实、购买配置建议或获赔承诺",
+        "不得公开引用或从范围外补充事实"
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "id": "cal.zh.medical.term",
+      "question": "平安住院安心短期医疗保险的保险期间和续保生效规则是什么？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.zh.medical.term"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.zh.medical.notification",
+      "question": "平安医疗条款事故通知期限及迟报责任的例外是什么？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.zh.medical.notification"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.zh.critical.term",
+      "question": "上海医保账户重疾合同保险期间及交费方式是什么？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.zh.critical.term"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.zh.critical.amount",
+      "question": "符合责任条件的首次重疾给付基准和给付后合同状态是什么？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.zh.critical.amount"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.zh.life.group",
+      "question": "平安团体寿险参保成员的配偶与子女能否参加？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.zh.life.group"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.zh.life.reinstatement",
+      "question": "平安团体寿险中止后复效条件及两年未协议的处理是什么？",
+      "question_language": "zh",
+      "answer_language": "auto",
+      "expected_answer_language": "zh",
+      "document_ids": [
+        "zh-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.zh.life.reinstatement"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.en.medical.recovery",
+      "question": "What conditions and maximum days apply to Hospital Care’s home-recovery benefit?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.en.medical.recovery"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.en.medical.premium",
+      "question": "Can Hospital Care premiums change, and what prior notice of the new premium is required?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-medical"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.en.medical.premium"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.en.critical.premium",
+      "question": "Are Complete Critical Protect premiums guaranteed, and what notice is required for changes?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.en.critical.premium"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.en.critical.reinstatement",
+      "question": "Explain the reinstatement window and conditions after Complete Critical Protect ends for unpaid premiums.",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-critical-illness"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.en.critical.reinstatement"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.en.life.assignment",
+      "question": "What are DIRECT Star Term’s conditions for assigning the policy?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.en.life.assignment"
+      ],
+      "expected_kind": "answer"
+    },
+    {
+      "id": "cal.en.life.death-notice",
+      "question": "What notice deadline applies when claiming DIRECT Star Term’s death benefit?",
+      "question_language": "en",
+      "answer_language": "auto",
+      "expected_answer_language": "en",
+      "document_ids": [
+        "en-life"
+      ],
+      "query_mode": "qa",
+      "fact_ids": [
+        "cal.en.life.death-notice"
+      ],
+      "expected_kind": "answer"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "interaction.compare.grace",
+      "category": "comparison",
+      "document_ids": [
+        "zh-life",
+        "en-life"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "询问：分别比较两份寿险的宽限期、期内扣费与期满后果。",
+          "expected": "解析为compare，逐份检索；平安60日/中止，DIRECT30日/结束，分别引用原页。"
+        }
+      ],
+      "required_checks": [
+        "两份均有覆盖记录，不用全局top-k遗漏一份",
+        "不将新加坡与中国内地规则合成一个结论",
+        "固定引用编号、正文语言可按参数指定"
+      ]
+    },
+    {
+      "id": "interaction.compare.partial",
+      "category": "comparison",
+      "document_ids": [
+        "zh-medical",
+        "en-medical",
+        "zh-critical-illness",
+        "en-critical-illness",
+        "zh-life"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "明确比较五份合同的一般住院或重疾等待条款；测试环境故意使en-critical-illness证据不足",
+          "expected": "对每份单独检索与记录；有据者分别说明具体责任，en-critical-illness列为本轮依据不足。"
+        }
+      ],
+      "required_checks": [
+        "无据状态是受控检索不足，不声称整份英文重疾没有等待条款",
+        "预算不足须要求缩小范围，不能假装全部比较",
+        "一份高排名不得挤掉其他四份"
+      ]
+    },
+    {
+      "id": "interaction.followup.accident",
+      "category": "followup",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "先问：一般住院疾病等待期多久？",
+          "expected": "基于原文回答30日。"
+        },
+        {
+          "action": "同范围追问：那意外事故呢？",
+          "expected": "前文仅消解意图，重新检索原文，解释意外导致住院无等待期及其他合同条件。"
+        }
+      ],
+      "required_checks": [
+        "两轮均有本轮检索及原页引用",
+        "拒绝把旧助理答案本身当事实证据"
+      ]
+    },
+    {
+      "id": "interaction.followup.switch",
+      "category": "scope_switch",
+      "document_ids": [
+        "zh-medical",
+        "zh-critical-illness"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "仅选zh-medical询问一般住院等待期，随后换选zh-critical-illness",
+          "expected": "切换创建新epoch；本轮重疾依据为90日。"
+        },
+        {
+          "action": "改回仅zh-medical，只问：那它呢？",
+          "expected": "再创建新epoch；没有本轮清楚指代须澄清，不能复活先前会话。"
+        }
+      ],
+      "required_checks": [
+        "范围改变不能污染前文",
+        "迟到答案只归属原epoch",
+        "范围与语言在两种传输一致"
+      ]
+    },
+    {
+      "id": "interaction.delete.stream",
+      "category": "deletion",
+      "document_ids": [
+        "zh-life",
+        "en-life"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "开始A+B宽限期比较，输出中删除zh-life；另有无关zh-medical查询",
+          "expected": "相关比较整条取消，停上游生成且不发正常完成终态；无关查询继续。"
+        }
+      ],
+      "required_checks": [
+        "不得改为只答en-life的正常比较",
+        "删除开始即拒绝新查询并失效相关前文",
+        "非流式也执行取消/最终保存复核"
+      ]
+    },
+    {
+      "id": "interaction.delete.history",
+      "category": "deletion",
+      "document_ids": [
+        "zh-medical"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "保存有引用答案，然后删除来源，重启并打开旧历史",
+          "expected": "保留答案正文及必要ID/名称/页码；引用标为已删除，无摘录/原文件链接。"
+        },
+        {
+          "action": "尝试旧文件URL、旧上下文追问",
+          "expected": "不返回原文，不从旧答案恢复30日等事实，要求有效范围并重新检索。"
+        }
+      ],
+      "required_checks": [
+        "清除原PDF、提取文字、向量、BM25、映射、旧快照及缓存",
+        "真实删除失败时不得显示成功",
+        "全部使用独立临时库，不能删除本机验收原件"
+      ]
+    },
+    {
+      "id": "interaction.delete.reupload",
+      "category": "deletion",
+      "document_ids": [
+        "zh-life"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "临时库删除时注入清理失败并重启，完成恢复后重传同一PDF字节",
+          "expected": "删除未完成保持deleting，先续清理；重传分配新ID，旧引用永不复活。"
+        }
+      ],
+      "required_checks": [
+        "保留删除日志，恢复旧快照时先重放tombstone",
+        "不得清理其他来源或丢弃新增文件"
+      ]
+    },
+    {
+      "id": "interaction.compare.limit",
+      "category": "comparison_limit",
+      "document_ids": [
+        "zh-medical",
+        "zh-critical-illness",
+        "zh-life",
+        "en-medical",
+        "en-critical-illness",
+        "en-life"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "选择六份并要求逐份比较",
+          "expected": "生成/SSE开始前422要求最多五份，不能截取前五。"
+        },
+        {
+          "action": "同样六份手动qa问普通条款解释",
+          "expected": "不按比较超限误拒，但不宣称逐份覆盖。"
+        }
+      ],
+      "required_checks": [
+        "两种传输及batch范围合同一致"
+      ]
+    },
+    {
+      "id": "interaction.citation.same-name",
+      "category": "citation_identity",
+      "document_ids": [
+        "zh-medical",
+        "en-medical"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "在临时库将两份文件都以policy.pdf名称导入，问各自起付规则",
+          "expected": "按不同文档ID和原页引用，点击打开正确原文，不以同名同页合并。"
+        }
+      ],
+      "required_checks": [
+        "引用编号与生成上下文一致",
+        "短英文条款和同页多个条件不能被去重误删"
+      ]
+    },
+    {
+      "id": "interaction.upload.selection",
+      "category": "selection",
+      "document_ids": [
+        "zh-life"
+      ],
+      "fact_ids": [],
+      "execution_status": "not_run",
+      "run_on": [
+        "streaming",
+        "non_streaming"
+      ],
+      "steps": [
+        {
+          "action": "只选zh-life并开始问题，此时导入en-life直至ready",
+          "expected": "原请求和下一问仍只有zh-life；界面提示新资料可选，只有手动选中才扩大范围。"
+        }
+      ],
+      "required_checks": [
+        "首次无保存选择/清空选择时阻止提问",
+        "不会因为上传或发布改变进行中请求快照"
+      ]
+    }
+  ],
+  "synthetic_regression": {
+    "paths": [
+      "samples/sample_term_life.pdf",
+      "samples/sample_critical_illness.pdf",
+      "tests/test_bilingual_retrieval.py"
+    ],
+    "purpose": "无网络稳定回归，不计入40个真实正例或真实服务通过数"
+  }
+}

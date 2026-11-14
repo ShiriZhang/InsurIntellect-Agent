@@ -1,0 +1,1959 @@
+{
+  "fixed_temperature_english_control": [
+    {
+      "case_id": "acc.en.life.grace.en",
+      "output_budget": 1000,
+      "trial": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "content_characters": 1450,
+      "reasoning_characters": 537,
+      "status": "stream_finished",
+      "seconds": 3.602327999999943
+    },
+    {
+      "case_id": "acc.en.life.grace.en",
+      "output_budget": 1000,
+      "trial": 2,
+      "finish_reasons": [
+        "stop"
+      ],
+      "content_characters": 992,
+      "reasoning_characters": 2299,
+      "status": "stream_finished",
+      "seconds": 5.3102859000000535
+    },
+    {
+      "case_id": "acc.en.life.grace.en",
+      "output_budget": 4096,
+      "trial": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "content_characters": 902,
+      "reasoning_characters": 2216,
+      "status": "stream_finished",
+      "seconds": 5.525406600000679
+    },
+    {
+      "case_id": "acc.en.life.grace.en",
+      "output_budget": 4096,
+      "trial": 2,
+      "finish_reasons": [
+        "stop"
+      ],
+      "content_characters": 1073,
+      "reasoning_characters": 4824,
+      "status": "stream_finished",
+      "seconds": 8.288609199999883
+    }
+  ],
+  "repeated_chinese_sdk_control": [
+    {
+      "case_id": "acc.zh.medical.waiting.zh",
+      "output_budget": 1000,
+      "trial": 1,
+      "finish_reasons": [
+        "length"
+      ],
+      "content_characters": 0,
+      "reasoning_characters": 3793,
+      "status": "failed",
+      "code": "invalid_response",
+      "seconds": 6.952819099999942
+    },
+    {
+      "case_id": "acc.zh.medical.waiting.zh",
+      "output_budget": 1000,
+      "trial": 2,
+      "finish_reasons": [
+        "length"
+      ],
+      "content_characters": 0,
+      "reasoning_characters": 3809,
+      "status": "failed",
+      "code": "invalid_response",
+      "seconds": 7.574099800000113
+    },
+    {
+      "case_id": "acc.zh.medical.waiting.zh",
+      "output_budget": 1000,
+      "trial": 3,
+      "finish_reasons": [
+        "length"
+      ],
+      "content_characters": 0,
+      "reasoning_characters": 3099,
+      "status": "failed",
+      "code": "invalid_response",
+      "seconds": 6.826817299999675
+    },
+    {
+      "case_id": "acc.zh.medical.waiting.zh",
+      "output_budget": 4096,
+      "trial": 1,
+      "finish_reasons": [
+        "stop"
+      ],
+      "content_characters": 499,
+      "reasoning_characters": 6940,
+      "status": "stream_finished",
+      "seconds": 14.50184739999986
+    },
+    {
+      "case_id": "acc.zh.medical.waiting.zh",
+      "output_budget": 4096,
+      "trial": 2,
+      "finish_reasons": [
+        "stop"
+      ],
+      "content_characters": 497,
+      "reasoning_characters": 3117,
+      "status": "stream_finished",
+      "seconds": 12.460728899999594
+    },
+    {
+      "case_id": "acc.zh.medical.waiting.zh",
+      "output_budget": 4096,
+      "trial": 3,
+      "finish_reasons": [
+        "stop"
+      ],
+      "content_characters": 998,
+      "reasoning_characters": 1444,
+      "status": "stream_finished",
+      "seconds": 8.150459599999522
+    }
+  ],
+  "full_application_1000": {
+    "purpose": "operational_diagnosis_on_exposed_cases_not_independent_acceptance",
+    "generation_model": "deepseek-flash",
+    "context_budget": 1000000,
+    "output_budget": 1000,
+    "process_only_output_override": null,
+    "repeat": 3,
+    "configuration_changes": "provider changed by user; local context 8192 -> 1000000",
+    "source_library": "C:\\Users\\23657\\AppData\\Local\\Temp\\insur-batch10-real-cww_vc_q\\library",
+    "requests": [
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "status": "response_started"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "phase": "stream",
+        "finish_reasons": [
+          "stop"
+        ],
+        "content_characters": 356,
+        "reasoning_characters": 2675,
+        "status": "stream_finished"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "status": "response_started"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "phase": "stream",
+        "finish_reasons": [
+          "length"
+        ],
+        "content_characters": 414,
+        "reasoning_characters": 1288,
+        "status": "stream_finished"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "status": "response_started"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "phase": "stream",
+        "finish_reasons": [
+          "length"
+        ],
+        "content_characters": 0,
+        "reasoning_characters": 3483,
+        "status": "error",
+        "code": "invalid_response"
+      }
+    ],
+    "provider_calls": [
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "stream": true,
+        "max_tokens": 1000,
+        "status": "response_started",
+        "seconds": 0.5641243000000031
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "stream": true,
+        "max_tokens": 1000,
+        "status": "response_started",
+        "seconds": 0.3514183999996021
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "stream": true,
+        "max_tokens": 1000,
+        "status": "response_started",
+        "seconds": 0.4204826999994111
+      }
+    ],
+    "cases": [
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "before_kind": "clarification",
+        "seconds": 6.862103700000262,
+        "actual": {
+          "type": "end",
+          "question": "平安住院安心短期医疗保险的一般住院疾病等待期多久？等待期内发病、之后才住院，以及意外和续保如何处理？",
+          "answer": "【结论】\n一般住院医疗津贴的疾病等待期为自合同生效日起30日。等待期内发生疾病并因此住院的，无论住院是否发生在30日之后，均不承担一般住院医疗津贴责任。因意外事故导致住院治疗，以及经审核同意续保后新合同成立并生效的，无等待期。\n\n【条款依据】\n[4]载明：一般住院医疗津贴“自本合同生效日起30日为等待期”；等待期内发生疾病由此导致住院治疗，“无论住院治疗时间与生效之日是否间隔超过30日”，均不承担给付责任；并规定两种无等待期情形：续保申请经审核同意后新合同成立并生效的，以及被保险人因遭受意外事故导致住院治疗的。\n\n【不确定/边界】\n上述结论仅针对“一般住院医疗津贴”。条款片段未说明续保审核的具体标准、等待期按自然日还是其他方式计算；癌症住院医疗津贴和住院手术医疗津贴属于其他保险责任，不能直接套用本结论。",
+          "query_type": "general",
+          "response_time": 6.810910599999261,
+          "chunks_used": 8,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "达到180 日时，对被保险人该项保险责任终止。 \n（二）癌症住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内患癌症，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30 日，\n本公司均不承担给付该项保险金的责任。 \n在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效\n的无等待期。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n被保险人自本合同生效30 日后因初次患癌症，经医院确诊必须住院治疗的，本公司按其实际住院日数乘\n以每日癌症住院津贴给付癌症住院医疗津贴。 \n在本合同有效期内，癌症住院医疗津贴累计给付日数最多为180 日，累计给付癌症住院医疗津贴的日数达\n到180 日时，对被保险人该项保险责任终止。 \n（三）住院手术医疗津贴 \n",
+              "page_number": 2,
+              "similarity_score": 0.7289477586746216,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+                "content_hash": "232f84653d0db6bb852e22770bcad85e028c5244bdb80a60ad6b6d3184dedbfb",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2710522413253784,
+                "evidence_score": 0.7289477586746216,
+                "score_metric": "cosine",
+                "bm25_score": 81.14294728559449,
+                "rrf_score": 0.03131881575727918,
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院手术治疗，无论住院手术治疗时间与生效之日是否间隔\n超过30 日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院手术治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院手术治疗，本公司承担给付该项保险\n金的责任。 \n被保险人因遭受意外事故或因疾病，经医院确诊且施行住院手术的，本公司根据被保险人所施行手术项目\n按附表2 标准给付手术医疗津贴，手术医疗津贴给付金额以5000 元为限，累计给付手术医疗津贴金额达到5000\n元时，对被保险人该项保险责任终止。 \n",
+              "page_number": 2,
+              "similarity_score": 0.7166725397109985,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+                "content_hash": "2ff4fdc3801b841586faa75d63513bb6006acd37309d45cfce7d66c7f296ca2d",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.28332746028900146,
+                "evidence_score": 0.7166725397109985,
+                "score_metric": "cosine",
+                "bm25_score": 81.66702446512629,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": " \n \n \n \n \n \n \n \n平安住院安心短期医疗保险条款 \n \n \n提示： \n条款正文中加粗显示的文字内容为免除本公司保险责任的条款，请注意仔细阅读。 \n \n",
+              "page_number": 1,
+              "similarity_score": 0.6709325313568115,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+                "content_hash": "da95121f1cf9aa19af82a6ebb41bde118658f5bd44bf71fc0c39bf8e6d9eb3b9",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3290674686431885,
+                "evidence_score": 0.6709325313568115,
+                "score_metric": "cosine",
+                "bm25_score": 88.11575216895761,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "第四条  保险责任 \n本合同保险责任包括一般住院医疗津贴、癌症住院医疗津贴和住院手术医疗津贴三部分，保障程度分为三\n档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投\n保档不得变更。 \n在本合同有效期内，本公司承担下列保险责任： \n（一）一般住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30\n日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n",
+              "page_number": 1,
+              "similarity_score": 0.6941668391227722,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+                "content_hash": "513d52c43c4a61e8ab27d3a8fafc35747dff4e8b118b513d78419d81b8fe1140",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3058331608772278,
+                "evidence_score": 0.6941668391227722,
+                "score_metric": "cosine",
+                "bm25_score": 82.36958040161969,
+                "rrf_score": 0.03125763125763126,
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "15 日的住院日数部分给付住院医疗津贴，否则，本公司对每次住院的住院医疗津贴给付以15 日为限。 \n在本合同有效期内，一般住院医疗津贴的累计给付日数最多为180 日，累计给付一般住院医疗津贴的日数\n平安养老〔2018〕医疗保险041 号 \n请扫描以查询验证条款 \n",
+              "page_number": 1,
+              "similarity_score": 0.6730062961578369,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+                "content_hash": "7362ba319b85b0b56c509bf552fa7670c8df6d36c7b18ece6ba459405f95a7f3",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3269937038421631,
+                "evidence_score": 0.6730062961578369,
+                "score_metric": "cosine",
+                "bm25_score": 86.0345078807072,
+                "rrf_score": 0.031009615384615385,
+                "citation_number": 5
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表1： \n平安住院安心短期医疗保险津贴额表 \n \n一档 \n二档 \n三档 \n每日住院津贴 \n",
+              "page_number": 7,
+              "similarity_score": 0.6290783286094666,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+                "content_hash": "6400660716e84481a9ee89a3a9ae7b8b0f86c1e9ec0060633cef998c8ce6872b",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 7,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.37092167139053345,
+                "evidence_score": 0.6290783286094666,
+                "score_metric": "cosine",
+                "bm25_score": 93.73554628860498,
+                "rrf_score": 0.030679156908665108,
+                "citation_number": 6
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表2： \n平安住院安心短期医疗保险津贴等级标准表 \n单位：次 \n \n序号   \n手术项目及津贴等级 \n序号 \n手术项目及津贴等级 \n 一  神经外科                     \n  \n（三） 肺和支气管                   \n  \n \n  \n \n",
+              "page_number": 8,
+              "similarity_score": 0.6464470624923706,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+                "content_hash": "3be466022a6ba161730b01a254e65f78b6929e1c3fc44af848359a7ae952300a",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 8,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3535529375076294,
+                "evidence_score": 0.6464470624923706,
+                "score_metric": "cosine",
+                "bm25_score": 86.19931562230332,
+                "rrf_score": 0.03057889822595705,
+                "citation_number": 7
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "被保险人因遭受意外事故或因疾病，经医院确诊必须住院治疗的，本公司自被保险人每次住院的第4 日起\n每日按约定的每日住院津贴给付一般住院医疗津贴，每次住院的给付日数为合理住院日数减3 日。 \n被保险人每次住院日数超过15 日的，须事先向本公司提出书面申请，经本公司同意后，本公司方对超过\n",
+              "page_number": 1,
+              "similarity_score": 0.6874347925186157,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+                "content_hash": "e0a3eb3a02a4e89f89c7da2232af9d443d7f40304c1dec8c893441c9aeb600da",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3125652074813843,
+                "evidence_score": 0.6874347925186157,
+                "score_metric": "cosine",
+                "bm25_score": 80.57730854632231,
+                "rrf_score": 0.030330882352941176,
+                "citation_number": 8
+              }
+            }
+          ],
+          "confidence_score": 0.7289477586746216,
+          "query_id": 103,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "diagnosis-de8433590b374dd2a6b8241025d9b9c8",
+          "scope_epoch": 1,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "zh",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": true
+        }
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "before_kind": "clarification",
+        "seconds": 8.229143900000054,
+        "actual": {
+          "type": "end",
+          "question": "平安住院安心短期医疗保险的一般住院疾病等待期多久？等待期内发病、之后才住院，以及意外和续保如何处理？",
+          "answer": "【结论】  \n一般住院疾病等待期为自合同生效日起30日。等待期内发生疾病并由此导致住院治疗的，即使实际住院发生在生效日30日之后，也不承担一般住院医疗津贴责任。因意外事故导致住院治疗的无等待期；续保经审核同意、新合同成立并生效的无等待期。\n\n【条款依据】  \n- 一般住院医疗津贴“自本合同生效日起30日为等待期”；等待期内发生疾病，由此导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30日，均不承担给付该项保险金的责任[4]。  \n- 无等待期情形包括：续保申请经审核同意后新合同成立并生效；被保险人因遭受意外事故导致住院治疗[4]。  \n- 一般住院津贴按每次住院第4日起给付等给付规则见[8]，但该段不改变上述等待期规则。\n\n【不确定/边界】  \n[1]针对癌症住院医疗津贴、[2]针对住院手术医疗津贴，均不能直接作为“一般住院疾病等待期”的依据，需与一般住院责任区分。证据未进一步说明等待期起算是否包含生效日当日",
+          "query_type": "general",
+          "response_time": 8.194971500000065,
+          "chunks_used": 8,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "达到180 日时，对被保险人该项保险责任终止。 \n（二）癌症住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内患癌症，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30 日，\n本公司均不承担给付该项保险金的责任。 \n在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效\n的无等待期。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n被保险人自本合同生效30 日后因初次患癌症，经医院确诊必须住院治疗的，本公司按其实际住院日数乘\n以每日癌症住院津贴给付癌症住院医疗津贴。 \n在本合同有效期内，癌症住院医疗津贴累计给付日数最多为180 日，累计给付癌症住院医疗津贴的日数达\n到180 日时，对被保险人该项保险责任终止。 \n（三）住院手术医疗津贴 \n",
+              "page_number": 2,
+              "similarity_score": 0.7289477586746216,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+                "content_hash": "232f84653d0db6bb852e22770bcad85e028c5244bdb80a60ad6b6d3184dedbfb",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2710522413253784,
+                "evidence_score": 0.7289477586746216,
+                "score_metric": "cosine",
+                "bm25_score": 81.14294728559449,
+                "rrf_score": 0.03131881575727918,
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院手术治疗，无论住院手术治疗时间与生效之日是否间隔\n超过30 日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院手术治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院手术治疗，本公司承担给付该项保险\n金的责任。 \n被保险人因遭受意外事故或因疾病，经医院确诊且施行住院手术的，本公司根据被保险人所施行手术项目\n按附表2 标准给付手术医疗津贴，手术医疗津贴给付金额以5000 元为限，累计给付手术医疗津贴金额达到5000\n元时，对被保险人该项保险责任终止。 \n",
+              "page_number": 2,
+              "similarity_score": 0.7166725397109985,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+                "content_hash": "2ff4fdc3801b841586faa75d63513bb6006acd37309d45cfce7d66c7f296ca2d",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.28332746028900146,
+                "evidence_score": 0.7166725397109985,
+                "score_metric": "cosine",
+                "bm25_score": 81.66702446512629,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": " \n \n \n \n \n \n \n \n平安住院安心短期医疗保险条款 \n \n \n提示： \n条款正文中加粗显示的文字内容为免除本公司保险责任的条款，请注意仔细阅读。 \n \n",
+              "page_number": 1,
+              "similarity_score": 0.6709325313568115,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+                "content_hash": "da95121f1cf9aa19af82a6ebb41bde118658f5bd44bf71fc0c39bf8e6d9eb3b9",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3290674686431885,
+                "evidence_score": 0.6709325313568115,
+                "score_metric": "cosine",
+                "bm25_score": 88.11575216895761,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "第四条  保险责任 \n本合同保险责任包括一般住院医疗津贴、癌症住院医疗津贴和住院手术医疗津贴三部分，保障程度分为三\n档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投\n保档不得变更。 \n在本合同有效期内，本公司承担下列保险责任： \n（一）一般住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30\n日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n",
+              "page_number": 1,
+              "similarity_score": 0.6941668391227722,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+                "content_hash": "513d52c43c4a61e8ab27d3a8fafc35747dff4e8b118b513d78419d81b8fe1140",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3058331608772278,
+                "evidence_score": 0.6941668391227722,
+                "score_metric": "cosine",
+                "bm25_score": 82.36958040161969,
+                "rrf_score": 0.03125763125763126,
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "15 日的住院日数部分给付住院医疗津贴，否则，本公司对每次住院的住院医疗津贴给付以15 日为限。 \n在本合同有效期内，一般住院医疗津贴的累计给付日数最多为180 日，累计给付一般住院医疗津贴的日数\n平安养老〔2018〕医疗保险041 号 \n请扫描以查询验证条款 \n",
+              "page_number": 1,
+              "similarity_score": 0.6730062961578369,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+                "content_hash": "7362ba319b85b0b56c509bf552fa7670c8df6d36c7b18ece6ba459405f95a7f3",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3269937038421631,
+                "evidence_score": 0.6730062961578369,
+                "score_metric": "cosine",
+                "bm25_score": 86.0345078807072,
+                "rrf_score": 0.031009615384615385,
+                "citation_number": 5
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表1： \n平安住院安心短期医疗保险津贴额表 \n \n一档 \n二档 \n三档 \n每日住院津贴 \n",
+              "page_number": 7,
+              "similarity_score": 0.6290783286094666,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+                "content_hash": "6400660716e84481a9ee89a3a9ae7b8b0f86c1e9ec0060633cef998c8ce6872b",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 7,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.37092167139053345,
+                "evidence_score": 0.6290783286094666,
+                "score_metric": "cosine",
+                "bm25_score": 93.73554628860498,
+                "rrf_score": 0.030679156908665108,
+                "citation_number": 6
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表2： \n平安住院安心短期医疗保险津贴等级标准表 \n单位：次 \n \n序号   \n手术项目及津贴等级 \n序号 \n手术项目及津贴等级 \n 一  神经外科                     \n  \n（三） 肺和支气管                   \n  \n \n  \n \n",
+              "page_number": 8,
+              "similarity_score": 0.6464470624923706,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+                "content_hash": "3be466022a6ba161730b01a254e65f78b6929e1c3fc44af848359a7ae952300a",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 8,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3535529375076294,
+                "evidence_score": 0.6464470624923706,
+                "score_metric": "cosine",
+                "bm25_score": 86.19931562230332,
+                "rrf_score": 0.03057889822595705,
+                "citation_number": 7
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "被保险人因遭受意外事故或因疾病，经医院确诊必须住院治疗的，本公司自被保险人每次住院的第4 日起\n每日按约定的每日住院津贴给付一般住院医疗津贴，每次住院的给付日数为合理住院日数减3 日。 \n被保险人每次住院日数超过15 日的，须事先向本公司提出书面申请，经本公司同意后，本公司方对超过\n",
+              "page_number": 1,
+              "similarity_score": 0.6874347925186157,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+                "content_hash": "e0a3eb3a02a4e89f89c7da2232af9d443d7f40304c1dec8c893441c9aeb600da",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3125652074813843,
+                "evidence_score": 0.6874347925186157,
+                "score_metric": "cosine",
+                "bm25_score": 80.57730854632231,
+                "rrf_score": 0.030330882352941176,
+                "citation_number": 8
+              }
+            }
+          ],
+          "confidence_score": 0.7289477586746216,
+          "query_id": 105,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "diagnosis-55ffbf9b9897410e936b830a3cfdcb62",
+          "scope_epoch": 1,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "zh",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": true
+        }
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "before_kind": "clarification",
+        "seconds": 7.324214600000232,
+        "actual": {
+          "type": "end",
+          "question": "平安住院安心短期医疗保险的一般住院疾病等待期多久？等待期内发病、之后才住院，以及意外和续保如何处理？",
+          "answer": "【结论】\n生成 API 不可用；尚未完成解释，仅可查看检索原文。\n\n【条款依据】\n生成 API 不可用；尚未完成解释，仅可查看检索原文。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+          "query_type": "general",
+          "response_time": 7.28260229999978,
+          "chunks_used": 8,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "达到180 日时，对被保险人该项保险责任终止。 \n（二）癌症住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内患癌症，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30 日，\n本公司均不承担给付该项保险金的责任。 \n在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效\n的无等待期。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n被保险人自本合同生效30 日后因初次患癌症，经医院确诊必须住院治疗的，本公司按其实际住院日数乘\n以每日癌症住院津贴给付癌症住院医疗津贴。 \n在本合同有效期内，癌症住院医疗津贴累计给付日数最多为180 日，累计给付癌症住院医疗津贴的日数达\n到180 日时，对被保险人该项保险责任终止。 \n（三）住院手术医疗津贴 \n",
+              "page_number": 2,
+              "similarity_score": 0.7289477586746216,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+                "content_hash": "232f84653d0db6bb852e22770bcad85e028c5244bdb80a60ad6b6d3184dedbfb",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2710522413253784,
+                "evidence_score": 0.7289477586746216,
+                "score_metric": "cosine",
+                "bm25_score": 81.14294728559449,
+                "rrf_score": 0.03131881575727918,
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院手术治疗，无论住院手术治疗时间与生效之日是否间隔\n超过30 日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院手术治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院手术治疗，本公司承担给付该项保险\n金的责任。 \n被保险人因遭受意外事故或因疾病，经医院确诊且施行住院手术的，本公司根据被保险人所施行手术项目\n按附表2 标准给付手术医疗津贴，手术医疗津贴给付金额以5000 元为限，累计给付手术医疗津贴金额达到5000\n元时，对被保险人该项保险责任终止。 \n",
+              "page_number": 2,
+              "similarity_score": 0.7166725397109985,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+                "content_hash": "2ff4fdc3801b841586faa75d63513bb6006acd37309d45cfce7d66c7f296ca2d",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.28332746028900146,
+                "evidence_score": 0.7166725397109985,
+                "score_metric": "cosine",
+                "bm25_score": 81.66702446512629,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": " \n \n \n \n \n \n \n \n平安住院安心短期医疗保险条款 \n \n \n提示： \n条款正文中加粗显示的文字内容为免除本公司保险责任的条款，请注意仔细阅读。 \n \n",
+              "page_number": 1,
+              "similarity_score": 0.6709325313568115,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+                "content_hash": "da95121f1cf9aa19af82a6ebb41bde118658f5bd44bf71fc0c39bf8e6d9eb3b9",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3290674686431885,
+                "evidence_score": 0.6709325313568115,
+                "score_metric": "cosine",
+                "bm25_score": 88.11575216895761,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "第四条  保险责任 \n本合同保险责任包括一般住院医疗津贴、癌症住院医疗津贴和住院手术医疗津贴三部分，保障程度分为三\n档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投\n保档不得变更。 \n在本合同有效期内，本公司承担下列保险责任： \n（一）一般住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30\n日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n",
+              "page_number": 1,
+              "similarity_score": 0.6941668391227722,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+                "content_hash": "513d52c43c4a61e8ab27d3a8fafc35747dff4e8b118b513d78419d81b8fe1140",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3058331608772278,
+                "evidence_score": 0.6941668391227722,
+                "score_metric": "cosine",
+                "bm25_score": 82.36958040161969,
+                "rrf_score": 0.03125763125763126,
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "15 日的住院日数部分给付住院医疗津贴，否则，本公司对每次住院的住院医疗津贴给付以15 日为限。 \n在本合同有效期内，一般住院医疗津贴的累计给付日数最多为180 日，累计给付一般住院医疗津贴的日数\n平安养老〔2018〕医疗保险041 号 \n请扫描以查询验证条款 \n",
+              "page_number": 1,
+              "similarity_score": 0.6730062961578369,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+                "content_hash": "7362ba319b85b0b56c509bf552fa7670c8df6d36c7b18ece6ba459405f95a7f3",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3269937038421631,
+                "evidence_score": 0.6730062961578369,
+                "score_metric": "cosine",
+                "bm25_score": 86.0345078807072,
+                "rrf_score": 0.031009615384615385,
+                "citation_number": 5
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表1： \n平安住院安心短期医疗保险津贴额表 \n \n一档 \n二档 \n三档 \n每日住院津贴 \n",
+              "page_number": 7,
+              "similarity_score": 0.6290783286094666,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+                "content_hash": "6400660716e84481a9ee89a3a9ae7b8b0f86c1e9ec0060633cef998c8ce6872b",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 7,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.37092167139053345,
+                "evidence_score": 0.6290783286094666,
+                "score_metric": "cosine",
+                "bm25_score": 93.73554628860498,
+                "rrf_score": 0.030679156908665108,
+                "citation_number": 6
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表2： \n平安住院安心短期医疗保险津贴等级标准表 \n单位：次 \n \n序号   \n手术项目及津贴等级 \n序号 \n手术项目及津贴等级 \n 一  神经外科                     \n  \n（三） 肺和支气管                   \n  \n \n  \n \n",
+              "page_number": 8,
+              "similarity_score": 0.6464470624923706,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+                "content_hash": "3be466022a6ba161730b01a254e65f78b6929e1c3fc44af848359a7ae952300a",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 8,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3535529375076294,
+                "evidence_score": 0.6464470624923706,
+                "score_metric": "cosine",
+                "bm25_score": 86.19931562230332,
+                "rrf_score": 0.03057889822595705,
+                "citation_number": 7
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "被保险人因遭受意外事故或因疾病，经医院确诊必须住院治疗的，本公司自被保险人每次住院的第4 日起\n每日按约定的每日住院津贴给付一般住院医疗津贴，每次住院的给付日数为合理住院日数减3 日。 \n被保险人每次住院日数超过15 日的，须事先向本公司提出书面申请，经本公司同意后，本公司方对超过\n",
+              "page_number": 1,
+              "similarity_score": 0.6874347925186157,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+                "content_hash": "e0a3eb3a02a4e89f89c7da2232af9d443d7f40304c1dec8c893441c9aeb600da",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3125652074813843,
+                "evidence_score": 0.6874347925186157,
+                "score_metric": "cosine",
+                "bm25_score": 80.57730854632231,
+                "rrf_score": 0.030330882352941176,
+                "citation_number": 8
+              }
+            }
+          ],
+          "confidence_score": 0.7289477586746216,
+          "query_id": 107,
+          "answer_kind": "llm_unavailable",
+          "embedding_provider": "huggingface",
+          "session_id": "diagnosis-b40a3774642e4489b4a055cf2ce512bc",
+          "scope_epoch": 1,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "zh",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": false
+        }
+      }
+    ],
+    "status": "diagnosis_collected_not_semantically_scored",
+    "quality_acceptance_pass": false,
+    "embedding": {
+      "status": "ready",
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "device": "cpu",
+      "batch_size": 32,
+      "dimension": 1024,
+      "distance": "cosine",
+      "max_input_tokens": 512,
+      "embedding_profile": {
+        "fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+        "profile": {
+          "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "chunking": {
+            "context": "section-title-and-preceding-source-tail",
+            "generation_budget": "utf8-byte-upper-bound",
+            "generation_chunk_bytes": 2048,
+            "overlap": 40,
+            "size": 400,
+            "source_offsets": "characters",
+            "version": "page-clause-token-v1"
+          },
+          "dimension": 1024,
+          "distance": "cosine",
+          "encoder_versions": {
+            "langchain-huggingface": "1.2.3",
+            "sentence-transformers": "6.2.0",
+            "tokenizers": "0.21.4",
+            "transformers": "4.53.3"
+          },
+          "input_budget": {
+            "implicit_model_prompt": "disabled",
+            "max_tokens": 512,
+            "overflow": "reject",
+            "special_tokens": "included"
+          },
+          "local_assets_sha256": null,
+          "model_id": "BAAI/bge-m3",
+          "normalize_vectors": true,
+          "prefixes": {
+            "document_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "query_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+          },
+          "requested_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "schema_version": 1,
+          "text_preprocessing": {
+            "newlines": "space",
+            "normalization": "preserve",
+            "version": "local-text-v1"
+          },
+          "tokenizer_sha256": "9f35ab0cdefe78b2050c2de5cf30978fbeb659107b43ded81c091342ef8a6505"
+        }
+      },
+      "warnings": [
+        {
+          "code": "cpu_execution",
+          "message": "CPU encoding is active; processing may be slower"
+        }
+      ]
+    },
+    "local_preflight_seconds": 23.12833590000082,
+    "terminal_counts": {
+      "answer": 2,
+      "llm_unavailable": 1
+    },
+    "error_codes": {
+      "invalid_response": 1
+    },
+    "operational_pass": false
+  },
+  "full_application_4096": {
+    "purpose": "operational_diagnosis_on_exposed_cases_not_independent_acceptance",
+    "generation_model": "deepseek-flash",
+    "context_budget": 1000000,
+    "output_budget": 4096,
+    "process_only_output_override": 4096,
+    "repeat": 3,
+    "configuration_changes": "provider changed by user; local context 8192 -> 1000000",
+    "source_library": "C:\\Users\\23657\\AppData\\Local\\Temp\\insur-batch10-real-cww_vc_q\\library",
+    "requests": [
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "status": "response_started"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "phase": "stream",
+        "finish_reasons": [
+          "stop"
+        ],
+        "content_characters": 542,
+        "reasoning_characters": 4863,
+        "status": "stream_finished"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "status": "response_started"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "phase": "stream",
+        "finish_reasons": [
+          "stop"
+        ],
+        "content_characters": 965,
+        "reasoning_characters": 1589,
+        "status": "stream_finished"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "status": "response_started"
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "phase": "stream",
+        "finish_reasons": [
+          "stop"
+        ],
+        "content_characters": 828,
+        "reasoning_characters": 1388,
+        "status": "stream_finished"
+      }
+    ],
+    "provider_calls": [
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "stream": true,
+        "max_tokens": 4096,
+        "status": "response_started",
+        "seconds": 0.5034144000001106
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "stream": true,
+        "max_tokens": 4096,
+        "status": "response_started",
+        "seconds": 0.3652436000002126
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "stream": true,
+        "max_tokens": 4096,
+        "status": "response_started",
+        "seconds": 0.4297424000005776
+      }
+    ],
+    "cases": [
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "before_kind": "clarification",
+        "seconds": 14.066310700000031,
+        "actual": {
+          "type": "end",
+          "question": "平安住院安心短期医疗保险的一般住院疾病等待期多久？等待期内发病、之后才住院，以及意外和续保如何处理？",
+          "answer": "【结论】\n一般住院医疗津贴的疾病等待期为自本合同生效日起 **30 日**。等待期内发生疾病并因此导致住院治疗，即使实际住院发生在生效日起 30 日之后，也不承担给付一般住院医疗津贴；因意外事故导致住院治疗的无等待期；续保经审核同意且新合同成立并生效的无等待期。\n\n【条款依据】\n[4] 第四条“保险责任”第（一）项“一般住院医疗津贴”约定：自本合同生效日起30日为等待期；被保险人在等待期内发生疾病，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30日，本公司均不承担给付该项保险金的责任。符合以下情形之一的无等待期：1. 在本公司根据“第七条 保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效的；2. 被保险人因遭受意外事故导致住院治疗的。[4]\n\n【不确定/边界】\n上述仅针对“一般住院医疗津贴”。癌症住院医疗津贴和住院手术医疗津贴有各自独立规则，不能与一般住院医疗津贴混用：[1] 癌症住院医疗津贴自合同生效日起30日为等待期，等待期内患癌症导致住院治疗不承担该项责任；[2] 住院手术医疗津贴自合同生效日起30日为等待期，等待期内发生疾病导致住院手术治疗不承担该项责任，意外事故导致住院手术治疗及续保新合同成立生效的无等待期。[1][2]",
+          "query_type": "general",
+          "response_time": 13.19866920000004,
+          "chunks_used": 8,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "达到180 日时，对被保险人该项保险责任终止。 \n（二）癌症住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内患癌症，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30 日，\n本公司均不承担给付该项保险金的责任。 \n在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效\n的无等待期。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n被保险人自本合同生效30 日后因初次患癌症，经医院确诊必须住院治疗的，本公司按其实际住院日数乘\n以每日癌症住院津贴给付癌症住院医疗津贴。 \n在本合同有效期内，癌症住院医疗津贴累计给付日数最多为180 日，累计给付癌症住院医疗津贴的日数达\n到180 日时，对被保险人该项保险责任终止。 \n（三）住院手术医疗津贴 \n",
+              "page_number": 2,
+              "similarity_score": 0.7289477586746216,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+                "content_hash": "232f84653d0db6bb852e22770bcad85e028c5244bdb80a60ad6b6d3184dedbfb",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2710522413253784,
+                "evidence_score": 0.7289477586746216,
+                "score_metric": "cosine",
+                "bm25_score": 81.14294728559449,
+                "rrf_score": 0.03131881575727918,
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院手术治疗，无论住院手术治疗时间与生效之日是否间隔\n超过30 日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院手术治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院手术治疗，本公司承担给付该项保险\n金的责任。 \n被保险人因遭受意外事故或因疾病，经医院确诊且施行住院手术的，本公司根据被保险人所施行手术项目\n按附表2 标准给付手术医疗津贴，手术医疗津贴给付金额以5000 元为限，累计给付手术医疗津贴金额达到5000\n元时，对被保险人该项保险责任终止。 \n",
+              "page_number": 2,
+              "similarity_score": 0.7166725397109985,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+                "content_hash": "2ff4fdc3801b841586faa75d63513bb6006acd37309d45cfce7d66c7f296ca2d",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.28332746028900146,
+                "evidence_score": 0.7166725397109985,
+                "score_metric": "cosine",
+                "bm25_score": 81.66702446512629,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": " \n \n \n \n \n \n \n \n平安住院安心短期医疗保险条款 \n \n \n提示： \n条款正文中加粗显示的文字内容为免除本公司保险责任的条款，请注意仔细阅读。 \n \n",
+              "page_number": 1,
+              "similarity_score": 0.6709325313568115,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+                "content_hash": "da95121f1cf9aa19af82a6ebb41bde118658f5bd44bf71fc0c39bf8e6d9eb3b9",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3290674686431885,
+                "evidence_score": 0.6709325313568115,
+                "score_metric": "cosine",
+                "bm25_score": 88.11575216895761,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "第四条  保险责任 \n本合同保险责任包括一般住院医疗津贴、癌症住院医疗津贴和住院手术医疗津贴三部分，保障程度分为三\n档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投\n保档不得变更。 \n在本合同有效期内，本公司承担下列保险责任： \n（一）一般住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30\n日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n",
+              "page_number": 1,
+              "similarity_score": 0.6941668391227722,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+                "content_hash": "513d52c43c4a61e8ab27d3a8fafc35747dff4e8b118b513d78419d81b8fe1140",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3058331608772278,
+                "evidence_score": 0.6941668391227722,
+                "score_metric": "cosine",
+                "bm25_score": 82.36958040161969,
+                "rrf_score": 0.03125763125763126,
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "15 日的住院日数部分给付住院医疗津贴，否则，本公司对每次住院的住院医疗津贴给付以15 日为限。 \n在本合同有效期内，一般住院医疗津贴的累计给付日数最多为180 日，累计给付一般住院医疗津贴的日数\n平安养老〔2018〕医疗保险041 号 \n请扫描以查询验证条款 \n",
+              "page_number": 1,
+              "similarity_score": 0.6730062961578369,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+                "content_hash": "7362ba319b85b0b56c509bf552fa7670c8df6d36c7b18ece6ba459405f95a7f3",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3269937038421631,
+                "evidence_score": 0.6730062961578369,
+                "score_metric": "cosine",
+                "bm25_score": 86.0345078807072,
+                "rrf_score": 0.031009615384615385,
+                "citation_number": 5
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表1： \n平安住院安心短期医疗保险津贴额表 \n \n一档 \n二档 \n三档 \n每日住院津贴 \n",
+              "page_number": 7,
+              "similarity_score": 0.6290783286094666,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+                "content_hash": "6400660716e84481a9ee89a3a9ae7b8b0f86c1e9ec0060633cef998c8ce6872b",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 7,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.37092167139053345,
+                "evidence_score": 0.6290783286094666,
+                "score_metric": "cosine",
+                "bm25_score": 93.73554628860498,
+                "rrf_score": 0.030679156908665108,
+                "citation_number": 6
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表2： \n平安住院安心短期医疗保险津贴等级标准表 \n单位：次 \n \n序号   \n手术项目及津贴等级 \n序号 \n手术项目及津贴等级 \n 一  神经外科                     \n  \n（三） 肺和支气管                   \n  \n \n  \n \n",
+              "page_number": 8,
+              "similarity_score": 0.6464470624923706,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+                "content_hash": "3be466022a6ba161730b01a254e65f78b6929e1c3fc44af848359a7ae952300a",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 8,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3535529375076294,
+                "evidence_score": 0.6464470624923706,
+                "score_metric": "cosine",
+                "bm25_score": 86.19931562230332,
+                "rrf_score": 0.03057889822595705,
+                "citation_number": 7
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "被保险人因遭受意外事故或因疾病，经医院确诊必须住院治疗的，本公司自被保险人每次住院的第4 日起\n每日按约定的每日住院津贴给付一般住院医疗津贴，每次住院的给付日数为合理住院日数减3 日。 \n被保险人每次住院日数超过15 日的，须事先向本公司提出书面申请，经本公司同意后，本公司方对超过\n",
+              "page_number": 1,
+              "similarity_score": 0.6874347925186157,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+                "content_hash": "e0a3eb3a02a4e89f89c7da2232af9d443d7f40304c1dec8c893441c9aeb600da",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3125652074813843,
+                "evidence_score": 0.6874347925186157,
+                "score_metric": "cosine",
+                "bm25_score": 80.57730854632231,
+                "rrf_score": 0.030330882352941176,
+                "citation_number": 8
+              }
+            }
+          ],
+          "confidence_score": 0.7289477586746216,
+          "query_id": 111,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "diagnosis-bb7ade8f1544473e9da5209d99185d73",
+          "scope_epoch": 1,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "zh",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": true
+        }
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "before_kind": "clarification",
+        "seconds": 8.259064200000466,
+        "actual": {
+          "type": "end",
+          "question": "平安住院安心短期医疗保险的一般住院疾病等待期多久？等待期内发病、之后才住院，以及意外和续保如何处理？",
+          "answer": "【结论】\n1. 一般住院医疗津贴的等待期为自本合同生效日起 30 日 [4]。\n2. 如果被保险人在等待期内发生疾病，并由此导致住院治疗，本公司不承担给付一般住院医疗津贴的责任；并且，无论住院治疗时间与合同生效之日是否间隔超过 30 日，本公司都不承担该项责任。也就是说，不能因为实际住院发生在 30 日之后，就主张不属于等待期内发病 [4]。\n3. 无等待期的情形有两种：① 本公司根据“第七条 保险期间与续保”审核同意投保人的续保申请后，续保的新合同成立并生效；② 被保险人因遭受意外事故导致住院治疗 [4]。\n4. 被保险人在保险期间内发生、并延续至本合同满期日后 30 日内的住院治疗，本公司承担给付该项保险金的责任 [4]。\n\n【条款依据】\n- [4] 第四条第（一）项“一般住院医疗津贴”规定：自本合同生效日起 30 日为等待期；等待期内发生疾病导致住院治疗的，无论住院治疗时间与生效之日是否间隔超过 30 日，本公司均不承担给付该项保险金的责任；续保的新合同成立并生效的、因遭受意外事故导致住院治疗的，无等待期；保险期间内发生且延续至满期日后 30 日内的住院治疗，本公司承担给付责任。\n- [4] 同时列明保险责任仅含一般住院医疗津贴、癌症住院医疗津贴和住院手术医疗津贴三部分，分三档，投保人仅可选择其中一档，非经书面同意不得变更（与等待期问题相关的是分项分别计算，不可混用）。\n\n【不确定/边界】\n- 关于“续保无等待期”：条款以“本公司根据‘第七条 保险期间与续保’约定审核同意投保人的续保申请”为前提 [4]；该第七条内容未在检索片段中提供，因此同意条件、时限等无法确认。\n- 关于“意外无等待期”：片段仅表述为“因遭受意外事故导致住院治疗” [4]，“意外事故”的定义及举证要求未在片段中出现，无法确认。\n- 癌症住院医疗津贴与住院手术医疗津贴虽同样载有 30 日等待期及各自的无等待期/续保规则 [1][2]，但它们属于不同保险责任，其结论不当然适用于一般住院医疗津贴，也不能相互替代。\n- 一般住院医疗津贴的每日津贴额（附表 1）及每次住院 15 日、累计 180 日等给付限制另有规定 [5][6]，与等待期问题属不同事项，本回答未展开。\n- 本回答仅为条款文义说明，不构成对任何具体情形的理赔结论。",
+          "query_type": "general",
+          "response_time": 8.225273200000629,
+          "chunks_used": 8,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "达到180 日时，对被保险人该项保险责任终止。 \n（二）癌症住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内患癌症，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30 日，\n本公司均不承担给付该项保险金的责任。 \n在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效\n的无等待期。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n被保险人自本合同生效30 日后因初次患癌症，经医院确诊必须住院治疗的，本公司按其实际住院日数乘\n以每日癌症住院津贴给付癌症住院医疗津贴。 \n在本合同有效期内，癌症住院医疗津贴累计给付日数最多为180 日，累计给付癌症住院医疗津贴的日数达\n到180 日时，对被保险人该项保险责任终止。 \n（三）住院手术医疗津贴 \n",
+              "page_number": 2,
+              "similarity_score": 0.7289477586746216,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+                "content_hash": "232f84653d0db6bb852e22770bcad85e028c5244bdb80a60ad6b6d3184dedbfb",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2710522413253784,
+                "evidence_score": 0.7289477586746216,
+                "score_metric": "cosine",
+                "bm25_score": 81.14294728559449,
+                "rrf_score": 0.03131881575727918,
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院手术治疗，无论住院手术治疗时间与生效之日是否间隔\n超过30 日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院手术治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院手术治疗，本公司承担给付该项保险\n金的责任。 \n被保险人因遭受意外事故或因疾病，经医院确诊且施行住院手术的，本公司根据被保险人所施行手术项目\n按附表2 标准给付手术医疗津贴，手术医疗津贴给付金额以5000 元为限，累计给付手术医疗津贴金额达到5000\n元时，对被保险人该项保险责任终止。 \n",
+              "page_number": 2,
+              "similarity_score": 0.7166725397109985,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+                "content_hash": "2ff4fdc3801b841586faa75d63513bb6006acd37309d45cfce7d66c7f296ca2d",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.28332746028900146,
+                "evidence_score": 0.7166725397109985,
+                "score_metric": "cosine",
+                "bm25_score": 81.66702446512629,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": " \n \n \n \n \n \n \n \n平安住院安心短期医疗保险条款 \n \n \n提示： \n条款正文中加粗显示的文字内容为免除本公司保险责任的条款，请注意仔细阅读。 \n \n",
+              "page_number": 1,
+              "similarity_score": 0.6709325313568115,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+                "content_hash": "da95121f1cf9aa19af82a6ebb41bde118658f5bd44bf71fc0c39bf8e6d9eb3b9",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3290674686431885,
+                "evidence_score": 0.6709325313568115,
+                "score_metric": "cosine",
+                "bm25_score": 88.11575216895761,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "第四条  保险责任 \n本合同保险责任包括一般住院医疗津贴、癌症住院医疗津贴和住院手术医疗津贴三部分，保障程度分为三\n档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投\n保档不得变更。 \n在本合同有效期内，本公司承担下列保险责任： \n（一）一般住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30\n日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n",
+              "page_number": 1,
+              "similarity_score": 0.6941668391227722,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+                "content_hash": "513d52c43c4a61e8ab27d3a8fafc35747dff4e8b118b513d78419d81b8fe1140",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3058331608772278,
+                "evidence_score": 0.6941668391227722,
+                "score_metric": "cosine",
+                "bm25_score": 82.36958040161969,
+                "rrf_score": 0.03125763125763126,
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "15 日的住院日数部分给付住院医疗津贴，否则，本公司对每次住院的住院医疗津贴给付以15 日为限。 \n在本合同有效期内，一般住院医疗津贴的累计给付日数最多为180 日，累计给付一般住院医疗津贴的日数\n平安养老〔2018〕医疗保险041 号 \n请扫描以查询验证条款 \n",
+              "page_number": 1,
+              "similarity_score": 0.6730062961578369,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+                "content_hash": "7362ba319b85b0b56c509bf552fa7670c8df6d36c7b18ece6ba459405f95a7f3",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3269937038421631,
+                "evidence_score": 0.6730062961578369,
+                "score_metric": "cosine",
+                "bm25_score": 86.0345078807072,
+                "rrf_score": 0.031009615384615385,
+                "citation_number": 5
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表1： \n平安住院安心短期医疗保险津贴额表 \n \n一档 \n二档 \n三档 \n每日住院津贴 \n",
+              "page_number": 7,
+              "similarity_score": 0.6290783286094666,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+                "content_hash": "6400660716e84481a9ee89a3a9ae7b8b0f86c1e9ec0060633cef998c8ce6872b",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 7,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.37092167139053345,
+                "evidence_score": 0.6290783286094666,
+                "score_metric": "cosine",
+                "bm25_score": 93.73554628860498,
+                "rrf_score": 0.030679156908665108,
+                "citation_number": 6
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表2： \n平安住院安心短期医疗保险津贴等级标准表 \n单位：次 \n \n序号   \n手术项目及津贴等级 \n序号 \n手术项目及津贴等级 \n 一  神经外科                     \n  \n（三） 肺和支气管                   \n  \n \n  \n \n",
+              "page_number": 8,
+              "similarity_score": 0.6464470624923706,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+                "content_hash": "3be466022a6ba161730b01a254e65f78b6929e1c3fc44af848359a7ae952300a",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 8,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3535529375076294,
+                "evidence_score": 0.6464470624923706,
+                "score_metric": "cosine",
+                "bm25_score": 86.19931562230332,
+                "rrf_score": 0.03057889822595705,
+                "citation_number": 7
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "被保险人因遭受意外事故或因疾病，经医院确诊必须住院治疗的，本公司自被保险人每次住院的第4 日起\n每日按约定的每日住院津贴给付一般住院医疗津贴，每次住院的给付日数为合理住院日数减3 日。 \n被保险人每次住院日数超过15 日的，须事先向本公司提出书面申请，经本公司同意后，本公司方对超过\n",
+              "page_number": 1,
+              "similarity_score": 0.6874347925186157,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+                "content_hash": "e0a3eb3a02a4e89f89c7da2232af9d443d7f40304c1dec8c893441c9aeb600da",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3125652074813843,
+                "evidence_score": 0.6874347925186157,
+                "score_metric": "cosine",
+                "bm25_score": 80.57730854632231,
+                "rrf_score": 0.030330882352941176,
+                "citation_number": 8
+              }
+            }
+          ],
+          "confidence_score": 0.7289477586746216,
+          "query_id": 112,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "diagnosis-f210da843ecb48888d642e577682f35e",
+          "scope_epoch": 1,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "zh",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": true
+        }
+      },
+      {
+        "case_id": "acc.zh.medical.waiting.zh",
+        "before_kind": "clarification",
+        "seconds": 8.977560100000119,
+        "actual": {
+          "type": "end",
+          "question": "平安住院安心短期医疗保险的一般住院疾病等待期多久？等待期内发病、之后才住院，以及意外和续保如何处理？",
+          "answer": "【结论】\n1. 一般住院医疗津贴的等待期为自合同生效日起 **30 日**。\n2. 若被保险人在等待期内发生疾病，并因此导致住院治疗，无论住院时间与生效之日是否相隔超过 30 日，保险公司均不承担给付该项保险金的责任。\n3. 以下两种情形无等待期：① 经审核同意续保后，续保的新合同成立并生效；② 被保险人因遭受意外事故导致住院治疗。\n\n【条款依据】\n- [4] 第四条“保险责任”第（一）项“一般住院医疗津贴”规定：自本合同生效日起 30 日为等待期；被保险人在等待期内发生疾病，由此导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过 30 日，本公司均不承担给付该项保险金的责任。\n- [4] 同项列明无等待期的情形：1. 在本公司根据“第七条 保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效的；2. 被保险人因遭受意外事故导致住院治疗的。\n- [4] 同项还规定：被保险人在保险期间内发生且延续至本合同满期日后 30 日内的住院治疗，本公司承担给付该项保险金的责任。\n- 需与一般住院医疗津贴区分的是：[1] 中“癌症住院医疗津贴”和 [2] 中“住院手术医疗津贴”分别规定各自的 30 日等待期；但这些属于不同保险责任，不能把 [1]、[2] 的规则并入一般住院医疗津贴。\n\n【不确定/边界】\n- 条款要求“在等待期内发生疾病”。现有片段没有说明“发生”的认定标准（例如以首次确诊日还是首次就诊日为准），因此无法判断某一具体发病时点是否属于“等待期内发生”。\n- 续保无等待期以“经本公司审核同意续保申请”且“续保的新合同成立并生效”为前提；片段未列明审核条件。\n- 意外无等待期限于“因遭受意外事故导致住院治疗”；片段未提供“意外事故”的定义及举证要求。\n- [5] 涉及一般住院医疗津贴每次住院 15 日给付限制及累计 180 日等内容；这些内容属于给付限制，不等同于等待期规则，不能替代 [4] 关于等待期的规定。",
+          "query_type": "general",
+          "response_time": 8.938595800000257,
+          "chunks_used": 8,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "达到180 日时，对被保险人该项保险责任终止。 \n（二）癌症住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内患癌症，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30 日，\n本公司均不承担给付该项保险金的责任。 \n在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并生效\n的无等待期。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n被保险人自本合同生效30 日后因初次患癌症，经医院确诊必须住院治疗的，本公司按其实际住院日数乘\n以每日癌症住院津贴给付癌症住院医疗津贴。 \n在本合同有效期内，癌症住院医疗津贴累计给付日数最多为180 日，累计给付癌症住院医疗津贴的日数达\n到180 日时，对被保险人该项保险责任终止。 \n（三）住院手术医疗津贴 \n",
+              "page_number": 2,
+              "similarity_score": 0.7289477586746216,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "9f7f7e448802e2479e83c9d52b68fe89af8679873374a60a8a12c5a14d700b5e",
+                "content_hash": "232f84653d0db6bb852e22770bcad85e028c5244bdb80a60ad6b6d3184dedbfb",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2710522413253784,
+                "evidence_score": 0.7289477586746216,
+                "score_metric": "cosine",
+                "bm25_score": 81.14294728559449,
+                "rrf_score": 0.03131881575727918,
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院手术治疗，无论住院手术治疗时间与生效之日是否间隔\n超过30 日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院手术治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院手术治疗，本公司承担给付该项保险\n金的责任。 \n被保险人因遭受意外事故或因疾病，经医院确诊且施行住院手术的，本公司根据被保险人所施行手术项目\n按附表2 标准给付手术医疗津贴，手术医疗津贴给付金额以5000 元为限，累计给付手术医疗津贴金额达到5000\n元时，对被保险人该项保险责任终止。 \n",
+              "page_number": 2,
+              "similarity_score": 0.7166725397109985,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d0b3ada54c2123c75cd2c55e2660b6a8280e4cc9e2b609167a9715195a1fa49a",
+                "content_hash": "2ff4fdc3801b841586faa75d63513bb6006acd37309d45cfce7d66c7f296ca2d",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 2,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.28332746028900146,
+                "evidence_score": 0.7166725397109985,
+                "score_metric": "cosine",
+                "bm25_score": 81.66702446512629,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": " \n \n \n \n \n \n \n \n平安住院安心短期医疗保险条款 \n \n \n提示： \n条款正文中加粗显示的文字内容为免除本公司保险责任的条款，请注意仔细阅读。 \n \n",
+              "page_number": 1,
+              "similarity_score": 0.6709325313568115,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fe26f1ce864f1d497e7a14743fe621d2144587e6ff557d3c4706522e4ee7f0e1",
+                "content_hash": "da95121f1cf9aa19af82a6ebb41bde118658f5bd44bf71fc0c39bf8e6d9eb3b9",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3290674686431885,
+                "evidence_score": 0.6709325313568115,
+                "score_metric": "cosine",
+                "bm25_score": 88.11575216895761,
+                "rrf_score": 0.03128054740957967,
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "第四条  保险责任 \n本合同保险责任包括一般住院医疗津贴、癌症住院医疗津贴和住院手术医疗津贴三部分，保障程度分为三\n档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投\n保档不得变更。 \n在本合同有效期内，本公司承担下列保险责任： \n（一）一般住院医疗津贴 \n自本合同生效日起30 日为等待期。 \n被保险人在等待期内发生疾病，由此而导致的住院治疗，无论住院治疗时间与生效之日是否间隔超过30\n日，本公司均不承担给付该项保险金的责任。 \n符合以下情形之一的无等待期： \n1．在本公司根据“第七条  保险期间与续保”约定审核同意投保人的续保申请后，续保的新合同成立并\n生效的； \n2．被保险人因遭受意外事故导致住院治疗的。 \n被保险人在保险期间内发生且延续至本合同满期日后30 日内的住院治疗，本公司承担给付该项保险金的\n责任。 \n",
+              "page_number": 1,
+              "similarity_score": 0.6941668391227722,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "dc0f4540ef6cd005cb69c8d547231e93055c3dc7d725d749250cc6cae501e9da",
+                "content_hash": "513d52c43c4a61e8ab27d3a8fafc35747dff4e8b118b513d78419d81b8fe1140",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3058331608772278,
+                "evidence_score": 0.6941668391227722,
+                "score_metric": "cosine",
+                "bm25_score": 82.36958040161969,
+                "rrf_score": 0.03125763125763126,
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "15 日的住院日数部分给付住院医疗津贴，否则，本公司对每次住院的住院医疗津贴给付以15 日为限。 \n在本合同有效期内，一般住院医疗津贴的累计给付日数最多为180 日，累计给付一般住院医疗津贴的日数\n平安养老〔2018〕医疗保险041 号 \n请扫描以查询验证条款 \n",
+              "page_number": 1,
+              "similarity_score": 0.6730062961578369,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b3801bd2bffe0c487f090ada7b35430a3a7e7c884c292a51531d005a768d8da6",
+                "content_hash": "7362ba319b85b0b56c509bf552fa7670c8df6d36c7b18ece6ba459405f95a7f3",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3269937038421631,
+                "evidence_score": 0.6730062961578369,
+                "score_metric": "cosine",
+                "bm25_score": 86.0345078807072,
+                "rrf_score": 0.031009615384615385,
+                "citation_number": 5
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表1： \n平安住院安心短期医疗保险津贴额表 \n \n一档 \n二档 \n三档 \n每日住院津贴 \n",
+              "page_number": 7,
+              "similarity_score": 0.6290783286094666,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "38878bfc661d64bd2eb46588fd3bee2bc0074d7b132928199c6a1b9c7d1f2121",
+                "content_hash": "6400660716e84481a9ee89a3a9ae7b8b0f86c1e9ec0060633cef998c8ce6872b",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 7,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.37092167139053345,
+                "evidence_score": 0.6290783286094666,
+                "score_metric": "cosine",
+                "bm25_score": 93.73554628860498,
+                "rrf_score": 0.030679156908665108,
+                "citation_number": 6
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "附表2： \n平安住院安心短期医疗保险津贴等级标准表 \n单位：次 \n \n序号   \n手术项目及津贴等级 \n序号 \n手术项目及津贴等级 \n 一  神经外科                     \n  \n（三） 肺和支气管                   \n  \n \n  \n \n",
+              "page_number": 8,
+              "similarity_score": 0.6464470624923706,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "fd4f905d9a920de095e982c021fed3e4c9001ea081829536321c609b2a1a3056",
+                "content_hash": "3be466022a6ba161730b01a254e65f78b6929e1c3fc44af848359a7ae952300a",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 8,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3535529375076294,
+                "evidence_score": 0.6464470624923706,
+                "score_metric": "cosine",
+                "bm25_score": 86.19931562230332,
+                "rrf_score": 0.03057889822595705,
+                "citation_number": 7
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+              "document_id": 1,
+              "document_name": "zh-medical.pdf",
+              "content": "被保险人因遭受意外事故或因疾病，经医院确诊必须住院治疗的，本公司自被保险人每次住院的第4 日起\n每日按约定的每日住院津贴给付一般住院医疗津贴，每次住院的给付日数为合理住院日数减3 日。 \n被保险人每次住院日数超过15 日的，须事先向本公司提出书面申请，经本公司同意后，本公司方对超过\n",
+              "page_number": 1,
+              "similarity_score": 0.6874347925186157,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "177a5f5ba3ff938c26645c4be70d5a63540700bb383cc2ab8612aa4e5a411f17",
+                "content_hash": "e0a3eb3a02a4e89f89c7da2232af9d443d7f40304c1dec8c893441c9aeb600da",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "zh-medical.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "zh-medical.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3125652074813843,
+                "evidence_score": 0.6874347925186157,
+                "score_metric": "cosine",
+                "bm25_score": 80.57730854632231,
+                "rrf_score": 0.030330882352941176,
+                "citation_number": 8
+              }
+            }
+          ],
+          "confidence_score": 0.7289477586746216,
+          "query_id": 113,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "diagnosis-9b33fd3c27e642ac81e4fd10686ac118",
+          "scope_epoch": 1,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "zh",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": true
+        }
+      }
+    ],
+    "status": "diagnosis_collected_not_semantically_scored",
+    "quality_acceptance_pass": false,
+    "embedding": {
+      "status": "ready",
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "device": "cpu",
+      "batch_size": 32,
+      "dimension": 1024,
+      "distance": "cosine",
+      "max_input_tokens": 512,
+      "embedding_profile": {
+        "fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+        "profile": {
+          "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "chunking": {
+            "context": "section-title-and-preceding-source-tail",
+            "generation_budget": "utf8-byte-upper-bound",
+            "generation_chunk_bytes": 2048,
+            "overlap": 40,
+            "size": 400,
+            "source_offsets": "characters",
+            "version": "page-clause-token-v1"
+          },
+          "dimension": 1024,
+          "distance": "cosine",
+          "encoder_versions": {
+            "langchain-huggingface": "1.2.3",
+            "sentence-transformers": "6.2.0",
+            "tokenizers": "0.21.4",
+            "transformers": "4.53.3"
+          },
+          "input_budget": {
+            "implicit_model_prompt": "disabled",
+            "max_tokens": 512,
+            "overflow": "reject",
+            "special_tokens": "included"
+          },
+          "local_assets_sha256": null,
+          "model_id": "BAAI/bge-m3",
+          "normalize_vectors": true,
+          "prefixes": {
+            "document_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "query_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+          },
+          "requested_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "schema_version": 1,
+          "text_preprocessing": {
+            "newlines": "space",
+            "normalization": "preserve",
+            "version": "local-text-v1"
+          },
+          "tokenizer_sha256": "9f35ab0cdefe78b2050c2de5cf30978fbeb659107b43ded81c091342ef8a6505"
+        }
+      },
+      "warnings": [
+        {
+          "code": "cpu_execution",
+          "message": "CPU encoding is active; processing may be slower"
+        }
+      ]
+    },
+    "local_preflight_seconds": 22.713148900000306,
+    "terminal_counts": {
+      "answer": 3
+    },
+    "error_codes": {},
+    "operational_pass": true
+  }
+}

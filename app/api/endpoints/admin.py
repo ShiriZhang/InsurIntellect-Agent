@@ -2,8 +2,12 @@
 管理员API端点
 """
 
+import asyncio
+from contextlib import closing
 import os
+from pathlib import Path
 import shutil
+import sqlite3
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -20,6 +24,13 @@ from app.models.schemas import (
 
 logger = get_logger(__name__)
 router = APIRouter()
+
+
+def _backup_sqlite(source, destination):
+    source_uri = Path(source).resolve().as_uri() + "?mode=ro"
+    with closing(sqlite3.connect(source_uri, uri=True)) as original:
+        with closing(sqlite3.connect(destination)) as backup:
+            original.backup(backup)
 
 
 @router.get("/system/info", summary="获取系统信息")
@@ -507,7 +518,7 @@ async def create_system_backup(
                 db_source = settings.DATABASE_URL.replace("sqlite:///", "")
                 if os.path.exists(db_source):
                     db_backup = os.path.join(backup_path, "database.db")
-                    shutil.copy2(db_source, db_backup)
+                    await asyncio.to_thread(_backup_sqlite, db_source, db_backup)
                     size = os.path.getsize(db_backup)
                     backup_info["components"].append({
                         "name": "database",

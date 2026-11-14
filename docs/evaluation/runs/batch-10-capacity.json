@@ -1,0 +1,780 @@
+{
+  "status": "generation_failure_observed",
+  "fixture": "one-page synthetic policies plus 200/201-page boundaries",
+  "ingestion": [
+    {
+      "document_id": 1,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 52.09675079998851
+    },
+    {
+      "document_id": 2,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 0.9232593999913661
+    },
+    {
+      "document_id": 3,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 0.9371833000041079
+    },
+    {
+      "document_id": 4,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0036880999978166
+    },
+    {
+      "document_id": 5,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0273229999875184
+    },
+    {
+      "document_id": 6,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0363166999886744
+    },
+    {
+      "document_id": 7,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 0.9540188999962993
+    },
+    {
+      "document_id": 8,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.334091199998511
+    },
+    {
+      "document_id": 9,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0504826999967918
+    },
+    {
+      "document_id": 10,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0534100999939255
+    },
+    {
+      "document_id": 11,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0910605000099167
+    },
+    {
+      "document_id": 12,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 0.9697968999971636
+    },
+    {
+      "document_id": 13,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0704695000022184
+    },
+    {
+      "document_id": 14,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.3844422999973176
+    },
+    {
+      "document_id": 15,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.1588290999934543
+    },
+    {
+      "document_id": 16,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.1471641999960411
+    },
+    {
+      "document_id": 17,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.1802440000028582
+    },
+    {
+      "document_id": 18,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.0708375999965938
+    },
+    {
+      "document_id": 19,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.4677437999926042
+    },
+    {
+      "document_id": 20,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.1925743999890983
+    },
+    {
+      "document_id": 21,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.4547334999952
+    },
+    {
+      "document_id": 22,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.437791800010018
+    },
+    {
+      "document_id": 23,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.2689405000128318
+    },
+    {
+      "document_id": 24,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.2609546999883605
+    },
+    {
+      "document_id": 25,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.4988842000020668
+    },
+    {
+      "document_id": 26,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.5208754999912344
+    },
+    {
+      "document_id": 27,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.525024000002304
+    },
+    {
+      "document_id": 28,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.3462772000057157
+    },
+    {
+      "document_id": 29,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.3818859000020893
+    },
+    {
+      "document_id": 30,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.334474199989927
+    },
+    {
+      "document_id": 31,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.5581329999986337
+    },
+    {
+      "document_id": 32,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.355297400004929
+    },
+    {
+      "document_id": 33,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.6031290999962948
+    },
+    {
+      "document_id": 34,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.5000766000011936
+    },
+    {
+      "document_id": 35,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.4760396000056062
+    },
+    {
+      "document_id": 36,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.6210069000080694
+    },
+    {
+      "document_id": 37,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.5295448000106262
+    },
+    {
+      "document_id": 38,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.5880174999911105
+    },
+    {
+      "document_id": 39,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.6748398000054294
+    },
+    {
+      "document_id": 40,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.5842855999944732
+    },
+    {
+      "document_id": 41,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.7636373999994248
+    },
+    {
+      "document_id": 42,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.6336894999985816
+    },
+    {
+      "document_id": 43,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.665006600000197
+    },
+    {
+      "document_id": 44,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.795765000002575
+    },
+    {
+      "document_id": 45,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.6990139999979874
+    },
+    {
+      "document_id": 46,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 2.0562406000099145
+    },
+    {
+      "document_id": 47,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.7281927000003634
+    },
+    {
+      "document_id": 48,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 1.682416600000579
+    },
+    {
+      "document_id": 49,
+      "pages_submitted": 1,
+      "page_count": 1,
+      "status": "ready",
+      "error": null,
+      "seconds": 2.0600815000070725
+    },
+    {
+      "document_id": 50,
+      "pages_submitted": 200,
+      "page_count": 200,
+      "status": "ready",
+      "error": null,
+      "seconds": 50.3256027999887
+    }
+  ],
+  "queries": [
+    {
+      "mode": "qa",
+      "first_token_seconds": 15.685838400007924,
+      "completion_seconds": 96.3685461999994,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "timeout",
+      "answer": "[Conclusion]\nThe request timed out; the answer is incomplete.\n\n[Clause evidence]\nThe request timed out; the answer is incomplete.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+      "coverage": []
+    },
+    {
+      "mode": "qa",
+      "first_token_seconds": 12.28542749999906,
+      "completion_seconds": 92.749141399996,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "timeout",
+      "answer": "[Conclusion]\nThe request timed out; the answer is incomplete.\n\n[Clause evidence]\nThe request timed out; the answer is incomplete.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+      "coverage": []
+    },
+    {
+      "mode": "qa",
+      "first_token_seconds": 16.138614200011943,
+      "completion_seconds": 95.33227660000557,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "timeout",
+      "answer": "[Conclusion]\nThe request timed out; the answer is incomplete.\n\n[Clause evidence]\nThe request timed out; the answer is incomplete.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+      "coverage": []
+    },
+    {
+      "mode": "compare",
+      "first_token_seconds": 4.21072329999879,
+      "completion_seconds": 43.10848870000336,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "answer",
+      "answer": "[Conclusion]\n\nEach policy is separate; no terms are combined across them.\n\n- **benchmark-1.pdf [1]:** Waiting period is **31 days from policy inception**. The waiting period **does not apply to accidental injury**.\n- **benchmark-2.pdf [2]:** Waiting period is **32 days from policy inception**. The waiting period **does not apply to accidental injury**.\n- **benchmark-3.pdf [3]:** Waiting period is **33 days from policy inception**. The waiting period **does not apply to accidental injury**.\n- **benchmark-4.pdf [4]:** Waiting period is **34 days from policy inception**. The waiting period **does not apply to accidental injury**.\n- **benchmark-5.pdf [5]:** Waiting period is **35 days from policy inception**. The waiting period **does not apply to accidental injury**.\n\nSo the difference is only in the length of the waiting period (31, 32, 33, 34, 35 days respectively); the accidental-injury exception is worded identically in all five.\n\n[Clause evidence]\n\n**benchmark-1.pdf [1]** — Section 1:\n1. Waiting period requirement: 31 days from policy inception [1].\n2. Accident exception: the waiting period does not apply to accidental injury [1].\n\n**benchmark-2.pdf [2]** — Section 1:\n1. Waiting period requirement: 32 days from policy inception [2].\n2. Accident exception: the waiting period does not apply to accidental injury [2].\n\n**benchmark-3.pdf [3]** — Section 1:\n1. Waiting period requirement: 33 days from policy inception [3].\n2. Accident exception: the waiting period does not apply to accidental injury [3].\n\n**benchmark-4.pdf [4]** — Section 1:\n1. Waiting period requirement: 34 days from policy inception [4].\n2. Accident exception: the waiting period does not apply to accidental injury [4].\n\n**benchmark-5.pdf [5]** — Section 1:\n1. Waiting period requirement: 35 days from policy inception [5].\n2. Accident exception: the waiting period does not apply to accidental injury [5].\n\nIn every policy, the timing condition is measured **from policy inception**, and the exception is stated only for **accidental injury** — it is not a general removal of the waiting period [1][2][3][4][5].\n\n[Uncertainty / boundaries]\n\n- The excerpts contain only the Section 1 waiting-period wording; there is **insufficient evidence** on how \"accidental injury\" is defined, what proof or conditions attach to the exception, or whether any other waiting periods, exceptions or exclusions exist in these policies [1][2][3][4][5].\n- The excerpts do not state what benefit the waiting period applies to, or any payment/deadline conditions beyond the waiting period itself; those points cannot be assessed on the supplied evidence.\n- Nothing indicates the policies share terms; each figure above applies only to its own document [1][2][3][4][5].",
+      "coverage": [
+        {
+          "document_id": 1,
+          "document_name": "benchmark-1.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 2,
+          "document_name": "benchmark-2.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 3,
+          "document_name": "benchmark-3.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 4,
+          "document_name": "benchmark-4.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 5,
+          "document_name": "benchmark-5.pdf",
+          "status": "evidence"
+        }
+      ]
+    },
+    {
+      "mode": "compare",
+      "first_token_seconds": 8.144762000010815,
+      "completion_seconds": 40.741912900004536,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "answer",
+      "answer": "[Conclusion]\nPolicy 1 [1]: waiting period is 31 days from policy inception; the waiting period does not apply to accidental injury.\nPolicy 2 [2]: waiting period is 32 days from policy inception; the waiting period does not apply to accidental injury.\nPolicy 3 [3]: waiting period is 33 days from policy inception; the waiting period does not apply to accidental injury.\nPolicy 4 [4]: waiting period is 34 days from policy inception; the waiting period does not apply to accidental injury.\nPolicy 5 [5]: waiting period is 35 days from policy inception; the waiting period does not apply to accidental injury.\n\n[Clause evidence]\nPolicy 1, benchmark-1.pdf, page 1: “Section 1 Waiting period: 31 days from policy inception. The waiting period does not apply to accidental injury.” [1]\nPolicy 2, benchmark-2.pdf, page 1: “Section 1 Waiting period: 32 days from policy inception. The waiting period does not apply to accidental injury.” [2]\nPolicy 3, benchmark-3.pdf, page 1: “Section 1 Waiting period: 33 days from policy inception. The waiting period does not apply to accidental injury.” [3]\nPolicy 4, benchmark-4.pdf, page 1: “Section 1 Waiting period: 34 days from policy inception. The waiting period does not apply to accidental injury.” [4]\nPolicy 5, benchmark-5.pdf, page 1: “Section 1 Waiting period: 35 days from policy inception. The waiting period does not apply to accidental injury.” [5]\n\nFor each policy, the stated timing condition is measured from policy inception, and the stated exception is limited to accidental injury; the excerpt does not state any other exception to the waiting period.\n\n[Uncertainty / boundaries]\nThe evidence is limited to page 1 excerpts of Section 1. The excerpts do not define “accidental injury,” do not specify whether the exception applies to every benefit or only to a particular benefit, and do not provide other waiting-period conditions. Insufficient evidence exists to state more than the quoted waiting period and accidental-injury exception for each policy.",
+      "coverage": [
+        {
+          "document_id": 1,
+          "document_name": "benchmark-1.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 2,
+          "document_name": "benchmark-2.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 3,
+          "document_name": "benchmark-3.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 4,
+          "document_name": "benchmark-4.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 5,
+          "document_name": "benchmark-5.pdf",
+          "status": "evidence"
+        }
+      ]
+    },
+    {
+      "mode": "compare",
+      "first_token_seconds": 13.1405708000093,
+      "completion_seconds": 37.83494320001046,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "answer",
+      "answer": "[Conclusion]\nPolicy 1: 31-day waiting period from policy inception; the waiting period does not apply to accidental injury [1].  \nPolicy 2: 32-day waiting period from policy inception; the waiting period does not apply to accidental injury [2].  \nPolicy 3: 33-day waiting period from policy inception; the waiting period does not apply to accidental injury [3].  \nPolicy 4: 34-day waiting period from policy inception; the waiting period does not apply to accidental injury [4].  \nPolicy 5: 35-day waiting period from policy inception; the waiting period does not apply to accidental injury [5].  \n\n[Clause evidence]\n- **benchmark-1.pdf [1]**: Section 1 Waiting period is **31 days from policy inception**. Exception: **the waiting period does not apply to accidental injury** [1].\n- **benchmark-2.pdf [2]**: Section 1 Waiting period is **32 days from policy inception**. Exception: **the waiting period does not apply to accidental injury** [2].\n- **benchmark-3.pdf [3]**: Section 1 Waiting period is **33 days from policy inception**. Exception: **the waiting period does not apply to accidental injury** [3].\n- **benchmark-4.pdf [4]**: Section 1 Waiting period is **34 days from policy inception**. Exception: **the waiting period does not apply to accidental injury** [4].\n- **benchmark-5.pdf [5]**: Section 1 Waiting period is **35 days from policy inception**. Exception: **the waiting period does not apply to accidental injury** [5].\n\n[Uncertainty / boundaries]\nThe excerpts do not define “accidental injury” or state any further conditions for the accident exception. They also do not provide the policy inception dates, so the calendar end date of each waiting period cannot be calculated from the supplied text. No other waiting-period exceptions, exclusions, or stopping rules are evidenced. Any additional coverage condition for accidental injury is **insufficient evidence** in the supplied excerpts.",
+      "coverage": [
+        {
+          "document_id": 1,
+          "document_name": "benchmark-1.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 2,
+          "document_name": "benchmark-2.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 3,
+          "document_name": "benchmark-3.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 4,
+          "document_name": "benchmark-4.pdf",
+          "status": "evidence"
+        },
+        {
+          "document_id": 5,
+          "document_name": "benchmark-5.pdf",
+          "status": "evidence"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "load_seconds": 47.28663049999159,
+      "device": "cpu"
+    },
+    {
+      "load_seconds": 2.6557862000045134,
+      "device": "cpu"
+    }
+  ],
+  "generation_model": "deepseek-flash",
+  "similarity_threshold": 0.32,
+  "generation_context": 1000000,
+  "maximum_output": 393216,
+  "cuda_available": false,
+  "embedding": {
+    "status": "ready",
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "cpu",
+    "batch_size": 32,
+    "dimension": 1024,
+    "distance": "cosine",
+    "max_input_tokens": 512,
+    "embedding_profile": {
+      "fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+      "profile": {
+        "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "chunking": {
+          "context": "section-title-and-preceding-source-tail",
+          "generation_budget": "utf8-byte-upper-bound",
+          "generation_chunk_bytes": 2048,
+          "overlap": 40,
+          "size": 400,
+          "source_offsets": "characters",
+          "version": "page-clause-token-v1"
+        },
+        "dimension": 1024,
+        "distance": "cosine",
+        "encoder_versions": {
+          "langchain-huggingface": "1.2.3",
+          "sentence-transformers": "6.2.0",
+          "tokenizers": "0.21.4",
+          "transformers": "4.53.3"
+        },
+        "input_budget": {
+          "implicit_model_prompt": "disabled",
+          "max_tokens": 512,
+          "overflow": "reject",
+          "special_tokens": "included"
+        },
+        "local_assets_sha256": null,
+        "model_id": "BAAI/bge-m3",
+        "normalize_vectors": true,
+        "prefixes": {
+          "document_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+          "query_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "requested_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "schema_version": 1,
+        "text_preprocessing": {
+          "newlines": "space",
+          "normalization": "preserve",
+          "version": "local-text-v1"
+        },
+        "tokenizer_sha256": "9f35ab0cdefe78b2050c2de5cf30978fbeb659107b43ded81c091342ef8a6505"
+      }
+    },
+    "warnings": [
+      {
+        "code": "cpu_execution",
+        "message": "CPU encoding is active; processing may be slower"
+      }
+    ]
+  },
+  "query_embedding": {
+    "status": "not_checked",
+    "model": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "device": "cpu",
+    "batch_size": 32,
+    "dimension": 1024,
+    "distance": "cosine",
+    "max_input_tokens": 512,
+    "embedding_profile": {
+      "fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+      "profile": {
+        "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "chunking": {
+          "context": "section-title-and-preceding-source-tail",
+          "generation_budget": "utf8-byte-upper-bound",
+          "generation_chunk_bytes": 2048,
+          "overlap": 40,
+          "size": 400,
+          "source_offsets": "characters",
+          "version": "page-clause-token-v1"
+        },
+        "dimension": 1024,
+        "distance": "cosine",
+        "encoder_versions": {
+          "langchain-huggingface": "1.2.3",
+          "sentence-transformers": "6.2.0",
+          "tokenizers": "0.21.4",
+          "transformers": "4.53.3"
+        },
+        "input_budget": {
+          "implicit_model_prompt": "disabled",
+          "max_tokens": 512,
+          "overflow": "reject",
+          "special_tokens": "included"
+        },
+        "local_assets_sha256": null,
+        "model_id": "BAAI/bge-m3",
+        "normalize_vectors": true,
+        "prefixes": {
+          "document_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+          "query_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+        },
+        "requested_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "schema_version": 1,
+        "text_preprocessing": {
+          "newlines": "space",
+          "normalization": "preserve",
+          "version": "local-text-v1"
+        },
+        "tokenizer_sha256": "9f35ab0cdefe78b2050c2de5cf30978fbeb659107b43ded81c091342ef8a6505"
+      }
+    },
+    "warnings": [
+      {
+        "code": "cpu_execution",
+        "message": "CPU encoding is active; processing may be slower"
+      }
+    ]
+  },
+  "beyond_capacity": {
+    "document_id": 51,
+    "pages_submitted": 1,
+    "page_count": 1,
+    "status": "ready",
+    "error": null,
+    "seconds": 5.178375600007712
+  },
+  "capacity_warning": "超过 50 份设计规模，仍可继续上传。",
+  "above_page_limit": {
+    "document_id": 52,
+    "pages_submitted": 201,
+    "page_count": null,
+    "status": "failed",
+    "error": "page_limit_exceeded",
+    "seconds": 1.4167238999943947
+  },
+  "observed_seconds": {
+    "qa": {
+      "first_token_seconds": {
+        "median": 15.685838400007924,
+        "max": 16.138614200011943
+      },
+      "completion_seconds": {
+        "median": 95.33227660000557,
+        "max": 96.3685461999994
+      }
+    },
+    "compare": {
+      "first_token_seconds": {
+        "median": 8.144762000010815,
+        "max": 13.1405708000093
+      },
+      "completion_seconds": {
+        "median": 40.741912900004536,
+        "max": 43.10848870000336
+      }
+    }
+  },
+  "process_peak_rss_bytes": 4966543360,
+  "cuda_peak_allocated_bytes": null,
+  "single_selection_recheck": [
+    {
+      "mode": "qa",
+      "first_token_seconds": null,
+      "completion_seconds": 21.077686499993433,
+      "provider_calls": [],
+      "answer_kind": "timeout",
+      "answer": "[Conclusion]\nThe request timed out; the answer is incomplete.\n\n[Clause evidence]\nThe request timed out; the answer is incomplete.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+      "coverage": []
+    },
+    {
+      "mode": "qa",
+      "first_token_seconds": 12.532467500001076,
+      "completion_seconds": 14.285999200001243,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "answer",
+      "answer": "[Conclusion]\nThe waiting period is 31 days from policy inception. The waiting period does not apply to accidental injury. [1]\n\n[Clause evidence]\nSection 1 states: “Waiting period: 31 days from policy inception.” [1]\nIt also states: “The waiting period does not apply to accidental injury.” [1]\n\n[Uncertainty / boundaries]\nThe excerpt does not define “accidental injury,” does not state any other exceptions to the waiting period, and does not address whether coverage must still be in force at a specified event. No evidence from [2] was provided. [1]",
+      "coverage": []
+    },
+    {
+      "mode": "qa",
+      "first_token_seconds": 3.124125999995158,
+      "completion_seconds": 4.375726099999156,
+      "provider_calls": [
+        {
+          "stream": true
+        }
+      ],
+      "answer_kind": "answer",
+      "answer": "[Conclusion]\nThe waiting period is **31 days from policy inception**. The waiting period **does not apply to accidental injury** [1].\n\n[Clause evidence]\n- **Waiting period:** “31 days from policy inception” [1].\n- **Accident exception:** “The waiting period does not apply to accidental injury” [1].\n\n[Uncertainty / boundaries]\nThe supplied excerpt does not define “accidental injury” or state whether any other exceptions apply. No [2] evidence was supplied.",
+      "coverage": []
+    }
+  ],
+  "recheck_ready_documents": 51
+}

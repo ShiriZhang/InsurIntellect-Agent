@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.core.app_logging import get_logger
 from app.core.config import settings
+from app.core.database import enable_sqlite_wal
 from app.core.schema_migrations import migrate_schema
 from app.models.database_models import DeletionTask, Document, DocumentChunk, IngestionAttempt
 from app.services.document_chunking import ChunkBudgetError, chunk_document
@@ -61,6 +62,8 @@ class DocumentIngestionService:
         self.last_error = None
 
     def initialize(self):
+        with self.engine.connect() as connection:
+            enable_sqlite_wal(connection)
         with self.engine.begin() as connection:
             migrate_schema(connection)
 

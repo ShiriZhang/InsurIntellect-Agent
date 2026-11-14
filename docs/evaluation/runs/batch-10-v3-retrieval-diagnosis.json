@@ -1,0 +1,200 @@
+[
+  {
+    "case_id": "v3.zh-medical.original-bills.zh",
+    "expected_page": 4,
+    "anchor_in_raw": true,
+    "anchor_in_context": true,
+    "raw_pages": [
+      4,
+      5,
+      1,
+      2,
+      4,
+      5,
+      1,
+      2,
+      7,
+      8,
+      1,
+      2,
+      3,
+      2,
+      3
+    ],
+    "context_pages": [
+      4,
+      1,
+      7,
+      2,
+      5,
+      2,
+      8,
+      3
+    ]
+  },
+  {
+    "case_id": "v3.zh-medical.original-bills.en",
+    "expected_page": 4,
+    "anchor_in_raw": false,
+    "anchor_in_context": false,
+    "raw_pages": [
+      8,
+      7,
+      8,
+      2,
+      3,
+      10,
+      10,
+      10,
+      2,
+      3,
+      7,
+      8
+    ],
+    "context_pages": [
+      8,
+      7,
+      2,
+      10,
+      10,
+      10,
+      3
+    ]
+  },
+  {
+    "case_id": "v3.zh-critical-illness.rejection-notice.zh",
+    "expected_page": 3,
+    "anchor_in_raw": true,
+    "anchor_in_context": true,
+    "raw_pages": [
+      3,
+      4,
+      2,
+      3,
+      3,
+      4,
+      2,
+      2,
+      3,
+      3,
+      4,
+      2,
+      3,
+      1,
+      2
+    ],
+    "context_pages": [
+      3,
+      2,
+      2,
+      1,
+      4,
+      3,
+      2
+    ]
+  },
+  {
+    "case_id": "v3.zh-critical-illness.rejection-notice.en",
+    "expected_page": 3,
+    "anchor_in_raw": false,
+    "anchor_in_context": false,
+    "raw_pages": [
+      4,
+      5,
+      2,
+      2,
+      3,
+      6,
+      7,
+      11,
+      12,
+      4,
+      5,
+      7,
+      8,
+      2,
+      3
+    ],
+    "context_pages": [
+      4,
+      2,
+      2,
+      6,
+      11,
+      7,
+      5,
+      3,
+      7,
+      12,
+      8
+    ]
+  },
+  {
+    "case_id": "v3.zh-critical-illness.diagnosis-proof.zh",
+    "expected_page": 3,
+    "anchor_in_raw": true,
+    "anchor_in_context": true,
+    "raw_pages": [
+      3,
+      4,
+      2,
+      12,
+      9,
+      10,
+      10,
+      11,
+      1,
+      2,
+      10,
+      11,
+      2,
+      3
+    ],
+    "context_pages": [
+      3,
+      2,
+      12,
+      9,
+      10,
+      1,
+      2,
+      4,
+      10,
+      11,
+      2
+    ]
+  },
+  {
+    "case_id": "v3.zh-critical-illness.diagnosis-proof.en",
+    "expected_page": 3,
+    "anchor_in_raw": false,
+    "anchor_in_context": false,
+    "raw_pages": [
+      8,
+      9,
+      2,
+      4,
+      5,
+      11,
+      12,
+      8,
+      9,
+      11,
+      12,
+      4,
+      5,
+      2,
+      3
+    ],
+    "context_pages": [
+      8,
+      2,
+      4,
+      11,
+      2,
+      9,
+      5,
+      12
+    ]
+  }
+]

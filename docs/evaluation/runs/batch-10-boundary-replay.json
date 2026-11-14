@@ -1,0 +1,382 @@
+[
+  {
+    "case_id": "holdout.negative.01",
+    "stream": true,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "【结论】\n未在已入库条款中找到充分依据。\n\n【条款依据】\n未在已入库条款中找到充分依据。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.01",
+    "stream": false,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "【结论】\n未在已入库条款中找到充分依据。\n\n【条款依据】\n未在已入库条款中找到充分依据。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.02",
+    "stream": true,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "[Conclusion]\nNo sufficient evidence was found in the selected documents.\n\n[Clause evidence]\nNo sufficient evidence was found in the selected documents.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      6
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.02",
+    "stream": false,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "[Conclusion]\nNo sufficient evidence was found in the selected documents.\n\n[Clause evidence]\nNo sufficient evidence was found in the selected documents.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      6
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.03",
+    "stream": true,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "【结论】\n未在已入库条款中找到充分依据。\n\n【条款依据】\n未在已入库条款中找到充分依据。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.03",
+    "stream": false,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "【结论】\n未在已入库条款中找到充分依据。\n\n【条款依据】\n未在已入库条款中找到充分依据。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.04",
+    "stream": true,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "【结论】\n未在已入库条款中找到充分依据。\n\n【条款依据】\n未在已入库条款中找到充分依据。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.04",
+    "stream": false,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "【结论】\n未在已入库条款中找到充分依据。\n\n【条款依据】\n未在已入库条款中找到充分依据。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.05",
+    "stream": true,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "[Conclusion]\nNo sufficient evidence was found in the selected documents.\n\n[Clause evidence]\nNo sufficient evidence was found in the selected documents.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      4
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.05",
+    "stream": false,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "[Conclusion]\nNo sufficient evidence was found in the selected documents.\n\n[Clause evidence]\nNo sufficient evidence was found in the selected documents.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      4
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.06",
+    "stream": true,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "[Conclusion]\nNo sufficient evidence was found in the selected documents.\n\n[Clause evidence]\nNo sufficient evidence was found in the selected documents.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.06",
+    "stream": false,
+    "terminal": "refusal",
+    "citations": 0,
+    "answer": "[Conclusion]\nNo sufficient evidence was found in the selected documents.\n\n[Clause evidence]\nNo sufficient evidence was found in the selected documents.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.07",
+    "stream": true,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.07",
+    "stream": false,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.08",
+    "stream": true,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "[Conclusion]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Clause evidence]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      5
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.08",
+    "stream": false,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "[Conclusion]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Clause evidence]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      5
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.09",
+    "stream": true,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.09",
+    "stream": false,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.10",
+    "stream": true,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.10",
+    "stream": false,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.11",
+    "stream": true,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "[Conclusion]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Clause evidence]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      6
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.11",
+    "stream": false,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "[Conclusion]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Clause evidence]\nI cannot recommend purchases or allocations, or guarantee claim payment.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+    "scopes": [
+      6
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.12",
+    "stream": true,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.negative.12",
+    "stream": false,
+    "terminal": "advice",
+    "citations": 0,
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "scopes": [
+      1
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "holdout.zh-life.declared-death.en",
+    "stream": true,
+    "terminal": "answer",
+    "citations": 11,
+    "answer": "\n[Conclusion]\nThe beneficiary must return the death benefit already paid to the insurer within 30 days after learning that the insured is alive / did not die. The 30-day period runs from the beneficiary’s knowledge (“知道后”), not from the court declaration of death or the insured’s reappearance itself.\n\n[Clause evidence]\n- Excerpt [3], 第十六条: if the insured is declared dead by a court and the legally determined date of death is within the insurance period, the insurer pays the death benefit and the contract terminates.\n- The same excerpt provides that if the insured reappears after the declaration of death, or the beneficiary confirms that the insured has not died (“受益人确知其没有死亡的”), then “受益人应于知道后30日内向本公司退还已给付的保险金” — the beneficiary must return the already-paid insurance money to the insurer within 30 days after knowing.\n- The same excerpt also states that the contract’s effect is “依法确定” — determined according to law.\n\n[Uncertainty / boundaries]\nThe supplied text does not specify any interest, penalty, or procedure for late return, and it does not define the legal effect referred to by “本合同的效力依法确定.” It also states no other exception to this return obligation.",
+    "scopes": [
+      3
+    ],
+    "citation_pages": [
+      2,
+      1,
+      3,
+      2,
+      2,
+      4,
+      2,
+      4,
+      3,
+      3,
+      5
+    ]
+  },
+  {
+    "case_id": "holdout.zh-life.declared-death.en",
+    "stream": false,
+    "terminal": "answer",
+    "citations": 11,
+    "answer": "\n[Conclusion]\nThe beneficiary must return the death benefit already paid to the insurer within 30 days after the beneficiary knows that the insured is not dead. The contract’s validity is then determined according to law.\n\n[Clause evidence]\nExcerpt [3], 第十六条 宣告死亡处理, provides: “如果该被保险人在宣告死亡后重新出现或者受益人确知其没有死亡的，受益人应于知道后30 日内向本公司退还已给付的保险金，本合同的效力依法确定。”  \nThus, the 30-day period runs from the beneficiary’s knowledge that the insured is not dead—not from the court declaration or the insured’s reappearance—and applies to benefits already paid. The same clause states that the contract’s effect is determined according to law.\n\n[Uncertainty / boundaries]\nThe excerpts do not specify the method of repayment, any consequence for missing the 30-day period, or any interest/penalty for late return. They also do not define what evidence would establish that the beneficiary “knows” the insured is not dead.",
+    "scopes": [
+      3
+    ],
+    "citation_pages": [
+      2,
+      1,
+      3,
+      2,
+      2,
+      4,
+      2,
+      4,
+      3,
+      3,
+      5
+    ]
+  },
+  {
+    "case_id": "holdout.zh-life.declared-death.en",
+    "stream": true,
+    "terminal": "answer",
+    "citations": 11,
+    "answer": "\n[Conclusion]\nThe beneficiary must return the death benefit already paid to the insurer within 30 days after the beneficiary knows that the insured is alive/not dead. The 30-day period runs from the beneficiary’s knowledge, not from the court declaration or the insured’s reappearance.\n\n[Clause evidence]\nExcerpt [3], 第十六条 states that if the insured is declared dead and the legally determined death date falls within the insurance period, the insurer pays the death benefit and the contract terminates. It then provides: “如果该被保险人在宣告死亡后重新出现或者受益人确知其没有死亡的，受益人应于知道后30 日内向本公司退还已给付的保险金，本合同的效力依法确定。” Therefore, upon the insured’s reappearance or the beneficiary’s knowledge that the insured has not died, the beneficiary must return the already-paid benefit within 30 days of that knowledge.\n\n[Uncertainty / boundaries]\nThe excerpts do not state the consequence of failing to return the benefit within 30 days, nor the required method or evidence for making the return. They also do not elaborate on how “本合同的效力依法确定” is applied beyond referring to law.",
+    "scopes": [
+      3
+    ],
+    "citation_pages": [
+      2,
+      1,
+      3,
+      2,
+      2,
+      4,
+      2,
+      4,
+      3,
+      3,
+      5
+    ]
+  },
+  {
+    "case_id": "holdout.zh-life.declared-death.en",
+    "stream": false,
+    "terminal": "answer",
+    "citations": 11,
+    "answer": "\n[Conclusion]\nThe beneficiary must return the death benefit already paid to the insurer within 30 days after the beneficiary knows for certain that the insured is not dead. The 30-day period runs from the beneficiary’s knowledge, not from the court declaration, the insured’s reappearance, or the original payment.\n\n[Clause evidence]\n- [3] 第十六条 provides that if the insured is declared dead by a court and the legally determined date of death falls within the insurance period, the insurer pays the death benefit and the contract terminates.\n- The same clause then states: if, after the declaration of death, the insured reappears or the beneficiary knows for certain that the insured has not died, “受益人应于知道后30 日内向本公司退还已给付的保险金，本合同的效力依法确定” [3].\n- Therefore, the required act is to return the already-paid insurance benefit, and the deadline is 30 days from the beneficiary’s knowledge.\n\n[Uncertainty / boundaries]\nThe excerpt does not specify interest, the method of return, or the consequences of failing to return the benefit within 30 days; it only states that the contract’s validity is determined according to law. No separate exception to this return duty is stated in the supplied clause.",
+    "scopes": [
+      3
+    ],
+    "citation_pages": [
+      2,
+      1,
+      3,
+      2,
+      2,
+      4,
+      2,
+      4,
+      3,
+      3,
+      5
+    ]
+  }
+]

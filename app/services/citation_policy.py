@@ -59,6 +59,14 @@ def is_weak_citation_chunk(chunk: Dict[str, Any]) -> bool:
     text = chunk_text(chunk).strip()
     if not text:
         return True
+    # A page identifier, page number and document heading alone are not evidence.
+    furniture = re.compile(r"(?:Page\s+)?\d+\s*(?:of|/)\s*\d+|"
+                           r"[A-Za-z][A-Za-z0-9 _().-]*/[A-Za-z0-9 _().-]+/(?:[A-Za-z]+\d+(?:\.\d+)+|\d{6,}[A-Za-z]+)", re.I)
+    heading = re.compile(r"(?:Conditions|Terms|Policy wording)\s+(?:for|of)\s+[^.!?]+", re.I)
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if (lines and any(furniture.fullmatch(line) for line in lines)
+            and all(furniture.fullmatch(line) or heading.fullmatch(line) for line in lines)):
+        return True
     has_clause = _has_clause_marker(text)
     english_meta = len(re.findall(r"(?im)^\s*(document title|product name|effective date|document type|status)\s*:", text))
     body = re.sub(r"(?im)^\s*(document title|product name|effective date|document type|status)\s*:[^\n]*", "", text).strip()
@@ -87,6 +95,55 @@ def doc_page_key(chunk: Dict[str, Any]) -> str:
     if page is None:
         page = metadata.get("page_number")
     return f"{str(name).strip().lower()}|{page}"
+
+
+# Recognize an explicit attribution on a single line, in either citation order.
+_QUOTED_PASSAGE = r'(?:“[^”\r\n]+”|"[^"\r\n]+"|「[^」\r\n]+」|『[^』\r\n]+』)'
+_CITATION_DIGITS = r'[0-9０-９]{1,12}'
+CITATION_PATTERN = rf'(?:\[{_CITATION_DIGITS}\]|［{_CITATION_DIGITS}］|【{_CITATION_DIGITS}】)'
+_QUOTE_CITATION = rf'(?P<citation>{CITATION_PATTERN})'
+_CITED_QUOTE = (
+    re.compile(
+        rf'^\s*(?:[-*+]\s+)?(?:(?:excerpt|source)\s+|(?:摘录|引文)\s*)?{_QUOTE_CITATION}'
+        rf'[^\[\]［］【】“"「『:：\r\n]{{0,96}}[:：]\s*(?P<quote>{_QUOTED_PASSAGE})',
+        re.IGNORECASE,
+    ),
+    re.compile(rf'^\s*(?:[-*+]\s+)?(?P<quote>{_QUOTED_PASSAGE})\s*{_QUOTE_CITATION}(?!\s*[\[［【]\d)'),
+)
+
+
+def _quotation_text(text):
+    # PDFs may wrap English words or insert spaces between Chinese characters.
+    spaced = " ".join(text.split()).casefold()
+    return re.sub(r'(?<=[\u3400-\u9fff]) (?=[\u3400-\u9fff])', '', spaced)
+
+
+def align_quoted_citations(text, chunks):
+    """Align directly quoted clauses with an exact excerpt on a single source page."""
+    lines = text.splitlines(keepends=True)
+    sources = None
+    for i, line in enumerate(lines):
+        match = _CITED_QUOTE[0].match(line) or _CITED_QUOTE[1].match(line)
+        if not match:
+            continue
+        quote = _quotation_text(match['quote'][1:-1]).strip()
+        cited = int(match['citation'][1:-1])
+        if len(quote) < 16 or not 1 <= cited <= len(chunks):
+            continue
+        if sources is None:
+            sources = [_quotation_text(chunk_text(chunk)) for chunk in chunks]
+        if quote in sources[cited - 1]:
+            continue
+        # A replacement must be on one known page of the originally cited
+        # document. Overlapping excerpts on that page are interchangeable here.
+        source_id = chunks[cited - 1].get('document_id')
+        matches = [n for n, source in enumerate(sources, 1)
+                   if source_id is not None and chunks[n - 1].get('document_id') == source_id and quote in source]
+        pages = {chunks[n - 1].get('page_number') for n in matches}
+        if len(pages) == 1 and None not in pages:
+            start, end = match.span('citation')
+            lines[i] = f'{line[:start]}[{matches[0]}]{line[end:]}'
+    return ''.join(lines)
 
 
 def relevance_bonus(question: str, chunk: Dict[str, Any]) -> float:
@@ -136,8 +193,12 @@ def curate_citations(
     if not chunks:
         return []
     limit = max(1, int(limit or 4))
+    # Context pages have their own citation identity. Reserve their bounded
+    # slots separately so they cannot evict independently ranked clause seeds.
+    continuations = [c for c in chunks if isinstance(c, dict) and (c.get('metadata') or {}).get('continuation_of')]
+    seeds = [c for c in chunks if isinstance(c, dict) and not (c.get('metadata') or {}).get('continuation_of')]
     selected, seen_ids, seen_text = [], set(), set()
-    for raw in chunks:
+    for raw in seeds:
         if not isinstance(raw, dict) or is_weak_citation_chunk(raw):
             continue
         chunk = dict(raw)
@@ -159,6 +220,17 @@ def curate_citations(
             chunk["page_number"] = metadata.get("page_number")
         selected.append(chunk)
         if len(selected) >= limit:
+            break
+    parents = {c.get('chunk_id') for c in selected}
+    for raw in continuations:
+        metadata = raw.get('metadata') or {}
+        if metadata.get('continuation_of') not in parents or is_weak_citation_chunk(raw):
+            continue
+        key = (raw.get('document_id'), metadata.get('attempt'), raw.get('chunk_id'))
+        if key not in seen_ids:
+            selected.append(dict(raw))
+            seen_ids.add(key)
+        if len(selected) >= 2 * limit:
             break
     return selected
 

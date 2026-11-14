@@ -1,5 +1,6 @@
 """Loopback browser harness with a fresh managed library, real services by default."""
 from contextlib import contextmanager
+import asyncio
 import socket
 import threading
 import time
@@ -52,8 +53,14 @@ def serve_library(root, *, embedding_factory=EmbeddingService, processor=None, v
     previous = queries.query_service.scoped
     queries.query_service.scoped = processor or ScopedQueryProcessor()
     sock = socket.socket(); sock.bind(('127.0.0.1',0)); port = sock.getsockname()[1]
+    async def serve():
+        try:
+            await server.serve(sockets=[sock])
+        finally:
+            await async_engine.dispose()
+
     server = uvicorn.Server(uvicorn.Config(app,log_level='error',lifespan='off'))
-    thread = threading.Thread(target=lambda:server.run(sockets=[sock]),daemon=True)
+    thread = threading.Thread(target=lambda: asyncio.run(serve()), daemon=True)
     ingestion.start(); deletion.start(); thread.start()
     try:
         deadline=time.monotonic()+10
@@ -63,7 +70,5 @@ def serve_library(root, *, embedding_factory=EmbeddingService, processor=None, v
     finally:
         server.should_exit=True; thread.join(10)
         deletion.stop(); ingestion.stop(); sock.close()
-        import asyncio
-        asyncio.run(async_engine.dispose())
-        queries.query_service.scoped=previous
+        queries.query_service.scoped = previous
         engine.dispose()

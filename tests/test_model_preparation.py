@@ -364,6 +364,139 @@ def test_prepare_checks_generation_independently_after_local_failure(runtime, mo
     assert report["model_services_ready"] is False
 
 
+@pytest.mark.parametrize("entry", ["response", "stream"])
+@pytest.mark.parametrize("qualified_source", [True, False])
+@pytest.mark.parametrize("exclusion", ["故意行为，例如", "因故意行为引起的索赔不赔，例如"])
+def test_shared_exclusion_qualifier_survives_generation(runtime, monkeypatch, entry, qualified_source, exclusion):
+    prefix = "条款规定。" * 20 + exclusion + "自伤、疾"
+    suffix = "病或自杀未遂。[1][2]" + "此处的疾病定义见下一条。" * 10
+
+    class Stream:
+        async def __aiter__(self):
+            for fragment in (prefix, suffix):
+                yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=fragment))])
+
+        async def close(self):
+            pass
+
+    async def create(**kwargs):
+        if kwargs["stream"]:
+            return Stream()
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content=prefix + suffix))], usage=None)
+
+    monkeypatch.setattr(llms, "AsyncOpenAI", lambda **kw: SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))))
+    source = "deliberate acts such as self-inflicted\n injuries, illnesses or attempted suicide"
+    if not qualified_source:
+        source = "illnesses, deliberate injuries, or attempted suicide"
+
+    async def run():
+        service = llms.LLMService()
+        evidence = [{"content": source}]
+        if entry == "stream":
+            return "".join([text async for text in service.agenerate_stream("哪些情况除外？", evidence)])
+        return (await service.agenerate_response("哪些情况除外？", evidence))["answer"]
+
+    expected = (prefix + suffix).replace("[2]", "")
+    if qualified_source:
+        expected = expected.replace("自伤、疾病", "自伤、自致疾病")
+    assert asyncio.run(run()) == expected
+
+
+@pytest.mark.parametrize("entry", ["response", "stream"])
+@pytest.mark.parametrize("formatting", [
+    '- [{number}]：“{quote}”',
+    '“{quote}” [{number}]',
+    '- [{number}] 对 insured person 的定义是：“{quote}”',
+    '- Excerpt [{number}] states: "{quote}"',
+    '“{quote}” ［{number}］',
+])
+def test_direct_quote_links_to_the_excerpt_that_contains_it(runtime, monkeypatch, entry, formatting):
+    definition = ("Insured person means the individual (or individuals) named in the schedule "
+                  "as the person (or people) who is insured under this policy.")
+    wrong_quote = formatting.format(number=2, quote=definition)
+    right_quote = formatting.format(number=1, quote=definition).replace('［', '[').replace('］', ']')
+    answer = f"【条款依据】\n{wrong_quote} 即受保人以明细表列名为准。"
+    answer += '\n- ［２］：“Schedule means the document which proves that you have the insurance cover.”\n'
+    wire = "EVIDENCE: SUPPORTED\n" + answer
+    contexts = [
+        {"content": definition.replace("in the schedule", "in the\nschedule"), "document_id": 1, "page_number": 3},
+        {"content": "Schedule means the document which proves that you have the insurance cover.",
+         "document_id": 1, "page_number": 4},
+    ]
+
+    class Stream:
+        async def __aiter__(self):
+            for start in range(0, len(wire), 9):
+                yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=wire[start:start + 9]))])
+            yield SimpleNamespace(choices=[SimpleNamespace(delta=None, finish_reason="stop")])
+
+        async def close(self):
+            pass
+
+    async def create(**kwargs):
+        if kwargs["stream"]:
+            return Stream()
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=wire), finish_reason="stop")], usage=None)
+
+    monkeypatch.setattr(llms, "AsyncOpenAI", lambda **kw: SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))))
+
+    async def run():
+        service = llms.LLMService()
+        service.require_evidence_status = True
+        if entry == "stream":
+            return "".join([text async for text in service.agenerate_stream("谁是受保人？", contexts)])
+        return (await service.agenerate_response("谁是受保人？", contexts))["answer"]
+
+    result = asyncio.run(run())
+    assert right_quote in result
+    assert wrong_quote not in result
+    assert '[2]：“Schedule means' in result
+
+
+@pytest.mark.parametrize("entry", ["response", "stream"])
+def test_clause_answer_requests_include_coverage_and_translation_checks(runtime, monkeypatch, entry):
+    requests = []
+
+    class Stream:
+        async def __aiter__(self):
+            yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content="Answer"))])
+
+        async def close(self):
+            pass
+
+    async def create(**kwargs):
+        requests.append(kwargs)
+        if kwargs["stream"]:
+            return Stream()
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Answer"))], usage=None)
+
+    monkeypatch.setattr(llms, "AsyncOpenAI", lambda **kw: SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=create))))
+    evidence = "We exclude deliberately self-inflicted injuries or illnesses."
+
+    async def run():
+        service = llms.LLMService()
+        service.answer_language = "zh"
+        chunks = [{"content": evidence, "page_number": 3}]
+        if entry == "stream":
+            assert "".join([text async for text in service.agenerate_stream("哪些情况除外？", chunks)]) == "Answer"
+        else:
+            assert (await service.agenerate_response("哪些情况除外？", chunks))["answer"] == "Answer"
+
+    asyncio.run(run())
+    request, = requests
+    system, user = request["messages"]
+    assert system["role"] == "system"
+    assert all(term in system["content"] for term in ("stopping rules", "shared qualifier", "blanket exclusion"))
+    assert all(term in system["content"] for term in (
+        "投保人 (policyholder)", "被保险人 (insured person)", "受益人 (beneficiary)",
+    ))
+    assert user["role"] == "user" and evidence in user["content"]
+
+
 @pytest.mark.parametrize("entry", ["completion", "response", "stream", "structured", "events"])
 def test_all_generation_entry_points_share_permanent_error_policy(runtime, monkeypatch, entry):
     attempts = []
@@ -613,3 +746,15 @@ def test_actual_huggingface_wrapper_passes_local_only_flags_to_sentence_transfor
     assert loaded[0][1]["trust_remote_code"] is False
     assert loaded[0][1]["revision"] == "fixed-revision"
     assert all(call["normalize_embeddings"] for call in encoded)
+
+
+def test_preflight_reserves_bounded_reasoning_output_budget(runtime, monkeypatch):
+    service = llms.LLMService()
+    calls = []
+    async def request(messages, **kwargs):
+        calls.append(kwargs)
+        assert 128 <= kwargs["max_tokens"] <= 512
+        return object()
+    monkeypatch.setattr(service, "_request", request)
+    assert asyncio.run(service.preflight())["status"] == "available"
+    assert len(calls) == 1

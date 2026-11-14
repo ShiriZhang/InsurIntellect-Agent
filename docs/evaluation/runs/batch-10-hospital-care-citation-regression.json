@@ -1,0 +1,27 @@
+[
+  {
+    "stream": false,
+    "answer": "\n【结论】\n以保单附表（schedule）的记载为准：凡在附表中被列为“受本保单保障的人”的个人，就是 insured person（被保险人）。不能仅因某人是投保人（policyholder）就认定其为被保险人；须看附表是否将其列为 insured person。\n\n【条款依据】\n- “Insured person means the individual (or individuals) named in the schedule as the person (or people) who is insured under this policy.” [2]\n- “Schedule”是指证明您拥有保险保障的文件，并列出“details of the insured person (or people)”等资料 [3]。\n- “You, your, yours and yourself means the insured person (or people) referred to in the schedule.” [3]\n- 投保人另定义于：“Policyholder means the person named in the schedule who has made the declaration and paid the premium on behalf of the insured person.” [5]\n\n【不确定/边界】\n上述片段只规定“以附表所列者为被保险人”，但未提供任何具体保单附表内容，因此无法据此指出某一位具体个人的姓名或身份。",
+    "answer_kind": "answer",
+    "source_page": 3,
+    "supporting_citations": [
+      2
+    ],
+    "events": {}
+  },
+  {
+    "stream": true,
+    "answer": "\n【结论】\n以附表（Schedule）中列明为受本保单保障的个人为准；该个人（或多人）就是 insured person。条款将投保人（policyholder）定义为在附表中具名、代表被保险人作出声明并支付保费的人，因此不能仅因某人支付保费或作为投保人就当然认定其为被保险人。若附表未将某人列为 insured person，依现有定义不能确认其为被保险人。\n\n【条款依据】\n- “Insured person means the individual (or individuals) named in the schedule as the person (or people) who is insured under this policy.” [2]\n- Schedule 是证明存在保险保障的文件，并列出 insured person 等资料。[3]\n- “Policyholder means the person named in the schedule who has made the declaration and paid the premium on behalf of the insured person.” [5]\n- “You, your, yours and yourself means the insured person (or people) referred to in the schedule.” [3]\n\n【不确定/边界】\n现有片段没有附表的实际内容，因此只能确定识别规则，无法指出某一具体姓名是否为 insured person；需以实际附表记载为准。",
+    "answer_kind": "answer",
+    "source_page": 3,
+    "supporting_citations": [
+      2
+    ],
+    "events": {
+      "start": 1,
+      "context": 1,
+      "token": 10,
+      "end": 1
+    }
+  }
+]

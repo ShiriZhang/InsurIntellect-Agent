@@ -109,11 +109,14 @@ class ProfileVectorStore:
             if (len(a) != len(b) or not all(math.isclose(x, y, rel_tol=1e-5, abs_tol=1e-6) for x, y in zip(a, b))):
                 raise IndexIntegrityError("vector_values_mismatch")
 
-    def query(self, profile, vector, source_keys, limit, *, collection=None):
-        if not source_keys:
+    def query(self, profile, vector, source_keys, limit, *, collection=None, candidate_ids=None):
+        if not source_keys or candidate_ids == []:
             return [], {}
+        where = {"source_key": {"$in": list(source_keys)}}
+        if candidate_ids is not None:
+            where = {"$and": [where, {"chunk_id": {"$in": list(candidate_ids)}}]}
         payload = self.collection(profile, collection=collection).query(
-            query_embeddings=[vector], where={"source_key": {"$in": list(source_keys)}},
+            query_embeddings=[vector], where=where,
             n_results=limit, include=["distances"],
         )
         ids = payload["ids"][0]

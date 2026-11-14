@@ -8,7 +8,8 @@ from app.core.fusion import reciprocal_rank_fusion
 from app.services.evidence_scores import cosine_distance, cosine_distance_to_score
 from app.services.index_coordinator import IndexUnavailable, SourceInvalidated
 from app.services.index_resources import checked_profile
-from app.services.retrieval_text import rank_lexical_candidates
+from app.services.retrieval_text import chinese_query_hints, rank_lexical_candidates, tokenize_retrieval
+from app.services.citation_policy import is_weak_citation_chunk
 
 
 class IndexRequestView:
@@ -136,8 +137,10 @@ class IndexRequestView:
             if snapshot.get('vector_collection') != self.commit.vector_collection:
                 raise IndexUnavailable('snapshot_vector_version_mismatch')
             allowed = {f"{doc}:{attempt}" for doc, attempt in self.pairs}
-            ids = [key for key in snapshot["ids"] if snapshot["chunks"][key]["metadata"]["source_key"] in allowed]
-            mapping = {key: snapshot["chunks"][key] for key in ids}
+            mapping = {key: snapshot["chunks"][key] for key in snapshot["ids"]
+                       if snapshot["chunks"][key]["metadata"]["source_key"] in allowed}
+            ids = [key for key in mapping if not is_weak_citation_chunk(mapping[key])]
+            candidate_set = set(ids)
             positions = {key: i for i, key in enumerate(snapshot["ids"])}
             tokens = [snapshot["tokens"][positions[key]] for key in ids]
             snapshot.clear()  # Drop all out-of-scope source material before native retrieval.
@@ -148,8 +151,13 @@ class IndexRequestView:
                 scoped_ids = [key for key in ids if mapping[key]["metadata"]["source_key"] in source_keys]
                 scoped_set = set(scoped_ids)
                 scoped_tokens = [tokens[i] for i, key in enumerate(ids) if key in scoped_set]
+                # Repeated product/footer words are navigation labels, not
+                # clause relevance. Preserve bilingual canonical concepts.
+                furniture_tokens = {token for key, source in mapping.items()
+                    if key not in candidate_set and source['metadata']['source_key'] in source_keys
+                    for token in tokenize_retrieval(source['content']) if not token.startswith('term:')}
                 chosen, semantic, fused_scores, lexical = self._rank(
-                    question, vector, source_keys, scoped_ids, scoped_tokens, top_k)
+                    question, vector, source_keys, scoped_ids, scoped_tokens, top_k, furniture_tokens)
                 selected.extend(chosen)
                 distances.update(semantic)
                 rankings.update(fused_scores)
@@ -173,6 +181,7 @@ class IndexRequestView:
                                             "raw_distance": distance, "evidence_score": score,
                                             "score_metric": "cosine", "bm25_score": lexical_scores.get(key),
                                             "rrf_score": rankings.get(key)}})
+            result = self._with_context(result, mapping, vector)
             with self.coordinator.state.lock:
                 self.assert_valid()
                 self._evidence[:] = result
@@ -184,7 +193,96 @@ class IndexRequestView:
             self._release_reader()  # Generation retains only the selected evidence above.
             self.coordinator.collect_garbage()
 
-    def _rank(self, question, vector, source_keys, ids, tokens, top_k):
+    def _with_context(self, result, committed, vector):
+        """Keep bounded adjacent slices and separately cited next-page context.
+
+        These are context for the ranked seed, not separately ranked new evidence.
+        Component identities make the derived excerpt explicit and deletable.
+        """
+        from sqlalchemy import select, tuple_
+        from app.models.database_models import DocumentChunk
+        from hashlib import sha256
+        keys = {(r["document_id"], r["metadata"]["attempt"], r["page_number"]) for r in result}
+        if not keys:
+            return result
+        keys |= {(doc, attempt, page + 1) for doc, attempt, page in tuple(keys)}
+        continuations = []
+        selected_ids = {r['chunk_id'] for r in result}
+        with Session(self.coordinator.engine) as db:
+            self._validate(db)
+            rows = list(db.scalars(select(DocumentChunk).where(
+                tuple_(DocumentChunk.document_id, DocumentChunk.attempt, DocumentChunk.page_number).in_(keys)
+            ).order_by(DocumentChunk.page_chunk_index)))
+            groups = {}
+            for row in rows:
+                groups.setdefault((row.document_id, row.attempt, row.page_number), []).append(row)
+            for item in result:
+                page = groups[(item["document_id"], item["metadata"]["attempt"], item["page_number"])]
+                position = next((i for i, r in enumerate(page) if r.vector_id == item["chunk_id"]), None)
+                if position is None:
+                    raise IndexUnavailable("source_context_seed_missing")
+                left, right = position, position + 1
+                for _ in range(6):
+                    if left > 0 and sum(len(r.content) for r in page[left-1:right]) <= 3200:
+                        left -= 1
+                    if right < len(page) and sum(len(r.content) for r in page[left:right+1]) <= 3200:
+                        right += 1
+                parts = page[left:right]
+                for part in parts:
+                    source = committed.get(part.vector_id)
+                    if (source is None or source["content"] != part.content
+                            or source['metadata'].get('content_hash') != sha256(part.content.encode('utf-8')).hexdigest()
+                            or source['metadata'].get('content_hash') != part.content_hash
+                            or (source['metadata'].get('document_id'), source['metadata'].get('attempt'), source['metadata'].get('page_number'))
+                            != (part.document_id, part.attempt, part.page_number)):
+                        raise IndexUnavailable("committed_context_missing_or_changed")
+                if any(a.source_end != b.source_start or a.source_end is None
+                       for a, b in zip(parts, parts[1:])):
+                    raise IndexUnavailable('source_context_not_contiguous')
+                if len(parts) > 1:
+                    item["content"] = "".join(r.content for r in parts)
+                    item["metadata"] = {**item["metadata"],
+                        "retrieval_seed_hash": item["metadata"].get("content_hash"),
+                        "content_hash": sha256(item["content"].encode("utf-8")).hexdigest(),
+                        "evidence_parts": [{"chunk_id": r.vector_id, "content_hash": r.content_hash,
+                                            "source_start": r.source_start, "source_end": r.source_end} for r in parts]}
+                # A clause can continue across a physical page boundary. Keep
+                # the next page separately cited and independently scored.
+                if right == len(page):
+                    following = groups.get((item['document_id'], item['metadata']['attempt'], item['page_number'] + 1), [])
+                    size = 0
+                    for part in following[:4]:
+                        size += len(part.content)
+                        if size > 2400:
+                            break
+                        if part.vector_id in selected_ids:
+                            continue
+                        source = committed.get(part.vector_id)
+                        if source is None or source['content'] != part.content:
+                            raise IndexUnavailable('committed_context_missing_or_changed')
+                        if is_weak_citation_chunk(source):
+                            continue
+                        stored = self.coordinator.vectors.get(self.commit.profile, [part.vector_id], collection=self.commit.vector_collection).get(part.vector_id)
+                        if stored is None or stored['content'] != source['content'] or stored['metadata'] != source['metadata']:
+                            raise IndexUnavailable('committed_context_missing_or_changed')
+                        distance = cosine_distance(vector, stored['embedding'])
+                        score = cosine_distance_to_score(distance)
+                        md = source['metadata']
+                        continuations.append({'chunk_id': part.vector_id, 'document_id': md['document_id'],
+                            'document_name': md['filename'], 'page_number': md['page_number'],
+                            'content': source['content'], 'similarity_score': score,
+                            'metadata': {**md, 'index_commit_id': self.commit_id, 'raw_distance': distance,
+                                'evidence_score': score, 'score_metric': 'cosine',
+                                'continuation_of': item['chunk_id']}})
+                        selected_ids.add(part.vector_id)
+                        break  # One independently scored continuation per seed.
+            self._validate(db)
+        grouped = {}
+        for continuation in continuations:
+            grouped.setdefault(continuation['metadata']['continuation_of'], []).append(continuation)
+        return [chunk for item in result for chunk in [item, *grouped.get(item['chunk_id'], [])]]
+
+    def _rank(self, question, vector, source_keys, ids, tokens, top_k, furniture_tokens=()):
         from rank_bm25 import BM25Plus
 
         lexical_ids, lexical_scores = [], {}
@@ -192,12 +290,14 @@ class IndexRequestView:
         lexical_failed = vector_failed = False
         try:
             if tokens and any(tokens):
-                lexical_ids, lexical_scores = rank_lexical_candidates(BM25Plus(tokens), ids, question, limit=50)
+                lexical_ids, lexical_scores = rank_lexical_candidates(
+                    BM25Plus(tokens), ids, question, limit=50, ignored_tokens=furniture_tokens,
+                    query_hints=chinese_query_hints(question))
         except Exception:
             lexical_failed = True
         try:
             vector_ids, distances = self.coordinator.vectors.query(
-                self.commit.profile, vector, source_keys, 50, collection=self.commit.vector_collection)
+                self.commit.profile, vector, source_keys, 50, collection=self.commit.vector_collection, candidate_ids=ids)
             if not set(vector_ids).issubset(ids):
                 raise IndexUnavailable("vector_scope_filter_failed")
         except Exception:

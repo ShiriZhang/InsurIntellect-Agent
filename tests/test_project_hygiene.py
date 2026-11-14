@@ -22,6 +22,8 @@ def test_docker_compose_has_readable_container_name_and_port():
     assert "OPENAI_EMBEDDING_MODEL" not in env
     assert "local:hash" not in str(env)
     assert env["LOCAL_EMBEDDING_CACHE_DIR"] == "/app/data/models"
+    assert env["GENERATION_CONTEXT_TOKENS"] == "${GENERATION_CONTEXT_TOKENS:-8192}"
+    assert env["OPENAI_MAX_TOKENS"] == "${OPENAI_MAX_TOKENS:-1000}"
 
 
 def test_dockerfile_uses_demo_port_and_healthcheck():

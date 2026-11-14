@@ -1,0 +1,19 @@
+{
+  "complete_answer_counts": {
+    "zh-to-zh": 10,
+    "zh-to-en": 10,
+    "en-to-zh": 6,
+    "en-to-en": 9
+  },
+  "negative_successes": 10,
+  "missing_review_ids": [],
+  "critical_failure_ids": [
+    "v3.zh-medical.plan-lock.en"
+  ],
+  "rubric_pass": false,
+  "actual_runtime_verified": false,
+  "note": "Manual judgements only; actual local-model/API evidence and interaction acceptance remain required.",
+  "returned_chunks_checked_against_pdf": 356,
+  "review_method": "Codex and independent subagent checked answers against annotations and source passages",
+  "actual_runtime_exercised": true
+}

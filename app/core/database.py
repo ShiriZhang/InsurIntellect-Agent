@@ -65,12 +65,23 @@ async def init_db():
         import app.models.database_models  # noqa: F401
         from app.core.schema_migrations import migrate_schema
 
+        async with async_engine.connect() as conn:
+            await conn.run_sync(enable_sqlite_wal)
         async with async_engine.begin() as conn:
             await conn.run_sync(migrate_schema)
         logger.info("数据库初始化完成（异步）")
     except Exception as e:
         logger.error(f"数据库初始化失败: {e}")
         raise
+
+
+def enable_sqlite_wal(connection):
+    """Allow history writes while other requests read the file-backed library."""
+    if connection.dialect.name != "sqlite":
+        return
+    mode = connection.exec_driver_sql("PRAGMA journal_mode").scalar_one()
+    if mode not in {"wal", "memory"}:
+        connection.exec_driver_sql("PRAGMA journal_mode=WAL").scalar_one()
 
 
 async def get_db():

@@ -23,6 +23,18 @@ TERMS = {
     "policyholder": ("投保人", "policyholder", "policyholders"),
     "insured": ("被保险人", "insured"),
 }
+
+# Query-only aliases for Chinese policy wording. Keeping these outside TERMS
+# lets existing snapshots use them without changing their indexed vocabulary.
+_CHINESE_QUERY_HINTS = (
+    (r"cost records?|medical bills?|receipts?|settlement statements?", "费用 原始凭证 结算清单"),
+    (r"denial notices?|outside coverage|notices? of refusal", "拒绝 给付 保险责任 通知书"),
+    (r"diagnos(?:is|tic) (?:proof|certificates?)|test results?", "疾病诊断证明书 检验报告"),
+    (r"(?:benefit|claim) applications?", "保险金申请 申请人 申请书"),
+    (r"(?:benefit|coverage|plan) tiers?", "保障 档次"),
+    (r"(?:insurance|policy|coverage) periods?", "保险期间"),
+    (r"(?:choice|selection|plan|tier) (?:be )?chang(?:e|ed|es)|chang(?:e|ing) (?:the |my )?(?:plan|tiers?)", "变更"),
+)
 LEXICAL_VERSION = "bilingual-lexical-v1"
 _WORDS = re.compile(
     r"\d{4}[-/]\d{1,2}[-/]\d{1,2}"
@@ -35,6 +47,11 @@ _WORDS = re.compile(
 
 def normalize_retrieval_text(text):
     return " ".join(unicodedata.normalize("NFKC", text or "").casefold().split())
+
+
+def chinese_query_hints(question):
+    normalized = normalize_retrieval_text(question)
+    return " ".join(hint for pattern, hint in _CHINESE_QUERY_HINTS if re.search(rf"\b(?:{pattern})\b", normalized))
 
 
 @lru_cache(maxsize=1)
@@ -86,9 +103,9 @@ def lexical_profile():
     return {"version": LEXICAL_VERSION, "fingerprint": _lexical_fingerprint()}
 
 
-def rank_lexical_candidates(model, ids, query, *, chunk_map=None, limit=50):
+def rank_lexical_candidates(model, ids, query, *, chunk_map=None, limit=50, ignored_tokens=(), query_hints=""):
     """BM25 ranking requires actual term overlap, including BM25Plus' baseline scores."""
-    tokens = tokenize_retrieval(query)
+    tokens = [token for token in tokenize_retrieval(f"{query} {query_hints}") if token not in ignored_tokens]
     if not tokens:
         return [], {}
     scores = model.get_scores(tokens)
@@ -104,6 +121,11 @@ def rank_lexical_candidates(model, ids, query, *, chunk_map=None, limit=50):
             content = source.get("content", "") if isinstance(source, dict) else str(source)
             vocabulary = set(tokenize_retrieval(content))
         if not any(token in vocabulary for token in tokens):
+            continue
+        # A bare shared number does not identify an English clause for a
+        # Chinese question. Explicit English words and bilingual terms still do.
+        if re.search(r'[\u3400-\u9fff]', query) and not any(
+                token in vocabulary and re.search(r'[a-z\u3400-\u9fff]', token) for token in tokens):
             continue
         score = float(scores[i])
         if math.isfinite(score):

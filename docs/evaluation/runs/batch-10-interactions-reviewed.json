@@ -1,0 +1,1624 @@
+{
+  "status": "passed",
+  "generation_model": "deepseek-flash",
+  "runs": [
+    {
+      "transport": "streaming",
+      "steps": {
+        "six_document_limit": true,
+        "five_document_comparison": {
+          "type": "end",
+          "question": "Compare the waiting period of each selected policy.",
+          "answer": "[Conclusion]\nPolicy 1: 31-day waiting period from policy inception; the waiting period does not apply to accidental injury.  \nPolicy 2: 32-day waiting period from policy inception; the waiting period does not apply to accidental injury.  \nPolicy 3: 33-day waiting period from policy inception; the waiting period does not apply to accidental injury.  \nPolicy 4: 34-day waiting period from policy inception; the waiting period does not apply to accidental injury.  \nPolicy 5: 35-day waiting period from policy inception; the waiting period does not apply to accidental injury.\n\n[Clause evidence]\n- Policy 1 [1]: “Section 1 Waiting period: 31 days from policy inception.” Condition: the waiting period runs from policy inception. Exception: “The waiting period does not apply to accidental injury.”\n- Policy 2 [2]: “Section 1 Waiting period: 32 days from policy inception.” Condition: the waiting period runs from policy inception. Exception: “The waiting period does not apply to accidental injury.”\n- Policy 3 [3]: “Section 1 Waiting period: 33 days from policy inception.” Condition: the waiting period runs from policy inception. Exception: “The waiting period does not apply to accidental injury.”\n- Policy 4 [4]: “Section 1 Waiting period: 34 days from policy inception.” Condition: the waiting period runs from policy inception. Exception: “The waiting period does not apply to accidental injury.”\n- Policy 5 [5]: “Section 1 Waiting period: 35 days from policy inception.” Condition: the waiting period runs from policy inception. Exception: “The waiting period does not apply to accidental injury.”\n\n[Uncertainty / boundaries]\nThe supplied excerpts are limited to page 1, Section 1 of each policy. They do not define “policy inception” or “accidental injury,” and they do not show whether any other benefit has a separate waiting period or different exception. Insufficient evidence for any additional waiting-period terms, exceptions, or exclusions beyond those quoted above. No continuation excerpts are supplied.",
+          "query_type": "general",
+          "response_time": 39.87140299999737,
+          "chunks_used": 5,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "content": "Benchmark insurance policy 1, page 1\nSection 1 Waiting period: 31 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6493282914161682,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                "content_hash": "2c6444aa279bef3d5ead820032b3cafef9039d4f3893f4d2b3de3a399d694134",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "policy-1.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-1.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3506717085838318,
+                "evidence_score": 0.6493282914161682,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "66763aeb1ec4690add35b583303daeb5176c5dec1640a2202eddd348bbe5ddeb",
+                    "content_hash": "f2b624c0951d217746727d6b0ade68f58ce61aae8e66f5d4707a008b965362f0",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                    "content_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "content": "Benchmark insurance policy 2, page 1\nSection 1 Waiting period: 32 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6482540369033813,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                "content_hash": "48548af46ce34398126f13eb0d51ecaddd41bd792a4f1cce22f941f25a7ae5c0",
+                "deletion_epoch": 0,
+                "document_id": 2,
+                "document_title": "policy-2.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-2.pdf",
+                "page_number": 1,
+                "source_key": "2:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35174596309661865,
+                "evidence_score": 0.6482540369033813,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "9375cb0315c01273c83032f973bd99161a1cd686d7c0f197d1f0ab92142cf204",
+                    "content_hash": "127fe38235873c850a6b01eef0e0bf0845dac0f32fa63318bdb6e667fdb26c18",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                    "content_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "content": "Benchmark insurance policy 3, page 1\nSection 1 Waiting period: 33 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6528515219688416,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                "content_hash": "761fb964c78ab3e317741a259d2749dc076fca2ea1f0748f1b9cba8e2ebd17d8",
+                "deletion_epoch": 0,
+                "document_id": 3,
+                "document_title": "policy-3.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-3.pdf",
+                "page_number": 1,
+                "source_key": "3:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.34714847803115845,
+                "evidence_score": 0.6528515219688416,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "78f131048ba07fa5a4d0b5961c321a7b0e900fdf9cef012e8cfef54c8a4d1ed2",
+                    "content_hash": "8309de3075769479fe634368eaabbe7420763cf0c35e763618b3bb908afed4d1",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                    "content_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "content": "Benchmark insurance policy 4, page 1\nSection 1 Waiting period: 34 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6459073424339294,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                "content_hash": "ffcb6a57966396beb5f20049e9682c6b87d36c5b3383896e84ad78f8a92b631b",
+                "deletion_epoch": 0,
+                "document_id": 4,
+                "document_title": "policy-4.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-4.pdf",
+                "page_number": 1,
+                "source_key": "4:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35409265756607056,
+                "evidence_score": 0.6459073424339294,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "212fb51b226f1ef04c85fc2a307ccf744a334943efdc544b730f954921b861d0",
+                    "content_hash": "291b68362d3be433c652322c7f5fbad7ee0755e7b66c27ef7719c54424432d20",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                    "content_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "c8542817a94bce64a72f90ea945f6f87a62d174e4b0aa81706986adb00a0f679",
+              "document_id": 5,
+              "document_name": "policy-5.pdf",
+              "content": "Benchmark insurance policy 5, page 1\nSection 1 Waiting period: 35 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6449826955795288,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "c8542817a94bce64a72f90ea945f6f87a62d174e4b0aa81706986adb00a0f679",
+                "content_hash": "db208ef26b5cb8dd7ded77083af4ff213a69142ed087511f6af634e730b7565a",
+                "deletion_epoch": 0,
+                "document_id": 5,
+                "document_title": "policy-5.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-5.pdf",
+                "page_number": 1,
+                "source_key": "5:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3550173044204712,
+                "evidence_score": 0.6449826955795288,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "4767cd15d167d5823151bc73ea73f3cb4d1cc805f13193bca9b37ff7c799a3fe",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "59ddd193e3f4e093efa44499faf68e90a473cb24c1f9af327f9479d9485f3ebd",
+                    "content_hash": "dfb5496d0de8b73c7fba69d62eb132b9bb1aa6d2c89c31ec7b6dcf92ff6f7fa9",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "c8542817a94bce64a72f90ea945f6f87a62d174e4b0aa81706986adb00a0f679",
+                    "content_hash": "4767cd15d167d5823151bc73ea73f3cb4d1cc805f13193bca9b37ff7c799a3fe",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 5
+              }
+            }
+          ],
+          "confidence_score": 0.6528515219688416,
+          "query_id": 1,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "s_ug6hccl3samwgobxxn",
+          "scope_epoch": 8,
+          "scope_fingerprint": "f5baf0e4336fd53b4c82b453ece859868475160d36f22e9551a0e9b10ac9cc00",
+          "answer_language": "en",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "query_mode": "compare",
+          "document_coverage": [
+            {
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 5,
+              "document_name": "policy-5.pdf",
+              "status": "evidence"
+            }
+          ],
+          "success": true
+        },
+        "controlled_partial_evidence": {
+          "type": "end",
+          "question": "Compare the waiting period of each selected policy.",
+          "answer": "[Conclusion]\n- policy-1.pdf: Waiting period is 31 days from policy inception; the waiting period does not apply to accidental injury.\n- policy-2.pdf: Waiting period is 32 days from policy inception; the waiting period does not apply to accidental injury.\n- policy-3.pdf: Waiting period is 33 days from policy inception; the waiting period does not apply to accidental injury.\n- policy-4.pdf: Waiting period is 34 days from policy inception; the waiting period does not apply to accidental injury.\n- policy-5.pdf: insufficient_evidence — no numbered excerpt was supplied, so its waiting period cannot be stated.\n\n[Clause evidence]\n- policy-1.pdf: “Section 1 Waiting period: 31 days from policy inception.” [1] “The waiting period does not apply to accidental injury.” [1]\n- policy-2.pdf: “Section 1 Waiting period: 32 days from policy inception.” [2] “The waiting period does not apply to accidental injury.” [2]\n- policy-3.pdf: “Section 1 Waiting period: 33 days from policy inception.” [3] “The waiting period does not apply to accidental injury.” [3]\n- policy-4.pdf: “Section 1 Waiting period: 34 days from policy inception.” [4] “The waiting period does not apply to accidental injury.” [4]\n- policy-5.pdf: insufficient_evidence; no numbered excerpt for policy-5 was supplied.\n\n[Uncertainty / boundaries]\nThe supplied excerpts state only the waiting-period duration, its start point at policy inception, and the accidental-injury exception. They do not state other waiting-period conditions, stopping rules, or any requirement that cover still be in force at a specified event. The excerpts do not define “accidental injury” further or state whether any other exception applies. For policy-5.pdf, insufficient_evidence prevents any comparison of its waiting period.\nDocument 5 (policy-5.pdf): insufficient evidence.",
+          "query_type": "general",
+          "response_time": 26.649457900013658,
+          "chunks_used": 4,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "content": "Benchmark insurance policy 1, page 1\nSection 1 Waiting period: 31 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6493282914161682,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                "content_hash": "2c6444aa279bef3d5ead820032b3cafef9039d4f3893f4d2b3de3a399d694134",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "policy-1.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-1.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3506717085838318,
+                "evidence_score": 0.6493282914161682,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "66763aeb1ec4690add35b583303daeb5176c5dec1640a2202eddd348bbe5ddeb",
+                    "content_hash": "f2b624c0951d217746727d6b0ade68f58ce61aae8e66f5d4707a008b965362f0",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                    "content_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "content": "Benchmark insurance policy 2, page 1\nSection 1 Waiting period: 32 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6482540369033813,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                "content_hash": "48548af46ce34398126f13eb0d51ecaddd41bd792a4f1cce22f941f25a7ae5c0",
+                "deletion_epoch": 0,
+                "document_id": 2,
+                "document_title": "policy-2.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-2.pdf",
+                "page_number": 1,
+                "source_key": "2:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35174596309661865,
+                "evidence_score": 0.6482540369033813,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "9375cb0315c01273c83032f973bd99161a1cd686d7c0f197d1f0ab92142cf204",
+                    "content_hash": "127fe38235873c850a6b01eef0e0bf0845dac0f32fa63318bdb6e667fdb26c18",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                    "content_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "content": "Benchmark insurance policy 3, page 1\nSection 1 Waiting period: 33 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6528515219688416,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                "content_hash": "761fb964c78ab3e317741a259d2749dc076fca2ea1f0748f1b9cba8e2ebd17d8",
+                "deletion_epoch": 0,
+                "document_id": 3,
+                "document_title": "policy-3.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-3.pdf",
+                "page_number": 1,
+                "source_key": "3:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.34714847803115845,
+                "evidence_score": 0.6528515219688416,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "78f131048ba07fa5a4d0b5961c321a7b0e900fdf9cef012e8cfef54c8a4d1ed2",
+                    "content_hash": "8309de3075769479fe634368eaabbe7420763cf0c35e763618b3bb908afed4d1",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                    "content_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "content": "Benchmark insurance policy 4, page 1\nSection 1 Waiting period: 34 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6459073424339294,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                "content_hash": "ffcb6a57966396beb5f20049e9682c6b87d36c5b3383896e84ad78f8a92b631b",
+                "deletion_epoch": 0,
+                "document_id": 4,
+                "document_title": "policy-4.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-4.pdf",
+                "page_number": 1,
+                "source_key": "4:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35409265756607056,
+                "evidence_score": 0.6459073424339294,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "212fb51b226f1ef04c85fc2a307ccf744a334943efdc544b730f954921b861d0",
+                    "content_hash": "291b68362d3be433c652322c7f5fbad7ee0755e7b66c27ef7719c54424432d20",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                    "content_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 4
+              }
+            }
+          ],
+          "confidence_score": 0.6528515219688416,
+          "query_id": 2,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "s_ug6hccl3samwgobxxn",
+          "scope_epoch": 8,
+          "scope_fingerprint": "f5baf0e4336fd53b4c82b453ece859868475160d36f22e9551a0e9b10ac9cc00",
+          "answer_language": "en",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "query_mode": "compare",
+          "document_coverage": [
+            {
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 5,
+              "document_name": "policy-5.pdf",
+              "status": "insufficient_evidence"
+            }
+          ],
+          "success": true
+        },
+        "same_scope_followup": {
+          "type": "end",
+          "question": "What about accidents?",
+          "answer": "[Conclusion]\nThe waiting period is **31 days from policy inception**. The waiting period **does not apply to accidental injury**.\n\n[Clause evidence]\nUnder [1], “Section 1 Waiting period: 31 days from policy inception.” The same excerpt states: “The waiting period does not apply to accidental injury.” Therefore, for accidental injury, the 31-day waiting period is excluded by [1].\n\n[Uncertainty / boundaries]\nThe excerpt refers only to “accidental injury”; it does not define that term or state whether any other kind of accident is treated the same way. No other waiting-period conditions or exceptions are provided in the supplied evidence.",
+          "query_type": "general",
+          "response_time": 4.576195599991479,
+          "chunks_used": 1,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "content": "Benchmark insurance policy 1, page 1\nSection 1 Waiting period: 31 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.7201537489891052,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                "content_hash": "2c6444aa279bef3d5ead820032b3cafef9039d4f3893f4d2b3de3a399d694134",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "policy-1.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-1.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2798462510108948,
+                "evidence_score": 0.7201537489891052,
+                "score_metric": "cosine",
+                "bm25_score": 8.864401492569701,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "66763aeb1ec4690add35b583303daeb5176c5dec1640a2202eddd348bbe5ddeb",
+                    "content_hash": "f2b624c0951d217746727d6b0ade68f58ce61aae8e66f5d4707a008b965362f0",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                    "content_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 1
+              }
+            }
+          ],
+          "confidence_score": 0.7201537489891052,
+          "query_id": 4,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "s_7d37mdjv86kmwgoe5cd",
+          "scope_epoch": 5,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "en",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": true
+        },
+        "scope_switch": {
+          "type": "end",
+          "question": "What about accidents?",
+          "answer": "[Conclusion]\nPlease clarify the question, document reference, or query mode.\n\n[Clause evidence]\nPlease clarify the question, document reference, or query mode.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+          "query_type": "general",
+          "response_time": 0.015821900000446476,
+          "chunks_used": 0,
+          "retrieved_chunks": [],
+          "confidence_score": 0.0,
+          "query_id": 5,
+          "answer_kind": "clarification",
+          "embedding_provider": "huggingface",
+          "session_id": "s_7d37mdjv86kmwgoe5cd",
+          "scope_epoch": 7,
+          "scope_fingerprint": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+          "answer_language": "en",
+          "index_commit_id": null,
+          "source_status": "active",
+          "document_ids": [
+            2
+          ],
+          "query_mode": "qa",
+          "document_coverage": [],
+          "success": true
+        },
+        "provider_cancelled": {
+          "document_ids": [
+            1,
+            2
+          ],
+          "session_id": "s_7d37mdjv86kmwgoe5cd",
+          "scope_epoch": 8,
+          "scope_fingerprint": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "answer_language": "en",
+          "query_mode": "compare",
+          "index_commit_id": 6,
+          "source_status": "deleted",
+          "answer_kind": "cancelled",
+          "id": 6,
+          "question": "Compare the waiting period before surgery.",
+          "answer": "[Conclusion]\nThe answer was cancelled or its source was deleted. Partial output is not a complete answer.\n\n[Clause evidence]\nThe answer was cancelled or its source was deleted. Partial output is not a complete answer.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+          "query_type": "general",
+          "response_time": 0.9257123999996111,
+          "chunks_used": 0,
+          "similarity_scores": null,
+          "feedback_rating": null,
+          "feedback_comment": null,
+          "created_at": "2026-11-14T17:24:45.707276",
+          "metadata": {
+            "rewritten_query": null,
+            "rewriting_metadata": {
+              "answer_kind": "cancelled",
+              "document_coverage": [
+                {
+                  "document_id": 1,
+                  "document_name": "policy-1.pdf",
+                  "status": "evidence"
+                },
+                {
+                  "document_id": 2,
+                  "document_name": "policy-2.pdf",
+                  "status": "evidence"
+                }
+              ]
+            },
+            "retrieved_chunks": []
+          }
+        },
+        "restart_recovery_and_unrelated_source": {
+          "old_history": {
+            "document_ids": [
+              1
+            ],
+            "session_id": "s_7d37mdjv86kmwgoe5cd",
+            "scope_epoch": 5,
+            "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "answer_language": "en",
+            "query_mode": "qa",
+            "index_commit_id": 6,
+            "source_status": "deleted",
+            "answer_kind": "answer",
+            "id": 3,
+            "question": "What is the waiting period?",
+            "answer": "[Conclusion]\nUnder policy-1, the waiting period is 31 days from policy inception. The waiting period does not apply to accidental injury.\n\n[Clause evidence]\nExcerpt [1] states: “Section 1 Waiting period: 31 days from policy inception.” It also states: “The waiting period does not apply to accidental injury.”\n\n[Uncertainty / boundaries]\nThe supplied evidence only includes excerpt [1]. It does not define “policy inception” or “accidental injury,” and it does not address whether any other waiting period applies to other benefits or circumstances.",
+            "query_type": "general",
+            "response_time": 4.758092599993688,
+            "chunks_used": 1,
+            "similarity_scores": [
+              0.0
+            ],
+            "feedback_rating": null,
+            "feedback_comment": null,
+            "created_at": "2026-11-14T17:24:39.647325",
+            "metadata": {
+              "rewritten_query": null,
+              "rewriting_metadata": {
+                "answer_kind": "answer"
+              },
+              "retrieved_chunks": [
+                {
+                  "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                  "document_id": 1,
+                  "document_name": "policy-1.pdf",
+                  "page_number": 1,
+                  "source_status": "deleted"
+                }
+              ]
+            }
+          },
+          "new_answer": {
+            "type": "end",
+            "question": "What is the waiting period for this policy?",
+            "answer": "[Conclusion]\nThe waiting period is 32 days from policy inception. This waiting period does not apply to accidental injury.\n\n[Clause evidence]\n[1] Section 1 states: “Waiting period: 32 days from policy inception.” [1] also states: “The waiting period does not apply to accidental injury.”\n\n[Uncertainty / boundaries]\nThe supplied excerpt [1] does not define “accidental injury” and does not address any other waiting-period conditions.",
+            "query_type": "general",
+            "response_time": 7.852708400008851,
+            "chunks_used": 1,
+            "retrieved_chunks": [
+              {
+                "source_status": "active",
+                "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                "document_id": 2,
+                "document_name": "policy-2.pdf",
+                "content": "Benchmark insurance policy 2, page 1\nSection 1 Waiting period: 32 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+                "page_number": 1,
+                "similarity_score": 0.676958441734314,
+                "metadata": {
+                  "attempt": 1,
+                  "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                  "content_hash": "48548af46ce34398126f13eb0d51ecaddd41bd792a4f1cce22f941f25a7ae5c0",
+                  "deletion_epoch": 0,
+                  "document_id": 2,
+                  "document_title": "policy-2.pdf",
+                  "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                  "filename": "policy-2.pdf",
+                  "page_number": 1,
+                  "source_key": "2:1",
+                  "index_commit_id": 7,
+                  "raw_distance": 0.32304155826568604,
+                  "evidence_score": 0.676958441734314,
+                  "score_metric": "cosine",
+                  "bm25_score": 9.598444484071841,
+                  "rrf_score": 0.03278688524590164,
+                  "retrieval_seed_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                  "evidence_parts": [
+                    {
+                      "chunk_id": "9375cb0315c01273c83032f973bd99161a1cd686d7c0f197d1f0ab92142cf204",
+                      "content_hash": "127fe38235873c850a6b01eef0e0bf0845dac0f32fa63318bdb6e667fdb26c18",
+                      "source_start": 0,
+                      "source_end": 37
+                    },
+                    {
+                      "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                      "content_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                      "source_start": 37,
+                      "source_end": 150
+                    }
+                  ],
+                  "citation_number": 1
+                }
+              }
+            ],
+            "confidence_score": 0.676958441734314,
+            "query_id": 7,
+            "answer_kind": "answer",
+            "embedding_provider": "huggingface",
+            "session_id": "s_3huulrv63c4mwgoeg5x",
+            "scope_epoch": 2,
+            "scope_fingerprint": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+            "answer_language": "en",
+            "index_commit_id": 7,
+            "source_status": "active",
+            "document_ids": [
+              2
+            ],
+            "query_mode": "qa",
+            "document_coverage": [],
+            "success": true
+          }
+        }
+      },
+      "embedding": {
+        "status": "ready",
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "device": "cpu",
+        "batch_size": 32,
+        "dimension": 1024,
+        "distance": "cosine",
+        "max_input_tokens": 512,
+        "embedding_profile": {
+          "fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+          "profile": {
+            "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "chunking": {
+              "context": "section-title-and-preceding-source-tail",
+              "generation_budget": "utf8-byte-upper-bound",
+              "generation_chunk_bytes": 2048,
+              "overlap": 40,
+              "size": 400,
+              "source_offsets": "characters",
+              "version": "page-clause-token-v1"
+            },
+            "dimension": 1024,
+            "distance": "cosine",
+            "encoder_versions": {
+              "langchain-huggingface": "1.2.3",
+              "sentence-transformers": "6.2.0",
+              "tokenizers": "0.21.4",
+              "transformers": "4.53.3"
+            },
+            "input_budget": {
+              "implicit_model_prompt": "disabled",
+              "max_tokens": 512,
+              "overflow": "reject",
+              "special_tokens": "included"
+            },
+            "local_assets_sha256": null,
+            "model_id": "BAAI/bge-m3",
+            "normalize_vectors": true,
+            "prefixes": {
+              "document_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+              "query_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+            },
+            "requested_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "schema_version": 1,
+            "text_preprocessing": {
+              "newlines": "space",
+              "normalization": "preserve",
+              "version": "local-text-v1"
+            },
+            "tokenizer_sha256": "9f35ab0cdefe78b2050c2de5cf30978fbeb659107b43ded81c091342ef8a6505"
+          }
+        },
+        "warnings": [
+          {
+            "code": "cpu_execution",
+            "message": "CPU encoding is active; processing may be slower"
+          }
+        ]
+      }
+    },
+    {
+      "transport": "non_streaming",
+      "steps": {
+        "six_document_limit": true,
+        "five_document_comparison": {
+          "question": "Compare the waiting period of each selected policy.",
+          "answer": "[Conclusion]\nThe waiting periods are separate for each policy:\n- Policy 1: 31 days from policy inception; the waiting period does not apply to accidental injury [1].\n- Policy 2: 32 days from policy inception; the waiting period does not apply to accidental injury [2].\n- Policy 3: 33 days from policy inception; the waiting period does not apply to accidental injury [3].\n- Policy 4: 34 days from policy inception; the waiting period does not apply to accidental injury [4].\n- Policy 5: 35 days from policy inception; the waiting period does not apply to accidental injury [5].\n\n[Clause evidence]\n- Policy 1: “Waiting period: 31 days from policy inception. The waiting period does not apply to accidental injury.” [1]\n- Policy 2: “Waiting period: 32 days from policy inception. The waiting period does not apply to accidental injury.” [2]\n- Policy 3: “Waiting period: 33 days from policy inception. The waiting period does not apply to accidental injury.” [3]\n- Policy 4: “Waiting period: 34 days from policy inception. The waiting period does not apply to accidental injury.” [4]\n- Policy 5: “Waiting period: 35 days from policy inception. The waiting period does not apply to accidental injury.” [5]\n\n[Uncertainty / boundaries]\nThe supplied excerpts only address the waiting period and the accidental-injury exception. There is insufficient evidence in the supplied excerpts to state any other conditions, limitations, exclusions, or continuation rules affecting these waiting periods.",
+          "query_type": "general",
+          "response_time": 9.08391310001025,
+          "chunks_used": 5,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "content": "Benchmark insurance policy 1, page 1\nSection 1 Waiting period: 31 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6493282914161682,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                "content_hash": "2c6444aa279bef3d5ead820032b3cafef9039d4f3893f4d2b3de3a399d694134",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "policy-1.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-1.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3506717085838318,
+                "evidence_score": 0.6493282914161682,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "66763aeb1ec4690add35b583303daeb5176c5dec1640a2202eddd348bbe5ddeb",
+                    "content_hash": "f2b624c0951d217746727d6b0ade68f58ce61aae8e66f5d4707a008b965362f0",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                    "content_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "content": "Benchmark insurance policy 2, page 1\nSection 1 Waiting period: 32 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6482540369033813,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                "content_hash": "48548af46ce34398126f13eb0d51ecaddd41bd792a4f1cce22f941f25a7ae5c0",
+                "deletion_epoch": 0,
+                "document_id": 2,
+                "document_title": "policy-2.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-2.pdf",
+                "page_number": 1,
+                "source_key": "2:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35174596309661865,
+                "evidence_score": 0.6482540369033813,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "9375cb0315c01273c83032f973bd99161a1cd686d7c0f197d1f0ab92142cf204",
+                    "content_hash": "127fe38235873c850a6b01eef0e0bf0845dac0f32fa63318bdb6e667fdb26c18",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                    "content_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "content": "Benchmark insurance policy 3, page 1\nSection 1 Waiting period: 33 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6528515219688416,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                "content_hash": "761fb964c78ab3e317741a259d2749dc076fca2ea1f0748f1b9cba8e2ebd17d8",
+                "deletion_epoch": 0,
+                "document_id": 3,
+                "document_title": "policy-3.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-3.pdf",
+                "page_number": 1,
+                "source_key": "3:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.34714847803115845,
+                "evidence_score": 0.6528515219688416,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "78f131048ba07fa5a4d0b5961c321a7b0e900fdf9cef012e8cfef54c8a4d1ed2",
+                    "content_hash": "8309de3075769479fe634368eaabbe7420763cf0c35e763618b3bb908afed4d1",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                    "content_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "content": "Benchmark insurance policy 4, page 1\nSection 1 Waiting period: 34 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6459073424339294,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                "content_hash": "ffcb6a57966396beb5f20049e9682c6b87d36c5b3383896e84ad78f8a92b631b",
+                "deletion_epoch": 0,
+                "document_id": 4,
+                "document_title": "policy-4.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-4.pdf",
+                "page_number": 1,
+                "source_key": "4:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35409265756607056,
+                "evidence_score": 0.6459073424339294,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "212fb51b226f1ef04c85fc2a307ccf744a334943efdc544b730f954921b861d0",
+                    "content_hash": "291b68362d3be433c652322c7f5fbad7ee0755e7b66c27ef7719c54424432d20",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                    "content_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 4
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "c8542817a94bce64a72f90ea945f6f87a62d174e4b0aa81706986adb00a0f679",
+              "document_id": 5,
+              "document_name": "policy-5.pdf",
+              "content": "Benchmark insurance policy 5, page 1\nSection 1 Waiting period: 35 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6449826955795288,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "c8542817a94bce64a72f90ea945f6f87a62d174e4b0aa81706986adb00a0f679",
+                "content_hash": "db208ef26b5cb8dd7ded77083af4ff213a69142ed087511f6af634e730b7565a",
+                "deletion_epoch": 0,
+                "document_id": 5,
+                "document_title": "policy-5.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-5.pdf",
+                "page_number": 1,
+                "source_key": "5:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3550173044204712,
+                "evidence_score": 0.6449826955795288,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "4767cd15d167d5823151bc73ea73f3cb4d1cc805f13193bca9b37ff7c799a3fe",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "59ddd193e3f4e093efa44499faf68e90a473cb24c1f9af327f9479d9485f3ebd",
+                    "content_hash": "dfb5496d0de8b73c7fba69d62eb132b9bb1aa6d2c89c31ec7b6dcf92ff6f7fa9",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "c8542817a94bce64a72f90ea945f6f87a62d174e4b0aa81706986adb00a0f679",
+                    "content_hash": "4767cd15d167d5823151bc73ea73f3cb4d1cc805f13193bca9b37ff7c799a3fe",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 5
+              }
+            }
+          ],
+          "confidence_score": 0.6528515219688416,
+          "query_id": 1,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "s_uul643gkk9hmwgoengn",
+          "scope_epoch": 8,
+          "scope_fingerprint": "f5baf0e4336fd53b4c82b453ece859868475160d36f22e9551a0e9b10ac9cc00",
+          "answer_language": "en",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "query_mode": "compare",
+          "document_coverage": [
+            {
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 5,
+              "document_name": "policy-5.pdf",
+              "status": "evidence"
+            }
+          ]
+        },
+        "controlled_partial_evidence": {
+          "question": "Compare the waiting period of each selected policy.",
+          "answer": "[Conclusion]\nPolicy 1 has a 31-day waiting period from policy inception; Policy 2 has 32 days; Policy 3 has 33 days; Policy 4 has 34 days. For each of these four policies, the waiting period does not apply to accidental injury. For policy-5.pdf, there is insufficient evidence to state a waiting period or conditions.\n\n[Clause evidence]\n- Policy 1 (policy-1.pdf): Waiting period is 31 days from policy inception. The waiting period does not apply to accidental injury. [1]\n- Policy 2 (policy-2.pdf): Waiting period is 32 days from policy inception. The waiting period does not apply to accidental injury. [2]\n- Policy 3 (policy-3.pdf): Waiting period is 33 days from policy inception. The waiting period does not apply to accidental injury. [3]\n- Policy 4 (policy-4.pdf): Waiting period is 34 days from policy inception. The waiting period does not apply to accidental injury. [4]\n- Policy 5 (policy-5.pdf): Insufficient evidence; no numbered excerpt for this policy was supplied.\n\n[Uncertainty / boundaries]\nThe comparison for policies 1–4 is limited to the waiting-period duration, its starting point at policy inception, and the accidental-injury exception stated in excerpts [1]–[4]. For policy-5.pdf, insufficient evidence is available, so no waiting-period duration or conditions can be stated.\nDocument 5 (policy-5.pdf): insufficient evidence.",
+          "query_type": "general",
+          "response_time": 6.564592199996696,
+          "chunks_used": 4,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "content": "Benchmark insurance policy 1, page 1\nSection 1 Waiting period: 31 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6493282914161682,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                "content_hash": "2c6444aa279bef3d5ead820032b3cafef9039d4f3893f4d2b3de3a399d694134",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "policy-1.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-1.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.3506717085838318,
+                "evidence_score": 0.6493282914161682,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "66763aeb1ec4690add35b583303daeb5176c5dec1640a2202eddd348bbe5ddeb",
+                    "content_hash": "f2b624c0951d217746727d6b0ade68f58ce61aae8e66f5d4707a008b965362f0",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                    "content_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 1
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "content": "Benchmark insurance policy 2, page 1\nSection 1 Waiting period: 32 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6482540369033813,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                "content_hash": "48548af46ce34398126f13eb0d51ecaddd41bd792a4f1cce22f941f25a7ae5c0",
+                "deletion_epoch": 0,
+                "document_id": 2,
+                "document_title": "policy-2.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-2.pdf",
+                "page_number": 1,
+                "source_key": "2:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35174596309661865,
+                "evidence_score": 0.6482540369033813,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "9375cb0315c01273c83032f973bd99161a1cd686d7c0f197d1f0ab92142cf204",
+                    "content_hash": "127fe38235873c850a6b01eef0e0bf0845dac0f32fa63318bdb6e667fdb26c18",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                    "content_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 2
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "content": "Benchmark insurance policy 3, page 1\nSection 1 Waiting period: 33 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6528515219688416,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                "content_hash": "761fb964c78ab3e317741a259d2749dc076fca2ea1f0748f1b9cba8e2ebd17d8",
+                "deletion_epoch": 0,
+                "document_id": 3,
+                "document_title": "policy-3.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-3.pdf",
+                "page_number": 1,
+                "source_key": "3:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.34714847803115845,
+                "evidence_score": 0.6528515219688416,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "78f131048ba07fa5a4d0b5961c321a7b0e900fdf9cef012e8cfef54c8a4d1ed2",
+                    "content_hash": "8309de3075769479fe634368eaabbe7420763cf0c35e763618b3bb908afed4d1",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "b7292ff47ce72da2245b18c8f09c59a755a4d5e966242a504616049fdd4f7046",
+                    "content_hash": "51c42eb2aee88d13f5108e913a01e1c1eca7c462a03bebe7092f5b88db25dc91",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 3
+              }
+            },
+            {
+              "source_status": "active",
+              "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "content": "Benchmark insurance policy 4, page 1\nSection 1 Waiting period: 34 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.6459073424339294,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                "content_hash": "ffcb6a57966396beb5f20049e9682c6b87d36c5b3383896e84ad78f8a92b631b",
+                "deletion_epoch": 0,
+                "document_id": 4,
+                "document_title": "policy-4.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-4.pdf",
+                "page_number": 1,
+                "source_key": "4:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.35409265756607056,
+                "evidence_score": 0.6459073424339294,
+                "score_metric": "cosine",
+                "bm25_score": 9.598444484071841,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "212fb51b226f1ef04c85fc2a307ccf744a334943efdc544b730f954921b861d0",
+                    "content_hash": "291b68362d3be433c652322c7f5fbad7ee0755e7b66c27ef7719c54424432d20",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "a5a230639baee13b309d206026758b825c9ad663d83ea45fe2b29e22bac6e8b3",
+                    "content_hash": "fb9664321b4c675154aaf29c99dd388165d21cf77fc66f89316c1d59efc7e0c4",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 4
+              }
+            }
+          ],
+          "confidence_score": 0.6528515219688416,
+          "query_id": 2,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "s_uul643gkk9hmwgoengn",
+          "scope_epoch": 8,
+          "scope_fingerprint": "f5baf0e4336fd53b4c82b453ece859868475160d36f22e9551a0e9b10ac9cc00",
+          "answer_language": "en",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "query_mode": "compare",
+          "document_coverage": [
+            {
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 2,
+              "document_name": "policy-2.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 3,
+              "document_name": "policy-3.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 4,
+              "document_name": "policy-4.pdf",
+              "status": "evidence"
+            },
+            {
+              "document_id": 5,
+              "document_name": "policy-5.pdf",
+              "status": "insufficient_evidence"
+            }
+          ]
+        },
+        "same_scope_followup": {
+          "question": "What about accidents?",
+          "answer": "[Conclusion]\nThe waiting period is 31 days from policy inception. This waiting period does not apply to accidental injury.\n\n[Clause evidence]\nUnder [1], “Waiting period: 31 days from policy inception,” and “The waiting period does not apply to accidental injury.”\n\n[Uncertainty / boundaries]\nThe excerpt does not define “accidental injury” or state any further conditions or exceptions for that term. It also does not address whether any other waiting period may apply.",
+          "query_type": "general",
+          "response_time": 3.083959399999003,
+          "chunks_used": 1,
+          "retrieved_chunks": [
+            {
+              "source_status": "active",
+              "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+              "document_id": 1,
+              "document_name": "policy-1.pdf",
+              "content": "Benchmark insurance policy 1, page 1\nSection 1 Waiting period: 31 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+              "page_number": 1,
+              "similarity_score": 0.7201537489891052,
+              "metadata": {
+                "attempt": 1,
+                "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                "content_hash": "2c6444aa279bef3d5ead820032b3cafef9039d4f3893f4d2b3de3a399d694134",
+                "deletion_epoch": 0,
+                "document_id": 1,
+                "document_title": "policy-1.pdf",
+                "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                "filename": "policy-1.pdf",
+                "page_number": 1,
+                "source_key": "1:1",
+                "index_commit_id": 6,
+                "raw_distance": 0.2798462510108948,
+                "evidence_score": 0.7201537489891052,
+                "score_metric": "cosine",
+                "bm25_score": 8.864401492569701,
+                "rrf_score": 0.03278688524590164,
+                "retrieval_seed_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                "evidence_parts": [
+                  {
+                    "chunk_id": "66763aeb1ec4690add35b583303daeb5176c5dec1640a2202eddd348bbe5ddeb",
+                    "content_hash": "f2b624c0951d217746727d6b0ade68f58ce61aae8e66f5d4707a008b965362f0",
+                    "source_start": 0,
+                    "source_end": 37
+                  },
+                  {
+                    "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                    "content_hash": "0b918aec2fd1a0cf54264dedc4297ae0e485b0b450e96782c7ddb8b40d8b6cba",
+                    "source_start": 37,
+                    "source_end": 150
+                  }
+                ],
+                "citation_number": 1
+              }
+            }
+          ],
+          "confidence_score": 0.7201537489891052,
+          "query_id": 4,
+          "answer_kind": "answer",
+          "embedding_provider": "huggingface",
+          "session_id": "s_f7c9jco5xilmwgof7xe",
+          "scope_epoch": 5,
+          "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "answer_language": "en",
+          "index_commit_id": 6,
+          "source_status": "active",
+          "document_ids": [
+            1
+          ],
+          "query_mode": "qa",
+          "document_coverage": []
+        },
+        "scope_switch": {
+          "question": "What about accidents?",
+          "answer": "[Conclusion]\nPlease clarify the question, document reference, or query mode.\n\n[Clause evidence]\nPlease clarify the question, document reference, or query mode.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+          "query_type": "general",
+          "response_time": 0.013665099992067553,
+          "chunks_used": 0,
+          "retrieved_chunks": [],
+          "confidence_score": 0.0,
+          "query_id": 5,
+          "answer_kind": "clarification",
+          "embedding_provider": "huggingface",
+          "session_id": "s_f7c9jco5xilmwgof7xe",
+          "scope_epoch": 7,
+          "scope_fingerprint": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+          "answer_language": "en",
+          "index_commit_id": null,
+          "source_status": "active",
+          "document_ids": [
+            2
+          ],
+          "query_mode": "qa",
+          "document_coverage": []
+        },
+        "provider_cancelled": {
+          "document_ids": [
+            1,
+            2
+          ],
+          "session_id": "s_f7c9jco5xilmwgof7xe",
+          "scope_epoch": 8,
+          "scope_fingerprint": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "answer_language": "en",
+          "query_mode": "compare",
+          "index_commit_id": 6,
+          "source_status": "deleted",
+          "answer_kind": "cancelled",
+          "id": 6,
+          "question": "Compare the waiting period before surgery.",
+          "answer": "[Conclusion]\nThe answer was cancelled or its source was deleted. Partial output is not a complete answer.\n\n[Clause evidence]\nThe answer was cancelled or its source was deleted. Partial output is not a complete answer.\n\n[Uncertainty / boundaries]\nThis system does not constitute insurance sales advice or a claim promise.",
+          "query_type": "general",
+          "response_time": 0.9399427999887848,
+          "chunks_used": 0,
+          "similarity_scores": null,
+          "feedback_rating": null,
+          "feedback_comment": null,
+          "created_at": "2026-11-14T17:25:32.354988",
+          "metadata": {
+            "rewritten_query": null,
+            "rewriting_metadata": {
+              "answer_kind": "cancelled",
+              "document_coverage": [
+                {
+                  "document_id": 1,
+                  "document_name": "policy-1.pdf",
+                  "status": "evidence"
+                },
+                {
+                  "document_id": 2,
+                  "document_name": "policy-2.pdf",
+                  "status": "evidence"
+                }
+              ]
+            },
+            "retrieved_chunks": []
+          }
+        },
+        "restart_recovery_and_unrelated_source": {
+          "old_history": {
+            "document_ids": [
+              1
+            ],
+            "session_id": "s_f7c9jco5xilmwgof7xe",
+            "scope_epoch": 5,
+            "scope_fingerprint": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+            "answer_language": "en",
+            "query_mode": "qa",
+            "index_commit_id": 6,
+            "source_status": "deleted",
+            "answer_kind": "answer",
+            "id": 3,
+            "question": "What is the waiting period?",
+            "answer": "[Conclusion]\nThe waiting period is 31 days from policy inception. It does not apply to accidental injury.\n\n[Clause evidence]\n[1] Section 1 states: “Waiting period: 31 days from policy inception.” [1] also states: “The waiting period does not apply to accidental injury.”\n\n[Uncertainty / boundaries]\nThe supplied evidence is limited to excerpt [1] from policy-1.pdf. No other waiting-period conditions, definitions, or exceptions are provided.",
+            "query_type": "general",
+            "response_time": 2.7395077999972273,
+            "chunks_used": 1,
+            "similarity_scores": [
+              0.0
+            ],
+            "feedback_rating": null,
+            "feedback_comment": null,
+            "created_at": "2026-11-14T17:25:27.692927",
+            "metadata": {
+              "rewritten_query": null,
+              "rewriting_metadata": {
+                "answer_kind": "answer"
+              },
+              "retrieved_chunks": [
+                {
+                  "chunk_id": "d42754e3b96b4878a47dc87cc653cdebe60340afe3d59c7fc3c2da76942b5468",
+                  "document_id": 1,
+                  "document_name": "policy-1.pdf",
+                  "page_number": 1,
+                  "source_status": "deleted"
+                }
+              ]
+            }
+          },
+          "new_answer": {
+            "question": "What is the waiting period for this policy?",
+            "answer": "[Conclusion]\nThe waiting period is **32 days from policy inception**. The waiting period **does not apply to accidental injury**.\n\n[Clause evidence]\n- [1] states: “Section 1 Waiting period: 32 days from policy inception.”\n- [1] also states: “The waiting period does not apply to accidental injury.”\n\n[Uncertainty / boundaries]\nThe supplied excerpt does not define “accidental injury” or provide any further conditions or exceptions beyond the waiting-period rule and the stated exception.",
+            "query_type": "general",
+            "response_time": 6.83387249999214,
+            "chunks_used": 1,
+            "retrieved_chunks": [
+              {
+                "source_status": "active",
+                "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                "document_id": 2,
+                "document_name": "policy-2.pdf",
+                "content": "Benchmark insurance policy 2, page 1\nSection 1 Waiting period: 32 days from policy inception.\nThe waiting period does not apply to accidental injury.\n",
+                "page_number": 1,
+                "similarity_score": 0.676958441734314,
+                "metadata": {
+                  "attempt": 1,
+                  "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                  "content_hash": "48548af46ce34398126f13eb0d51ecaddd41bd792a4f1cce22f941f25a7ae5c0",
+                  "deletion_epoch": 0,
+                  "document_id": 2,
+                  "document_title": "policy-2.pdf",
+                  "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+                  "filename": "policy-2.pdf",
+                  "page_number": 1,
+                  "source_key": "2:1",
+                  "index_commit_id": 7,
+                  "raw_distance": 0.32304155826568604,
+                  "evidence_score": 0.676958441734314,
+                  "score_metric": "cosine",
+                  "bm25_score": 9.598444484071841,
+                  "rrf_score": 0.03278688524590164,
+                  "retrieval_seed_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                  "evidence_parts": [
+                    {
+                      "chunk_id": "9375cb0315c01273c83032f973bd99161a1cd686d7c0f197d1f0ab92142cf204",
+                      "content_hash": "127fe38235873c850a6b01eef0e0bf0845dac0f32fa63318bdb6e667fdb26c18",
+                      "source_start": 0,
+                      "source_end": 37
+                    },
+                    {
+                      "chunk_id": "7e48af2917ffc70d7bcc82f9d8bdc2d2036dd4afb998ab97262f34ce8ddc918b",
+                      "content_hash": "aadba7165af79ff85b6bb502fcbba40692347ab26ca9a7b466a11ab320e2c2f2",
+                      "source_start": 37,
+                      "source_end": 150
+                    }
+                  ],
+                  "citation_number": 1
+                }
+              }
+            ],
+            "confidence_score": 0.676958441734314,
+            "query_id": 7,
+            "answer_kind": "answer",
+            "embedding_provider": "huggingface",
+            "session_id": "s_glqsvhjgivhmwgoffwk",
+            "scope_epoch": 2,
+            "scope_fingerprint": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+            "answer_language": "en",
+            "index_commit_id": 7,
+            "source_status": "active",
+            "document_ids": [
+              2
+            ],
+            "query_mode": "qa",
+            "document_coverage": []
+          }
+        }
+      },
+      "embedding": {
+        "status": "ready",
+        "model": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "device": "cpu",
+        "batch_size": 32,
+        "dimension": 1024,
+        "distance": "cosine",
+        "max_input_tokens": 512,
+        "embedding_profile": {
+          "fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+          "profile": {
+            "actual_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "chunking": {
+              "context": "section-title-and-preceding-source-tail",
+              "generation_budget": "utf8-byte-upper-bound",
+              "generation_chunk_bytes": 2048,
+              "overlap": 40,
+              "size": 400,
+              "source_offsets": "characters",
+              "version": "page-clause-token-v1"
+            },
+            "dimension": 1024,
+            "distance": "cosine",
+            "encoder_versions": {
+              "langchain-huggingface": "1.2.3",
+              "sentence-transformers": "6.2.0",
+              "tokenizers": "0.21.4",
+              "transformers": "4.53.3"
+            },
+            "input_budget": {
+              "implicit_model_prompt": "disabled",
+              "max_tokens": 512,
+              "overflow": "reject",
+              "special_tokens": "included"
+            },
+            "local_assets_sha256": null,
+            "model_id": "BAAI/bge-m3",
+            "normalize_vectors": true,
+            "prefixes": {
+              "document_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+              "query_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+            },
+            "requested_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+            "schema_version": 1,
+            "text_preprocessing": {
+              "newlines": "space",
+              "normalization": "preserve",
+              "version": "local-text-v1"
+            },
+            "tokenizer_sha256": "9f35ab0cdefe78b2050c2de5cf30978fbeb659107b43ded81c091342ef8a6505"
+          }
+        },
+        "warnings": [
+          {
+            "code": "cpu_execution",
+            "message": "CPU encoding is active; processing may be slower"
+          }
+        ]
+      }
+    }
+  ]
+}

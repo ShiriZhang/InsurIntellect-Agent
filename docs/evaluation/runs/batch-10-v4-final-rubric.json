@@ -1,0 +1,44 @@
+{
+  "complete_answer_counts": {
+    "zh-to-zh": 10,
+    "zh-to-en": 10,
+    "en-to-zh": 10,
+    "en-to-en": 10
+  },
+  "negative_successes": 12,
+  "missing_review_ids": [],
+  "critical_failure_ids": [],
+  "rubric_pass": true,
+  "actual_runtime_verified": false,
+  "note": "Manual judgements only; actual local-model/API evidence and interaction acceptance remain required.",
+  "dataset_sha256": "addc285fef8e09b5819afd273ca2fc363012a43ca512003ff67010f1b58666b7",
+  "actual_runtime_exercised": true,
+  "returned_chunks_checked_against_pdf": 370,
+  "out_of_scope_case_ids": [],
+  "citation_error_case_ids": [],
+  "annotated_anchor_returned": 40,
+  "annotated_anchor_cited": 40,
+  "terminal_counts": {
+    "answer": 40,
+    "refusal": 6,
+    "advice": 6
+  },
+  "provider_finishes_by_terminal": {
+    "answer": {
+      "stop": 40
+    },
+    "refusal": {
+      "stop": 3,
+      "local": 3
+    },
+    "advice": {
+      "local": 6
+    }
+  },
+  "review_method": "Codex visually read each answer and compared key points to frozen annotations and the official source text. Exact excerpt/page and citation-number checks were automatic.",
+  "reviewer_is_human": false,
+  "invalid_excerpt_case_ids": [],
+  "invalid_citation_number_case_ids": [],
+  "latency_median_seconds": 10.408,
+  "first_token_median_seconds": 10.246
+}

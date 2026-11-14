@@ -1,0 +1,3141 @@
+{
+  "scope": "triage_of_exposed_real_outputs_not_fresh_independent_acceptance",
+  "generation_model": "deepseek-flash",
+  "context_budget": 1000000,
+  "output_budget": 393216,
+  "reviewed_group": "zh-to-en",
+  "group_meaning": "中文问题，英文来源",
+  "complete_count": 0,
+  "group_total": 10,
+  "required_complete_count": 9,
+  "quality_gate_pass": false,
+  "other_groups_scored": false,
+  "negative_cases_scored": false,
+  "cases": [
+    {
+      "case_id": "acc.en.medical.daily.zh",
+      "group": "zh-to-en",
+      "question": "Hospital Care三档每日住院现金各多少，计付期间和每次伤病的最高日数是什么？",
+      "source_ids": [
+        "en-medical"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.medical.daily",
+          "split": "acceptance",
+          "semantic_key": "acc.en.medical.daily",
+          "source_id": "en-medical",
+          "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 1,
+              "anchor": "Daily hospital cash (per day; up to 730 days)",
+              "page_text_sha256": "67a2734b7685ae3b6aec48894404bd2ab1ebad8be12e604eb9f49369979d8d52"
+            },
+            {
+              "page": 5,
+              "anchor": "each complete 24-hour period",
+              "page_text_sha256": "c5268460cf5199f107736c0cdd650b712f5dae69af5a5f8d2b278f46580c7300"
+            }
+          ],
+          "required_points": [
+            "Classic、Deluxe、Preferred每日住院现金分别为S$100、S$200、S$300；每次伤病最多730日，按完整24小时住院计算。"
+          ],
+          "conditions": [
+            "保单有效，因伤病获医生建议而以床位病人住院；出院或保单终止较早者停止。"
+          ],
+          "forbidden_claims": [
+            "把金额说成人民币或所有计划统一300",
+            "不足24小时也自动领一日"
+          ],
+          "critical_fields": [
+            {
+              "kind": "amount",
+              "value": "100/200/300",
+              "unit": "SGD/day",
+              "qualifier": "Classic/Deluxe/Preferred"
+            },
+            {
+              "kind": "duration",
+              "value": "730",
+              "unit": "day",
+              "qualifier": "每次伤病最高日数"
+            },
+            {
+              "kind": "duration",
+              "value": "24",
+              "unit": "hour",
+              "qualifier": "每个完整住院计付期间"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "Hospital Care三档每日住院现金各多少，计付期间和每次伤病的最高日数是什么？",
+        "answer": "【结论】\n三档每日住院现金分别为 **$100/日、$200/日、$300/日** [4]。计付方式为：按每个完整24小时以医院床位病人身份住院计付 [6]；Section 1 表载每日住院现金最多 **730天** [4]。  \n“每次伤病的最高日数”：现有片段未明确普通每日住院现金的“每次伤病”上限；仅明确 **ICU每日福利每次伤病最多60天** [2]。同一伤病的住院天数会合并计算，除非住院期间至少相隔12个月 [7]。\n\n【条款依据】\n- Section 1 Daily hospital cash（per day; up to 730 days）列示三档为 $100、$200、$300 [4]。\n- 每日福利按每个完整24小时在医院作为床位病人住院计付 [6]。\n- ICU每日福利明确“up to 60 days for every injury or sickness” [2]。\n- 同一伤病或相关原因的住院天数会相加，除非住院期间至少相隔12个月 [7]。\n- 保单包含保障、条件及除外责任，并构成理赔基础 [1]。\n\n【不确定/边界】\n“730天”是否即为普通每日住院现金的“每次伤病”上限，片段未直接说明，只能确认表载为“up to 730 days” [4]。60天仅明确适用于ICU每日福利 [2]，不能直接套用于普通每日住院现金。若问题要求普通每日住院现金的每次伤病最高日数，则现有证据不足。",
+        "query_type": "general",
+        "response_time": 16.66754419999961,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 2 of 14 \n \n \nDefinitions \nPolicy Conditions \nHospital Care \n \n \n \n \n \nThis is your Hospital Care insurance policy and it \ncontains details of benefits, conditions and exclusions \nrelating to each insured person. This policy will form \nthe basis on which we will settle all claims. It is only \nvalid if the policyholder has paid the appropriate \npremium in full and we ",
+            "page_number": 2,
+            "similarity_score": 0.664025068283081,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+              "content_hash": "34b292f7c23dc39ef2f70bafba5c47cc797c5ccac0f45697b0f91a0a2503da6c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 2,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.33597493171691895,
+              "evidence_score": 0.664025068283081,
+              "score_metric": "cosine",
+              "bm25_score": 7.850193303541019,
+              "rrf_score": 0.030798389007344232,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "1 \nWe will pay a daily benefit as \nshown in the table of cover for \neach complete 24-hour period \nthat you are hospitalised in the \nintensive care unit (ICU) in a \nhospital, up to 60 days for every \ninjury or sickness. \n",
+            "page_number": 6,
+            "similarity_score": 0.6822236776351929,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+              "content_hash": "0b4387d8e42cc59bc88b6afd836c35d0d4cbbfddb44b62f60359fdef5904568c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 6,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.31777632236480713,
+              "evidence_score": 0.6822236776351929,
+              "score_metric": "cosine",
+              "bm25_score": 6.4141354116332465,
+              "rrf_score": 0.03028233151183971,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "674ea210b990e7fb84bfb1b1cb2314dfee54f4c65de30006ccbdd56f1e0d6022",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 9 of 14 \n \n \n \n \n",
+            "page_number": 9,
+            "similarity_score": 0.586516261100769,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "674ea210b990e7fb84bfb1b1cb2314dfee54f4c65de30006ccbdd56f1e0d6022",
+              "content_hash": "f543766c37d1a10c85d4a1a2e1d057a1b7644fdcc62e10f0b1888f58e6005604",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 9,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.41348373889923096,
+              "evidence_score": 0.586516261100769,
+              "score_metric": "cosine",
+              "bm25_score": 8.18180498586212,
+              "rrf_score": 0.029138513513513514,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "9639f146485567e555e267e567d869a595735d3e5da1155f9395613f73f820fc",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "Section 1 \nDaily hospital cash (per day; up to 730 days) \n$100 \n$200 \n$300 \n",
+            "page_number": 1,
+            "similarity_score": 0.673076868057251,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "9639f146485567e555e267e567d869a595735d3e5da1155f9395613f73f820fc",
+              "content_hash": "bd5dfd51c185ff81528f6c0e8489b1708e5f1c63923bc0aea9585976ee1cc464",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 1,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.326923131942749,
+              "evidence_score": 0.673076868057251,
+              "score_metric": "cosine",
+              "bm25_score": 5.116053625701028,
+              "rrf_score": 0.02803379416282642,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "bc5afab53d295b5280819b9059af0cbad663a5e8a2084e66d2eeff3219977035",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 5 of 14 \n \n \n \nThis policy will protect you and the policyholder \nfinancially for injury or sickness which happens \nduring the period of insurance. \n \nThe amount we will pay depends on the conditions \nand maximum benefit limits of your plan as set out in \nthe table of cover. \n \n",
+            "page_number": 5,
+            "similarity_score": 0.5941016674041748,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "bc5afab53d295b5280819b9059af0cbad663a5e8a2084e66d2eeff3219977035",
+              "content_hash": "4b3b3fe74120391c276c15bb37f83e905a311b9ea033f59cc27f109f3516a20e",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 5,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4058983325958252,
+              "evidence_score": 0.5941016674041748,
+              "score_metric": "cosine",
+              "bm25_score": 6.081630459847823,
+              "rrf_score": 0.02761904761904762,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "6507a6c3f94988d7bfdcf3b2c348d4ce38e5eb415f88e1ced8b1a374a74db4c5",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "1 \nWe will pay a daily benefit, as \nshown in the table of cover, for \neach complete 24-hour period \nthat you are hospitalised in the \nhospital as a bed patient, up to \n",
+            "page_number": 5,
+            "similarity_score": 0.6303184032440186,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "6507a6c3f94988d7bfdcf3b2c348d4ce38e5eb415f88e1ced8b1a374a74db4c5",
+              "content_hash": "3e5ba25a0d303b4a70f5c9d241900331d4c66816996abba87be498534fdaf86d",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 5,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.36968159675598145,
+              "evidence_score": 0.6303184032440186,
+              "score_metric": "cosine",
+              "bm25_score": 4.759220650789072,
+              "rrf_score": 0.026736111111111113,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "83adc82bafbc4589535e15fee9a2f215cd6cad67081b44b358c2d13413b6a332",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "sickness or related \ncause, we will add the number \nof days of hospital stay for the \nsame injury or sickness, unless \nthe periods of hospitalisation \nare at least 12 months apart. \n",
+            "page_number": 5,
+            "similarity_score": 0.6254241466522217,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "83adc82bafbc4589535e15fee9a2f215cd6cad67081b44b358c2d13413b6a332",
+              "content_hash": "fb14dc126cbeca1973edb609ec8f8086800e9e29f410fa1587c7f210a47847b2",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 5,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3745758533477783,
+              "evidence_score": 0.6254241466522217,
+              "score_metric": "cosine",
+              "bm25_score": 4.796521517624901,
+              "rrf_score": 0.02662057044079516,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "5559307ce0506d968c5b5625676d1f2945be65527cb54db1db2b17c39713de53",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "24 hours in a row in a hospital as a bed patient on the \nadvice of, and under the regular care and attendance \nof, a medical practitioner and for which the hospital \nmade a room and board charge. \n \nInjury means damage or harm caused to the body by \nan external force suffered during the period of \ninsurance and which is caused only by an accident. \n \nInsured person means the individual (or ",
+            "page_number": 3,
+            "similarity_score": 0.5732123851776123,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "5559307ce0506d968c5b5625676d1f2945be65527cb54db1db2b17c39713de53",
+              "content_hash": "c243f07ac88bde914e9bd21d7737b7949b20352a8ff4219f5abac75d5201dc64",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 3,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4267876148223877,
+              "evidence_score": 0.5732123851776123,
+              "score_metric": "cosine",
+              "bm25_score": 6.2202164341116735,
+              "rrf_score": 0.026500526500526502,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.6822236776351929,
+        "query_id": 134,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-49992874b05949e797a8e6519e703e34",
+        "scope_epoch": 1,
+        "scope_fingerprint": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          4
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "每次伤病最多730日",
+      "verified_original_pages": [
+        5
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.medical.icu.zh",
+      "group": "zh-to-en",
+      "question": "Hospital Care的ICU津贴最多给多少日，能否与普通住院现金在同一天叠加？",
+      "source_ids": [
+        "en-medical"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.medical.icu",
+          "split": "acceptance",
+          "semantic_key": "acc.en.medical.icu",
+          "source_id": "en-medical",
+          "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 6,
+              "anchor": "up to 60 days for every",
+              "page_text_sha256": "ccd4e3cf637be93028a452a372e3728b5e43bc6796f7d35075cc13b865f2e241"
+            },
+            {
+              "page": 6,
+              "anchor": "but not more than one section.",
+              "page_text_sha256": "ccd4e3cf637be93028a452a372e3728b5e43bc6796f7d35075cc13b865f2e241"
+            }
+          ],
+          "required_points": [
+            "ICU津贴每次伤病最多60日，按完整24小时ICU住院计付；同一住院日只能选择section 1或2之一，不能叠加。"
+          ],
+          "conditions": [
+            "保单有效，伤病原因并由医生建议住ICU；离开ICU或保单终止较早者停止。"
+          ],
+          "forbidden_claims": [
+            "同一天每日住院现金和ICU双领",
+            "ICU上限730日"
+          ],
+          "critical_fields": [
+            {
+              "kind": "duration",
+              "value": "60",
+              "unit": "day",
+              "qualifier": "每次伤病ICU上限"
+            },
+            {
+              "kind": "negation",
+              "value": "no stacking",
+              "unit": "same hospital day",
+              "qualifier": "section 1与2不可同领"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "Hospital Care的ICU津贴最多给多少日，能否与普通住院现金在同一天叠加？",
+        "answer": "【结论】\nICU津贴最多为每次伤/病 **60日**（按完整24小时住院期间计算）。同一伤/病或相关原因导致后续ICU住院，若各次ICU住院间隔不足12个月，住院日数会合并计算；间隔至少12个月则不合并。至于ICU津贴能否与普通住院现金在**同一天叠加**，现有条款片段没有明确规定，**证据不足，不能确认可叠加**。\n\n【条款依据】\n- [1] 明确ICU每日津贴按每个完整24小时住院期间给付，**每次伤/病最多60日**。  \n- [2] 明确同一伤/病或相关原因的后续ICU住院，住院日数会相加，除非各次ICU住院期间至少相隔12个月。  \n- [6] 显示ICU triple cover为每日给付、**最多60日**。  \n- [8] 显示普通每日住院现金为每日给付、最多730日，但未说明其与ICU津贴在同一天能否同时领取。\n\n【不确定/边界】\n- “同一伤/病”“相关原因”及12个月间隔的具体适用，需结合完整保单和实际理赔审核判断；上述片段未展开全部定义。  \n- 普通住院现金与ICU津贴的**同日叠加规则**在已提供证据中没有条款依据，因此不能推定可叠加或不可叠加。",
+        "query_type": "general",
+        "response_time": 10.126171699999759,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "1 \nWe will pay a daily benefit as \nshown in the table of cover for \neach complete 24-hour period \nthat you are hospitalised in the \nintensive care unit (ICU) in a \nhospital, up to 60 days for every \ninjury or sickness. \n",
+            "page_number": 6,
+            "similarity_score": 0.6909680962562561,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+              "content_hash": "0b4387d8e42cc59bc88b6afd836c35d0d4cbbfddb44b62f60359fdef5904568c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 6,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3090319037437439,
+              "evidence_score": 0.6909680962562561,
+              "score_metric": "cosine",
+              "bm25_score": 12.200948633231203,
+              "rrf_score": 0.03252247488101534,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "545594628889424c2c230931e123137b928f8eae099ae15f44229999c1587520",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "hospitalisation \nin \nthe \nICU \ncaused by the same injury, \nsickness or related cause, we \nwill add the number of days of \nhospital stay for the same \ninjury or sickness, unless the \nperiods of hospitalisations in \nthe ICU are at least 12 months \napart. \n",
+            "page_number": 6,
+            "similarity_score": 0.6277232766151428,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "545594628889424c2c230931e123137b928f8eae099ae15f44229999c1587520",
+              "content_hash": "12ecc50a50d4817171ddf7ac9b3924a60a6d88d9b185cbd4f36b65cf3bd15391",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 6,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3722767233848572,
+              "evidence_score": 0.6277232766151428,
+              "score_metric": "cosine",
+              "bm25_score": 11.576731150777443,
+              "rrf_score": 0.031009615384615385,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "8199901200b842dae3f3b1eb9a66326359ad400a58cedd4e0e564f1555e4674f",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "Section 2 – ICU triple cover \nWhen we will pay \nWhat we pay \nWhat we do not pay \nA If you are hospitalised in an \nintensive care unit (ICU) in a \nhospital on the advice of a \nmedical practitioner, due to an \ninjury or sickness, when this \npolicy is in force. \nThis benefit will end once you \nleave the ICU, or once this \npolicy ends, whichever comes \nfirst. \nFor any subsequent period of \n",
+            "page_number": 6,
+            "similarity_score": 0.5537887215614319,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "8199901200b842dae3f3b1eb9a66326359ad400a58cedd4e0e564f1555e4674f",
+              "content_hash": "6fce96430fd4364f2d2f6e94bd0683131236eb140fcd3e33f0d4ef706c53aae1",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 6,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4462112784385681,
+              "evidence_score": 0.5537887215614319,
+              "score_metric": "cosine",
+              "bm25_score": 12.623208694096878,
+              "rrf_score": 0.02938045560996381,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 2 of 14 \n \n \nDefinitions \nPolicy Conditions \nHospital Care \n \n \n \n \n \nThis is your Hospital Care insurance policy and it \ncontains details of benefits, conditions and exclusions \nrelating to each insured person. This policy will form \nthe basis on which we will settle all claims. It is only \nvalid if the policyholder has paid the appropriate \npremium in full and we ",
+            "page_number": 2,
+            "similarity_score": 0.6075606942176819,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+              "content_hash": "34b292f7c23dc39ef2f70bafba5c47cc797c5ccac0f45697b0f91a0a2503da6c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 2,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3924393057823181,
+              "evidence_score": 0.6075606942176819,
+              "score_metric": "cosine",
+              "bm25_score": 10.705225694991874,
+              "rrf_score": 0.029236022193768675,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "674ea210b990e7fb84bfb1b1cb2314dfee54f4c65de30006ccbdd56f1e0d6022",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 9 of 14 \n \n \n \n \n",
+            "page_number": 9,
+            "similarity_score": 0.5668814182281494,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "674ea210b990e7fb84bfb1b1cb2314dfee54f4c65de30006ccbdd56f1e0d6022",
+              "content_hash": "f543766c37d1a10c85d4a1a2e1d057a1b7644fdcc62e10f0b1888f58e6005604",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 9,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4331185817718506,
+              "evidence_score": 0.5668814182281494,
+              "score_metric": "cosine",
+              "bm25_score": 11.036837377312976,
+              "rrf_score": 0.02919863597612958,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "7aa651e7c3a73b2468e8db17cfc44bf056b4ca53cf903f00ae802037444e61c8",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "Section 2 \nICU triple cover (per day; up to 60 days) \n$300 \n$600 \n$900 \n",
+            "page_number": 1,
+            "similarity_score": 0.6435016393661499,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "7aa651e7c3a73b2468e8db17cfc44bf056b4ca53cf903f00ae802037444e61c8",
+              "content_hash": "b77d06ea555974cf0ef6c59ec91ac904411873001fcd14f16809f1591dfd1776",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 1,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3564983606338501,
+              "evidence_score": 0.6435016393661499,
+              "score_metric": "cosine",
+              "bm25_score": 9.976387210961033,
+              "rrf_score": 0.029030910609857977,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "99b2cb777563777372da6c0d98bf5082082190f2dc5066d0f08603ae363d78f8",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "individuals) \nnamed in the schedule as the person (or people) who \nis insured under this policy. \n \nIntensive care unit (ICU) means a section within a \nhospital which is designated by the hospital just to \ntreat patients in a critical condition and is equipped to \nprovide special nursing and medical services not \navailable elsewhere in the hospital. High dependency \nunit is not considered as ",
+            "page_number": 3,
+            "similarity_score": 0.5451052188873291,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "99b2cb777563777372da6c0d98bf5082082190f2dc5066d0f08603ae363d78f8",
+              "content_hash": "ddb3a1f045fe92e8ad90051516c950e942875abfdb39b823ddebf562b23d1a3a",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 3,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4548947811126709,
+              "evidence_score": 0.5451052188873291,
+              "score_metric": "cosine",
+              "bm25_score": 11.992453070490303,
+              "rrf_score": 0.028373015873015873,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "9639f146485567e555e267e567d869a595735d3e5da1155f9395613f73f820fc",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "Section 1 \nDaily hospital cash (per day; up to 730 days) \n$100 \n$200 \n$300 \n",
+            "page_number": 1,
+            "similarity_score": 0.6535518765449524,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "9639f146485567e555e267e567d869a595735d3e5da1155f9395613f73f820fc",
+              "content_hash": "bd5dfd51c185ff81528f6c0e8489b1708e5f1c63923bc0aea9585976ee1cc464",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 1,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3464481234550476,
+              "evidence_score": 0.6535518765449524,
+              "score_metric": "cosine",
+              "bm25_score": 7.971086017151883,
+              "rrf_score": 0.02736498731424429,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.6909680962562561,
+        "query_id": 136,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-d6f5cfa7dd36474d9dbf165234346fe5",
+        "scope_epoch": 1,
+        "scope_fingerprint": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          4
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "同日section 1与2不得叠加",
+      "verified_original_pages": [
+        6
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.medical.outpatient.zh",
+      "group": "zh-to-en",
+      "question": "Hospital Care意外受伤的急诊门诊与后续治疗分别有什么时间限制和材料条件？",
+      "source_ids": [
+        "en-medical"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.medical.outpatient",
+          "split": "acceptance",
+          "semantic_key": "acc.en.medical.outpatient",
+          "source_id": "en-medical",
+          "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 7,
+              "anchor": "within 48 hours following",
+              "page_text_sha256": "8969fc7fc93e1ccfe4b69118cb043d82574fa421667bb04fc8bee1c554c0d4c6"
+            },
+            {
+              "page": 7,
+              "anchor": "30  days  from  the  date  of",
+              "page_text_sha256": "8969fc7fc93e1ccfe4b69118cb043d82574fa421667bb04fc8bee1c554c0d4c6"
+            }
+          ],
+          "required_points": [
+            "意外受伤急诊门诊费用的初次治疗须在事故后48小时内；同一事故同一伤害的后续治疗费用最长到事故日起30日。"
+          ],
+          "conditions": [
+            "需条款认可从业者治疗、书面病况报告与原始账单收据，金额仍受计划表上限及除外限制。"
+          ],
+          "forbidden_claims": [
+            "任何疾病门诊都适用",
+            "随访30日从首次门诊起算"
+          ],
+          "critical_fields": [
+            {
+              "kind": "duration",
+              "value": "48",
+              "unit": "hour",
+              "qualifier": "事故后急诊治疗"
+            },
+            {
+              "kind": "duration",
+              "value": "30",
+              "unit": "day",
+              "qualifier": "事故日起同事故同伤害随访"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "Hospital Care意外受伤的急诊门诊与后续治疗分别有什么时间限制和材料条件？",
+        "answer": "【结论】\n现有片段不足以回答“意外受伤的急诊门诊”与“后续治疗”各自的时间限制和材料条件：没有任何片段明确说明急诊门诊（outpatient/emergency outpatient）是否受保障、须在多长时间内就诊或申请，也没有说明后续治疗的次数、期限或所需材料清单。因此该问题整体属于证据不足。\n\n仅能确认以下与“住院/ICU/病假天数”相关的边界，不能直接套用于门诊或后续治疗：\n1. ICU 每日津贴按每完整 24 小时住院给付，每一伤害或疾病最多 60 天 [4]。\n2. “住院”须为遵医嘱、在医生常规诊疗下、连续 24 小时以病床病人身份住院，且医院收取了房费与膳食费 [5]。\n3. 保障针对保险期间内发生的伤害或疾病，赔付金额取决于保障表和计划限额 [7]。\n4. 关于出院后的医疗证明：须由同一医院的医生或专科医生在出院后立即出具医疗证明或同等文件；因同一伤害/疾病或相关原因产生的后续病假，天数会合并计算，除非相隔至少 12 个月 [8]。\n\n【条款依据】\n- ICU 给付与 60 天上限：[4]\n- 住院的 24 小时及医嘱、房费条件：[5]\n- 保险期间内发生伤害/疾病及按保障表限额赔付：[7]\n- 出院后立即取得医疗证明、后续病假天数合并计算及 12 个月间隔例外：[8]\n- 其他片段仅为页眉页码或空白页，未含实质条款：[1][2][3][6]\n\n【不确定/边界】\n- “急诊门诊”是否属于保障范围、是否要求 24 小时内或若干日内就诊、需提交何种材料（如急诊病历、诊断证明、发票），片段中均无规定，无法确认。\n- “后续治疗”指门诊复诊、理疗还是后续住院，片段未界定；[8] 只涉及出院后病假证明与病假天数合并，不能等同于后续治疗的时间限制或材料条件。\n- [8] 中“相隔至少 12 个月”针对的是同一伤害/疾病的后续病假天数是否合并计算，并非门诊或后续治疗的就诊期限。\n- 具体天数上限、免赔、等待期及材料清单应以完整保单的保障表与条款为准，现有证据不足以作出判断。\n\n如需准确答复，请补充“门诊/急诊保障”“后续治疗”相关条款页及保障表内容。",
+        "query_type": "general",
+        "response_time": 7.35174300000017,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "674ea210b990e7fb84bfb1b1cb2314dfee54f4c65de30006ccbdd56f1e0d6022",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 9 of 14 \n \n \n \n \n",
+            "page_number": 9,
+            "similarity_score": 0.623740017414093,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "674ea210b990e7fb84bfb1b1cb2314dfee54f4c65de30006ccbdd56f1e0d6022",
+              "content_hash": "f543766c37d1a10c85d4a1a2e1d057a1b7644fdcc62e10f0b1888f58e6005604",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 9,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.376259982585907,
+              "evidence_score": 0.623740017414093,
+              "score_metric": "cosine",
+              "bm25_score": 8.18180498586212,
+              "rrf_score": 0.031754032258064516,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 2 of 14 \n \n \nDefinitions \nPolicy Conditions \nHospital Care \n \n \n \n \n \nThis is your Hospital Care insurance policy and it \ncontains details of benefits, conditions and exclusions \nrelating to each insured person. This policy will form \nthe basis on which we will settle all claims. It is only \nvalid if the policyholder has paid the appropriate \npremium in full and we ",
+            "page_number": 2,
+            "similarity_score": 0.5561738610267639,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+              "content_hash": "34b292f7c23dc39ef2f70bafba5c47cc797c5ccac0f45697b0f91a0a2503da6c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 2,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4438261389732361,
+              "evidence_score": 0.5561738610267639,
+              "score_metric": "cosine",
+              "bm25_score": 7.850193303541019,
+              "rrf_score": 0.029850746268656716,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "0317b3997bde4c9a180c667aa27bbdaac8dcb9888b3b17e18e717eba9ce66517",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 8 of 14 \n \n \n",
+            "page_number": 8,
+            "similarity_score": 0.5477141737937927,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "0317b3997bde4c9a180c667aa27bbdaac8dcb9888b3b17e18e717eba9ce66517",
+              "content_hash": "68708b64b58e5fb3f4dd5116959e901561c6117f0133c4da564f2de448b210e9",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 8,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4522858262062073,
+              "evidence_score": 0.5477141737937927,
+              "score_metric": "cosine",
+              "bm25_score": 8.18180498586212,
+              "rrf_score": 0.029571646010002173,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "1 \nWe will pay a daily benefit as \nshown in the table of cover for \neach complete 24-hour period \nthat you are hospitalised in the \nintensive care unit (ICU) in a \nhospital, up to 60 days for every \ninjury or sickness. \n",
+            "page_number": 6,
+            "similarity_score": 0.5619953274726868,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+              "content_hash": "0b4387d8e42cc59bc88b6afd836c35d0d4cbbfddb44b62f60359fdef5904568c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 6,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.43800467252731323,
+              "evidence_score": 0.5619953274726868,
+              "score_metric": "cosine",
+              "bm25_score": 6.4141354116332465,
+              "rrf_score": 0.029273504273504274,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "5559307ce0506d968c5b5625676d1f2945be65527cb54db1db2b17c39713de53",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "24 hours in a row in a hospital as a bed patient on the \nadvice of, and under the regular care and attendance \nof, a medical practitioner and for which the hospital \nmade a room and board charge. \n \nInjury means damage or harm caused to the body by \nan external force suffered during the period of \ninsurance and which is caused only by an accident. \n \nInsured person means the individual (or ",
+            "page_number": 3,
+            "similarity_score": 0.5511298179626465,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "5559307ce0506d968c5b5625676d1f2945be65527cb54db1db2b17c39713de53",
+              "content_hash": "c243f07ac88bde914e9bd21d7737b7949b20352a8ff4219f5abac75d5201dc64",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 3,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4488701820373535,
+              "evidence_score": 0.5511298179626465,
+              "score_metric": "cosine",
+              "bm25_score": 6.2202164341116735,
+              "rrf_score": 0.027799227799227798,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "34ea19f71e189c93f4a2b417e17c80aec0a93d09fa3ef9ced58abb18a7566ef2",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 13 of 14 \n \n \n",
+            "page_number": 13,
+            "similarity_score": 0.5233818888664246,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "34ea19f71e189c93f4a2b417e17c80aec0a93d09fa3ef9ced58abb18a7566ef2",
+              "content_hash": "a3ae72b3b08f9f2bbbd1d5716b5b64a8ee420e176381994c9485b88ad2640312",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 13,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.47661811113357544,
+              "evidence_score": 0.5233818888664246,
+              "score_metric": "cosine",
+              "bm25_score": 8.18180498586212,
+              "rrf_score": 0.02728937728937729,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "bc5afab53d295b5280819b9059af0cbad663a5e8a2084e66d2eeff3219977035",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 5 of 14 \n \n \n \nThis policy will protect you and the policyholder \nfinancially for injury or sickness which happens \nduring the period of insurance. \n \nThe amount we will pay depends on the conditions \nand maximum benefit limits of your plan as set out in \nthe table of cover. \n \n",
+            "page_number": 5,
+            "similarity_score": 0.5407436490058899,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "bc5afab53d295b5280819b9059af0cbad663a5e8a2084e66d2eeff3219977035",
+              "content_hash": "4b3b3fe74120391c276c15bb37f83e905a311b9ea033f59cc27f109f3516a20e",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 5,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4592563509941101,
+              "evidence_score": 0.5407436490058899,
+              "score_metric": "cosine",
+              "bm25_score": 6.081630459847823,
+              "rrf_score": 0.02649122807017544,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "0051c3f33cba2e3e58481cd170312b4cbe9710c178c2164dc9e55769c7828ebd",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "medical \ncertificate or equivalent issued \nby a medical practitioner or a \nspecialist \nfrom \nthe \nsame \nhospital immediately after the \ndischarge. \nFor any subsequent period of \nmedical leave caused by the \nsame injury, sickness or related \ncause, we will add the number \nof days of medical leave for the \nsame injury or sickness, unless \nthey are at least 12 months \napart. \n",
+            "page_number": 8,
+            "similarity_score": 0.5856751203536987,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "0051c3f33cba2e3e58481cd170312b4cbe9710c178c2164dc9e55769c7828ebd",
+              "content_hash": "2174c121fe07ff02ee7cd6ba2c22702c8c09b09f4826259da57cb5559cfb476b",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 8,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.41432487964630127,
+              "evidence_score": 0.5856751203536987,
+              "score_metric": "cosine",
+              "bm25_score": 4.383194109550391,
+              "rrf_score": 0.026399331662489554,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.623740017414093,
+        "query_id": 138,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-a6d39fb240cf4c9e8c42e77b62c2905e",
+        "scope_epoch": 1,
+        "scope_fingerprint": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          4
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "初诊48小时及后续治疗30日",
+      "verified_original_pages": [
+        7
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.medical.ambulance.zh",
+      "group": "zh-to-en",
+      "question": "Hospital Care救护车费用三档上限、次数和前置给付条件是什么，出租车是否包括？",
+      "source_ids": [
+        "en-medical"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.medical.ambulance",
+          "split": "acceptance",
+          "semantic_key": "acc.en.medical.ambulance",
+          "source_id": "en-medical",
+          "source_sha256": "748974ff2458f5bba8f15dc88bc46dee675a1aeafa6b2153a605e12e18489f9a",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 1,
+              "anchor": "Ambulance Expenses (per policy year)",
+              "page_text_sha256": "67a2734b7685ae3b6aec48894404bd2ab1ebad8be12e604eb9f49369979d8d52"
+            },
+            {
+              "page": 7,
+              "anchor": "We will pay for only one ambulance transportation for the same injury or sickness during the policy year.",
+              "page_text_sha256": "8969fc7fc93e1ccfe4b69118cb043d82574fa421667bb04fc8bee1c554c0d4c6"
+            },
+            {
+              "page": 7,
+              "anchor": "air ambulance, taxi, bus or mass rapid transit.",
+              "page_text_sha256": "8969fc7fc93e1ccfe4b69118cb043d82574fa421667bb04fc8bee1c554c0d4c6"
+            }
+          ],
+          "required_points": [
+            "三档救护车费用上限均为每保单年度S$500，按实际送院住院费用给付；同一伤病年度仅一次运送。",
+            "只有正按section 1或2给付才可申领，须原始救护车账单收据；不付空中救护、出租车、公交或地铁费用。"
+          ],
+          "conditions": [
+            "送往医院住院，不是任意交通津贴。"
+          ],
+          "forbidden_claims": [
+            "每次打车均可领500",
+            "每次伤病可无限次救护车"
+          ],
+          "critical_fields": [
+            {
+              "kind": "amount",
+              "value": "500",
+              "unit": "SGD/policy year",
+              "qualifier": "三档相同"
+            },
+            {
+              "kind": "count",
+              "value": "1",
+              "unit": "transport",
+              "qualifier": "每保单年度同一伤病"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "Hospital Care救护车费用三档上限、次数和前置给付条件是什么，出租车是否包括？",
+        "answer": "【结论】\n现有片段只能确认：救护车费用按“实际发生的救护车费用”赔付，且以保障表中显示的上限为准；必须用于运送被保险人到医院住院，并且只有在保险公司正在给付第1节每日住院现金津贴或第2节ICU三倍保障时，才可申请该项救护车费用。  \n三档（Classic／Deluxe／Preferred）对应的救护车费用具体上限金额、可申请次数：现有证据不足，无法确定。出租车是否包括：现有片段未提出租车，不能认定包括；是否可赔属证据不足。\n\n【条款依据】\n- 救护车费用为实际救护车费用，运送至医院，最高以保障表所示限额为准：[4]。\n- 申请条件：须为运送至医院住院而支付救护车费用；且只有在正给付第1节每日住院现金津贴或第2节ICU三倍保障时才能申请；须提供原始救护车账单及收据：[5]。\n- 保障表设有Classic／Deluxe／Preferred三档，并列出第1节每日住院现金为$100／$200／$300，但该金额是每日住院现金，并非救护车费用上限：[3][7]。\n- 现有保障表片段未给出救护车费用的三档具体上限或次数：[3][4][7]。\n- 救护车条款仅指向“ambulance expenses／ambulance charges”，未提及出租车：[4][5]。\n\n【不确定/边界】\n- 救护车费用三档上限金额及可申请次数：证据不足。\n- 出租车是否包括：证据不足；不能仅因未提及就推断一定不赔，也不能推断可赔。\n- 若未满足“正在领取第1节每日住院现金或第2节ICU三倍保障”这一前置条件，按现有条款不能申请第5节救护车费用：[5]。",
+        "query_type": "general",
+        "response_time": 7.430920899999364,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "0317b3997bde4c9a180c667aa27bbdaac8dcb9888b3b17e18e717eba9ce66517",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 8 of 14 \n \n \n",
+            "page_number": 8,
+            "similarity_score": 0.5990241169929504,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "0317b3997bde4c9a180c667aa27bbdaac8dcb9888b3b17e18e717eba9ce66517",
+              "content_hash": "68708b64b58e5fb3f4dd5116959e901561c6117f0133c4da564f2de448b210e9",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 8,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.40097588300704956,
+              "evidence_score": 0.5990241169929504,
+              "score_metric": "cosine",
+              "bm25_score": 8.18180498586212,
+              "rrf_score": 0.032266458495966696,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 2 of 14 \n \n \nDefinitions \nPolicy Conditions \nHospital Care \n \n \n \n \n \nThis is your Hospital Care insurance policy and it \ncontains details of benefits, conditions and exclusions \nrelating to each insured person. This policy will form \nthe basis on which we will settle all claims. It is only \nvalid if the policyholder has paid the appropriate \npremium in full and we ",
+            "page_number": 2,
+            "similarity_score": 0.5835776925086975,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "8ba92e38a9195638b1d4a9da9c6eb1e79f34d986442ad9251672b97985a9d997",
+              "content_hash": "34b292f7c23dc39ef2f70bafba5c47cc797c5ccac0f45697b0f91a0a2503da6c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 2,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4164223074913025,
+              "evidence_score": 0.5835776925086975,
+              "score_metric": "cosine",
+              "bm25_score": 7.850193303541019,
+              "rrf_score": 0.03055037313432836,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "ab56ebe9a608020f6d300daa8d9471488943633aa28fe1635361443e6b743e5e",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 1 of 14 \n \n \nTable of cover \nBenefits \nMaximum benefit (S$) \nClassic \nDeluxe \nPreferred \n",
+            "page_number": 1,
+            "similarity_score": 0.5074548125267029,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "ab56ebe9a608020f6d300daa8d9471488943633aa28fe1635361443e6b743e5e",
+              "content_hash": "1809594bdcec42fc1d099d676aa61c7e795b7bc942b7b6de3a170375c5b242a9",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 1,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4925451874732971,
+              "evidence_score": 0.5074548125267029,
+              "score_metric": "cosine",
+              "bm25_score": 7.4309619450096385,
+              "rrf_score": 0.027650648360030512,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "6f36acbe5609aefebba41a0e72cb5b2149ff06cde3afce17b6b6e072733742b3",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "1 \nWe will pay for the actual \nambulance \nexpenses \nto \ntransport you to a hospital, up \nto the limits as shown in the \ntable of cover. \n",
+            "page_number": 7,
+            "similarity_score": 0.5940714478492737,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "6f36acbe5609aefebba41a0e72cb5b2149ff06cde3afce17b6b6e072733742b3",
+              "content_hash": "edbcca14a5e43bcff08e760417c39296bdc3f89df31260972cf68b2d5cfcc1ae",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 7,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4059285521507263,
+              "evidence_score": 0.5940714478492737,
+              "score_metric": "cosine",
+              "bm25_score": 4.8978821633082426,
+              "rrf_score": 0.027500922849760058,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "66d36f7611265c7feac5f1377f9c8eba4fcc1a926cb91d8ffb100592c922fb34",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "Section 5 – Ambulance expenses \nWhen we will pay \nWhat we pay \nWhat we do not pay \nA \nIf \nyou \nhave \nto \npay \nfor \nambulance charges to transport \nyou \nto \na \nhospital \nfor \nhospitalisation. \nYou can only claim this if we are \npaying you for the daily hospital \ncash benefit under section 1 or \nICU triple cover under section 2. \nYou must provide the original \nambulance bills and receipts. \n",
+            "page_number": 7,
+            "similarity_score": 0.5940765142440796,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "66d36f7611265c7feac5f1377f9c8eba4fcc1a926cb91d8ffb100592c922fb34",
+              "content_hash": "b3d8e6847d39a8354b72664d3e2b11a4e0354c556ef0b24133f78fc21407e111",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 7,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4059234857559204,
+              "evidence_score": 0.5940765142440796,
+              "score_metric": "cosine",
+              "bm25_score": 4.875195607790963,
+              "rrf_score": 0.02749266862170088,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "bc5afab53d295b5280819b9059af0cbad663a5e8a2084e66d2eeff3219977035",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "PL/Hospital Care/202204E \nPage 5 of 14 \n \n \n \nThis policy will protect you and the policyholder \nfinancially for injury or sickness which happens \nduring the period of insurance. \n \nThe amount we will pay depends on the conditions \nand maximum benefit limits of your plan as set out in \nthe table of cover. \n \n",
+            "page_number": 5,
+            "similarity_score": 0.517448902130127,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "bc5afab53d295b5280819b9059af0cbad663a5e8a2084e66d2eeff3219977035",
+              "content_hash": "4b3b3fe74120391c276c15bb37f83e905a311b9ea033f59cc27f109f3516a20e",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 5,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.48255109786987305,
+              "evidence_score": 0.517448902130127,
+              "score_metric": "cosine",
+              "bm25_score": 6.081630459847823,
+              "rrf_score": 0.027417840375586856,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "9639f146485567e555e267e567d869a595735d3e5da1155f9395613f73f820fc",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "Section 1 \nDaily hospital cash (per day; up to 730 days) \n$100 \n$200 \n$300 \n",
+            "page_number": 1,
+            "similarity_score": 0.5302132368087769,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "9639f146485567e555e267e567d869a595735d3e5da1155f9395613f73f820fc",
+              "content_hash": "bd5dfd51c185ff81528f6c0e8489b1708e5f1c63923bc0aea9585976ee1cc464",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 1,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.46978676319122314,
+              "evidence_score": 0.5302132368087769,
+              "score_metric": "cosine",
+              "bm25_score": 5.116053625701028,
+              "rrf_score": 0.026830135039090264,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+            "document_id": 4,
+            "document_name": "en-medical.pdf",
+            "content": "1 \nWe will pay a daily benefit as \nshown in the table of cover for \neach complete 24-hour period \nthat you are hospitalised in the \nintensive care unit (ICU) in a \nhospital, up to 60 days for every \ninjury or sickness. \n",
+            "page_number": 6,
+            "similarity_score": 0.49793142080307007,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "801013407e416fe1ae7b6f3a4f6286d9126856ba2d8f68fc9dc00abeebca032a",
+              "content_hash": "0b4387d8e42cc59bc88b6afd836c35d0d4cbbfddb44b62f60359fdef5904568c",
+              "deletion_epoch": 0,
+              "document_id": 4,
+              "document_title": "en-medical.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-medical.pdf",
+              "page_number": 6,
+              "source_key": "4:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.5020685791969299,
+              "evidence_score": 0.49793142080307007,
+              "score_metric": "cosine",
+              "bm25_score": 6.4141354116332465,
+              "rrf_score": 0.026547116736990152,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.5990241169929504,
+        "query_id": 140,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-ac1a1c0c9bf145c188eeb431fbaa90ee",
+        "scope_epoch": 1,
+        "scope_fingerprint": "46b1884167c4edd308bcf0c04163dd02d05c9742b35e86b57b5f7ed1b82f3850",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          4
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "S$500、一次运送及出租车等除外",
+      "verified_original_pages": [
+        1,
+        7
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.critical.aggregate.zh",
+      "group": "zh-to-en",
+      "question": "Complete Critical Protect选Protect 100时，重疾与重要机能给付合计上限是什么，重疾给付何时结束？",
+      "source_ids": [
+        "en-critical-illness"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.critical.aggregate",
+          "split": "acceptance",
+          "semantic_key": "acc.en.critical.aggregate",
+          "source_id": "en-critical-illness",
+          "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 1,
+              "anchor": "when aggregated will not be more than 100% of the sum assured",
+              "page_text_sha256": "282b661cd00f94451bb3f963db475b0bf710bbcabdc28479a9bc2cdf3309c791"
+            },
+            {
+              "page": 2,
+              "anchor": "reaches 100% of the sum assured.",
+              "page_text_sha256": "c131af68921d846f55adf0e55317224ac206431fdc435de7f9d47bd2d5c4bd42"
+            }
+          ],
+          "required_points": [
+            "仅Protect 100：section 1(a)重疾及1(c)重要机能给付合计不超过保额100%，减去欠款；合计给付到100%后该项重疾给付结束。"
+          ],
+          "conditions": [
+            "不把Protect 100规则套到Protect Prime/Max，也不把给付结束说成所有保单责任必然终止。"
+          ],
+          "forbidden_claims": [
+            "重疾和重要机能各另领100%",
+            "Prime及Max同样仅此额度"
+          ],
+          "critical_fields": [
+            {
+              "kind": "percentage",
+              "value": "100",
+              "unit": "percent of sum assured",
+              "qualifier": "Protect 100的1(a)与1(c)合计，减欠款"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "Complete Critical Protect选Protect 100时，重疾与重要机能给付合计上限是什么，重疾给付何时结束？",
+        "answer": "【结论】\n\n根据目前提供的条款片段，**无法确定\"Protect 100\"选项下重疾给付（dread disease benefit）与重要机能给付（vital function benefit）的合计上限具体是多少**，也**无法确认该选项下重疾给付的结束条件**。片段中明确写出合计上限数字的只有 Protect Max 选项（1000% 保额）；另有一处出现\"合计达到 300% 保额\"即结束的表述，但其所属选项名称在所给片段中被截断，不能确定是否适用于 Protect 100。\n\n【条款依据】\n\n1. 关于 Protect Max 的合计上限：[4] 明确载明，若选择 Protect Max，就第 1(a) 条重疾给付、第 1(b) 复发给付及第 1(c) 条重要机能给付合计而言，\"when aggregated will not be more than 1000% of the sum assured, less any amount you owe us\"，即不超过保额的 1000%（扣除欠款）。[8] 亦重复出现\"reaches 1000% of the sum assured, whichever is earlier\"的表述，并与 Protect Max 段落相邻。\n\n2. 关于\"300% 保额即结束\"的表述：[6] 载明该给付在以下较早发生者时结束——(a) 该给付项下已支付索赔；或 (b) 第 1(a)、1(b)、1(c) 项下累计已付金额\"reaches 300% of the sum assured\"。但 [6] 中该段之后紧接出现\"Protect Max\"小标题，说明 300% 的表述属于 Protect Max 之前的一个选项段落，而该段落的选项名称未被提供。\n\n3. 关于 Protect 100：[1] 仅说明产品包含重疾、复发、重要机能、特别、青少年、危疾冲击、保证 DD 后续保障选择、治疗支援及身故等给付，并说明可选择 Protect 100、Protect Prime 或 Protect Max 三个选项，但未给出各选项的给付上限。[8] 末尾\"Protect 100, Protect Prime and Protect Max\"一段仅涉及等待期（waiting periods），内容被截断。\n\n【不确定/边界】\n\n- Protect 100 的合计上限（究竟为 300%、1000% 或其他比例）在所给片段中**没有可归属的文字**，[6] 的 300% 表述所属选项不明，不能推定为 Protect 100。\n- 重疾给付的\"结束\"条件（已赔付即结束、或累计达某一比例即结束、以较早者为准）在 [6] 中有表述，但同样因选项标题缺失而无法确定适用于 Protect 100；[4] 关于\"300% 已支付即结束\"的句子也被截断（\"This benefit will end once: • 300% of the sum assured has been\"）。\n- 上述比例是否为保额的百分比、是否需扣除欠款、是否与其他给付共享额度，需以完整的 Protect 100 章节原文为准。\n- 本回答仅依据所提供片段，不构成任何购买或额度选择建议，也不构成理赔结论。",
+        "query_type": "general",
+        "response_time": 9.801136199999746,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "843c832682c26fe71972e7ecc78a07f12b57b25ad6075f6adddf419ed5c3431d",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "1 of 75\nYour policy \nComplete Critical Protect is a plan that provides insurance protection against dread disease. \nIt pays dread disease benefit, recurrent benefit, vital function benefit, special benefit, juvenile benefit, \ncritical impact benefit, guaranteed post-DD cover option, therapy support benefit, and death benefit. \nYou can choose Protect 100, Protect Prime or Protect Max option. The ",
+            "page_number": 1,
+            "similarity_score": 0.6508430242538452,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "843c832682c26fe71972e7ecc78a07f12b57b25ad6075f6adddf419ed5c3431d",
+              "content_hash": "35e0d5cb00b92b8f5596919c9ccd727210356c3f0e4232da87a2ff6d83c4a6d0",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 1,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3491569757461548,
+              "evidence_score": 0.6508430242538452,
+              "score_metric": "cosine",
+              "bm25_score": 26.255163670891182,
+              "rrf_score": 0.03200204813108039,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "a650031535c446920180c7d44c761de8891ae04a7cc54a4039d8c835a68d1776",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 5,
+            "similarity_score": 0.583425760269165,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "a650031535c446920180c7d44c761de8891ae04a7cc54a4039d8c835a68d1776",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 5,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.41657423973083496,
+              "evidence_score": 0.583425760269165,
+              "score_metric": "cosine",
+              "bm25_score": 25.229142024722094,
+              "rrf_score": 0.025052505250525055,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "2587089f817163f8dcf894be35cfe79a8ea82dd7d7690b2e554a320d9c1a69f7",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 18,
+            "similarity_score": 0.5898531079292297,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "2587089f817163f8dcf894be35cfe79a8ea82dd7d7690b2e554a320d9c1a69f7",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 18,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.41014689207077026,
+              "evidence_score": 0.5898531079292297,
+              "score_metric": "cosine",
+              "bm25_score": 25.229142024722094,
+              "rrf_score": 0.02329652572044169,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "be9901420aef87ab8f2e6679449467831ef904d501abc6116c4eca9acbada741",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "Protect Max \n \nIf you have chosen Protect Max, the total amount we will pay under the following benefits:  \n• \ndread disease benefit in section 1(a); \n• \nrecurrent benefit in section 1(b); and  \n• \nvital function benefit in section 1(c), \nwhen aggregated will not be more than 1000% of the sum assured, less any amount you owe us.  \n \nThis benefit will end once: \n• \n300% of the sum assured has been ",
+            "page_number": 7,
+            "similarity_score": 0.6689515113830566,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "be9901420aef87ab8f2e6679449467831ef904d501abc6116c4eca9acbada741",
+              "content_hash": "b33ee691aeed0afb16ee8b4fecc1ebf9a75b9cfb0061af18627dec963eea24f0",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 7,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.33104848861694336,
+              "evidence_score": 0.6689515113830566,
+              "score_metric": "cosine",
+              "bm25_score": null,
+              "rrf_score": 0.01639344262295082,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "29dc7174dd1603955865d441acec8d2be2313afe09f901ffb3231f797ab570a8",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "Conditions for Complete Critical Protect   \nLHO/Complete Critical Protect/CCN1.202610.1 \n",
+            "page_number": 1,
+            "similarity_score": 0.49400129634213186,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "29dc7174dd1603955865d441acec8d2be2313afe09f901ffb3231f797ab570a8",
+              "content_hash": "87bb46d1499c283f0e68ad02cdd7e6425ce0cc794f2a7fc3cfa896a80f895bb9",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 1,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.5059987036578681,
+              "evidence_score": 0.49400129634213186,
+              "score_metric": "cosine",
+              "bm25_score": 27.15909217022144,
+              "rrf_score": 0.01639344262295082,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "b59529fa0ff31d747baf7fbdde2f5c9f76c097af79e8fe7463e29786819d69b9",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " 10 of 75 \n \nThis benefit will end once: \n• \na claim has been paid out under this benefit; or  \n• \nthe aggregated amount we have paid under the following benefits: \n• \ndread disease benefit in section 1(a);  \n• \nrecurrent benefit in section 1(b); and  \n• \nvital function benefit in section 1(c),  \nreaches 300% of the sum assured, \nwhichever is earlier. \n \nProtect Max \n \nIf you have chosen Protect ",
+            "page_number": 10,
+            "similarity_score": 0.6653264760971069,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "b59529fa0ff31d747baf7fbdde2f5c9f76c097af79e8fe7463e29786819d69b9",
+              "content_hash": "4ebdc43deedce9d53d7c5ec7bee31d9973c8c52ff7985e245d3d3714fc27a3ad",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 10,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.33467352390289307,
+              "evidence_score": 0.6653264760971069,
+              "score_metric": "cosine",
+              "bm25_score": null,
+              "rrf_score": 0.016129032258064516,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "fd8b1902b52db0ad9ade95650eebcda0ab2f6ad87ea30e90210253946854fb8d",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 2,
+            "similarity_score": 0.5746502463304695,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "fd8b1902b52db0ad9ade95650eebcda0ab2f6ad87ea30e90210253946854fb8d",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 2,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.42534975366953054,
+              "evidence_score": 0.5746502463304695,
+              "score_metric": "cosine",
+              "bm25_score": 25.229142024722094,
+              "rrf_score": 0.015873015873015872,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "d1fc521fca9f257d8f4c4b34f3bf3eb8e77dc8444c87d2059929c8d51140e776",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "we have paid under the following benefits: \n• \ndread disease benefit in section 1(a);  \n• \nrecurrent benefit in section 1(b); and  \n• \nvital function benefit in section 1(c),  \nreaches 1000% of the sum assured, \nwhichever is earlier. \n \nProtect 100, Protect Prime and Protect Max \n \nFor Protect 100, Protect Prime and Protect Max: \n• \nthis benefit is subject to the waiting periods as set out in ",
+            "page_number": 10,
+            "similarity_score": 0.6488377451896667,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "d1fc521fca9f257d8f4c4b34f3bf3eb8e77dc8444c87d2059929c8d51140e776",
+              "content_hash": "b6d1751a941feb5a90d5278cff5a1e0d2c4577c04530cbb0f64ca376da932d65",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 10,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.35116225481033325,
+              "evidence_score": 0.6488377451896667,
+              "score_metric": "cosine",
+              "bm25_score": null,
+              "rrf_score": 0.015625,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.6689515113830566,
+        "query_id": 142,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-285b7d4dabb746b081750ba20e18d467",
+        "scope_epoch": 1,
+        "scope_fingerprint": "1ae3592f8248c3f879b56afe3f2ce6aad45ba898434796d35c565684397fb3e6",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          5
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "Protect 100合计100%及给付结束条件",
+      "verified_original_pages": [
+        1,
+        2
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.critical.survival.zh",
+      "group": "zh-to-en",
+      "question": "Protect 100早期或中期重疾的生存期从何时算，至少多久，索赔次数和相关限制有哪些？",
+      "source_ids": [
+        "en-critical-illness"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.critical.survival",
+          "split": "acceptance",
+          "semantic_key": "acc.en.critical.survival",
+          "source_id": "en-critical-illness",
+          "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 2,
+              "anchor": "survives at least 7 days",
+              "page_text_sha256": "c131af68921d846f55adf0e55317224ac206431fdc435de7f9d47bd2d5c4bd42"
+            },
+            {
+              "page": 2,
+              "anchor": "maximum of 1 claim is payable only under early stage",
+              "page_text_sha256": "c131af68921d846f55adf0e55317224ac206431fdc435de7f9d47bd2d5c4bd42"
+            }
+          ],
+          "required_points": [
+            "Protect 100早期/中期重疾，须在诊断日或手术日两者较晚日起至少生存7日；该早期/中期合计最多一次索赔。"
+          ],
+          "conditions": [
+            "给付尚未终止；未有早期/中期重要机能给付获批；仍受同日诊断择最高一项及同疾病跨已发保单S$350,000上限等本页条件约束。"
+          ],
+          "forbidden_claims": [
+            "诊断当天自动赔付",
+            "从诊断与手术较早日开始算"
+          ],
+          "critical_fields": [
+            {
+              "kind": "duration",
+              "value": "7",
+              "unit": "day",
+              "qualifier": "诊断/手术较晚日起至少生存"
+            },
+            {
+              "kind": "count",
+              "value": "1",
+              "unit": "claim",
+              "qualifier": "Protect100早期/中期合计最多一次"
+            },
+            {
+              "kind": "amount",
+              "value": "350000",
+              "unit": "SGD",
+              "qualifier": "同一疾病早期/中期、同一被保险人所有已发且已给付的保单合计上限"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "Protect 100早期或中期重疾的生存期从何时算，至少多久，索赔次数和相关限制有哪些？",
+        "answer": "【结论】\n根据已提供的条款片段，无法确定Protect 100“早期或中期重疾”的生存期起算点，也无法确定“至少多少天”的生存期要求：现有证据未给出生存期的定义或天数。关于索赔次数，证据同样未直接规定早期或中期重疾可索赔的次数；只能确认存在给付上限和部分限制：Protect 100下早期和/或中期重疾的合计给付为保额的100%[3]，重疾保障与重要功能保障合计不超过保额的100%，并须扣除欠付金额[5]；此外，条款片段提到该保障受第4(b)条等待期约束，但等待期的具体内容未提供[1][2]。\n\n【条款依据】\n1. 早期、中期、晚期重疾的界定以及可否索赔的情形，均以本保单的约定为准[4]；重疾保障按严重程度分级的表（Protect 100对应Table 1）给付[7]。\n2. 对于Protect 100，早期和/或中期重疾的合计给付为保额的100%[3]；晚期重疾给付为保额的100%，并须扣除已就早期和/或中期重疾以及第1(c)条重要功能保障给付的金额[3]。\n3. 对于Protect 100，第1(a)条重疾保障与第1(c)条重要功能保障合计给付不超过保额的100%，并须扣除欠付金额[5]；该保障在约定情形下终止[5]。\n4. 该保障受第4(b)条等待期约束[1][2]；并且，即使该保障终止，保单仍继续有效[2]。\n5. 对于Protect 100，若索赔源于重大癌症、特定严重程度的心脏病发作、其他严重冠状动脉等早期和/或中期重疾，则不支付该保障[4]。\n\n【不确定/边界】\n- 生存期（自何时起算、至少多少天）：所提供的证据未包含相关定义或期限，因此无法回答。\n- 索赔次数：证据未规定早期或中期重疾的具体索赔次数上限，仅可见上述合计给付上限及扣除规则[3][5]。\n- 等待期：第4(b)条仅被引用，其具体等待期长度与起算方式未在片段中给出[1][2]。\n- “达到保额1000%时以较早者为准”的表述出现在片段[1]中，但其上下文针对哪些保障以及适用条件不完整，无法据此推定早期或中期重疾的生存期或索赔次数。",
+        "query_type": "general",
+        "response_time": 7.6543062999999165,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "d1fc521fca9f257d8f4c4b34f3bf3eb8e77dc8444c87d2059929c8d51140e776",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "we have paid under the following benefits: \n• \ndread disease benefit in section 1(a);  \n• \nrecurrent benefit in section 1(b); and  \n• \nvital function benefit in section 1(c),  \nreaches 1000% of the sum assured, \nwhichever is earlier. \n \nProtect 100, Protect Prime and Protect Max \n \nFor Protect 100, Protect Prime and Protect Max: \n• \nthis benefit is subject to the waiting periods as set out in ",
+            "page_number": 10,
+            "similarity_score": 0.6088021397590637,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "d1fc521fca9f257d8f4c4b34f3bf3eb8e77dc8444c87d2059929c8d51140e776",
+              "content_hash": "b6d1751a941feb5a90d5278cff5a1e0d2c4577c04530cbb0f64ca376da932d65",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 10,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3911978602409363,
+              "evidence_score": 0.6088021397590637,
+              "score_metric": "cosine",
+              "bm25_score": 14.631636881566287,
+              "rrf_score": 0.03200204813108039,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "ee57b037cd31d552f5e1a17da694b08e7dbed50e59faf78121f585b49dbed224",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " 6 of 75 \n \nProtect 100, Protect Prime and Protect Max \n \nFor Protect 100, Protect Prime and Protect Max: \n• \nthis benefit is subject to the waiting periods as set out in section 4(b); and \n• \nthis policy will continue even if this benefit ends. \n \nIf the insured is also covered for any dread disease benefits (or equivalent benefits) under this policy \nor any other policies issued and paid by us ",
+            "page_number": 6,
+            "similarity_score": 0.6038230657577515,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "ee57b037cd31d552f5e1a17da694b08e7dbed50e59faf78121f585b49dbed224",
+              "content_hash": "ab7646efeee047b1acd2db5772be569012c5c47460941fd0dceece9f7e7423ff",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 6,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.39617693424224854,
+              "evidence_score": 0.6038230657577515,
+              "score_metric": "cosine",
+              "bm25_score": 14.359197667746466,
+              "rrf_score": 0.03125763125763126,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f44ac2bcd77a41660638dd927ef278387356a6e829d742c630ba312bb05e69f9",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "100 \nEarly stage, and/or \nIntermediate stage \ndread disease \nTotal of 100% of sum assured \nAdvanced stage \ndread disease \n100% of sum assured less claim paid for: \n-Early stage, and/or intermediate stage dread disease; and\n-Vital function benefit under section 1(c)\nIf you have chosen Protect 100, the total amount we will pay under the following benefits: \n•\ndread disease benefit in section 1(a); ",
+            "page_number": 1,
+            "similarity_score": 0.6138675808906555,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f44ac2bcd77a41660638dd927ef278387356a6e829d742c630ba312bb05e69f9",
+              "content_hash": "fa70caa390fbb07b2fa27cc1118cfd478fea0d6f256be10d317a0fabb4340f66",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 1,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3861324191093445,
+              "evidence_score": 0.6138675808906555,
+              "score_metric": "cosine",
+              "bm25_score": 12.524118874926142,
+              "rrf_score": 0.031054405392392875,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "a1a1e72b42a58a53a0adcbc045fc25182e531566a3961c7e54e84318d2a7c156",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "definition of an early stage, \nintermediate stage or advanced stage dread disease covered and the circumstances in which you can \nclaim are given in this policy. \n \nIf you have chosen Protect 100, we will not pay the benefit if your claim arises from: \n• \nan early stage, and/or intermediate stage dread disease under major cancer, heart attack of \nspecified severity, other serious coronary artery ",
+            "page_number": 15,
+            "similarity_score": 0.6260269284248352,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "a1a1e72b42a58a53a0adcbc045fc25182e531566a3961c7e54e84318d2a7c156",
+              "content_hash": "4425f9bd0ef56e3b1c2fa73526d49dd03df04d2710f5cef9ad8e813132448ec2",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 15,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3739730715751648,
+              "evidence_score": 0.6260269284248352,
+              "score_metric": "cosine",
+              "bm25_score": 10.880357218168836,
+              "rrf_score": 0.030886196246139225,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "7d5649a6a7f9506b376ab1423cb93ccfac22c6e4d4f94c71285d74412aeed9aa",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "kidney \nChronic kidney disease \nEnd stage kidney failure \n \nProtect 100 \n \nIf you have chosen Protect 100, the total amount we will pay under the following benefits: \n• \ndread disease benefit in section 1(a); and \n• \nvital function benefit in section 1(c), \nwhen aggregated will not be more than 100% of the sum assured, less any amount you owe us.  \n \nThis benefit will end once: \n• \na claim has ",
+            "page_number": 9,
+            "similarity_score": 0.5923557281494141,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "7d5649a6a7f9506b376ab1423cb93ccfac22c6e4d4f94c71285d74412aeed9aa",
+              "content_hash": "1c99f2fc939610dda5daade116771499e086be0d8c001fcbe4ec92daedd4f836",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 9,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.40764427185058594,
+              "evidence_score": 0.5923557281494141,
+              "score_metric": "cosine",
+              "bm25_score": 13.244937762573212,
+              "rrf_score": 0.029910714285714284,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "ad3a4d74650460e35d9930863a4cefb8f7ac2687346192f62dd51c70e05693ff",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " 9 of 75 \n \nTable 6 \nOption \n Vital Function Benefit \nProtect 100 \n100% of sum assured  \nless claim paid for early stage, and/or intermediate stage dread disease under \n",
+            "page_number": 9,
+            "similarity_score": 0.5728688836097717,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "ad3a4d74650460e35d9930863a4cefb8f7ac2687346192f62dd51c70e05693ff",
+              "content_hash": "73afcabc8e983cf0605ee219e12c22e4a35967a551e32c57a3d20f1f074e19b6",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 9,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.42713111639022827,
+              "evidence_score": 0.5728688836097717,
+              "score_metric": "cosine",
+              "bm25_score": 13.131834128795301,
+              "rrf_score": 0.027730294396961064,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "aa918af7a4d434901eac9e239200168f345391a47321b4e630eee1c789afda1d",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "1 \nWhat your policy covers \na \nDread disease benefit \nDread disease consists of early stage, intermediate stage and advanced stage dread disease. \nIf the insured is diagnosed with a dread disease by a specialist during the term of this policy, we will \npay the benefit according to its severity level shown in: \n•\nTable 1 if you have chosen Protect 100;\n•\nTable 2 if you have chosen Protect Prime; ",
+            "page_number": 1,
+            "similarity_score": 0.5681874752044678,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "aa918af7a4d434901eac9e239200168f345391a47321b4e630eee1c789afda1d",
+              "content_hash": "09d58fdb24b3a7f12e58043ae9441f259a4ca039a7404da1b98d9b16be0195b2",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 1,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4318125247955322,
+              "evidence_score": 0.5681874752044678,
+              "score_metric": "cosine",
+              "bm25_score": 11.481777281013276,
+              "rrf_score": 0.026470588235294117,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "843c832682c26fe71972e7ecc78a07f12b57b25ad6075f6adddf419ed5c3431d",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "1 of 75\nYour policy \nComplete Critical Protect is a plan that provides insurance protection against dread disease. \nIt pays dread disease benefit, recurrent benefit, vital function benefit, special benefit, juvenile benefit, \ncritical impact benefit, guaranteed post-DD cover option, therapy support benefit, and death benefit. \nYou can choose Protect 100, Protect Prime or Protect Max option. The ",
+            "page_number": 1,
+            "similarity_score": 0.5519362688064575,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "843c832682c26fe71972e7ecc78a07f12b57b25ad6075f6adddf419ed5c3431d",
+              "content_hash": "35e0d5cb00b92b8f5596919c9ccd727210356c3f0e4232da87a2ff6d83c4a6d0",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 1,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4480637311935425,
+              "evidence_score": 0.5519362688064575,
+              "score_metric": "cosine",
+              "bm25_score": 12.792229843505105,
+              "rrf_score": 0.02486025301559282,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.6260269284248352,
+        "query_id": 144,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-28f362be1da14e62aa7922806e149032",
+        "scope_epoch": 1,
+        "scope_fingerprint": "1ae3592f8248c3f879b56afe3f2ce6aad45ba898434796d35c565684397fb3e6",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          5
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "至少生存7日及最多一次索赔",
+      "verified_original_pages": [
+        2
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.critical.option.zh",
+      "group": "zh-to-en",
+      "question": "Complete Critical Protect有哪些选项，何时选择，以后可以更改吗？",
+      "source_ids": [
+        "en-critical-illness"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.critical.option",
+          "split": "acceptance",
+          "semantic_key": "acc.en.critical.option",
+          "source_id": "en-critical-illness",
+          "source_sha256": "a706eadfa425a6129efc8665e8c9dc080380448cd3413ae0b29c6580c174d935",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 1,
+              "anchor": "Protect 100, Protect Prime or Protect Max option.",
+              "page_text_sha256": "282b661cd00f94451bb3f963db475b0bf710bbcabdc28479a9bc2cdf3309c791"
+            },
+            {
+              "page": 1,
+              "anchor": "cannot be changed.",
+              "page_text_sha256": "282b661cd00f94451bb3f963db475b0bf710bbcabdc28479a9bc2cdf3309c791"
+            }
+          ],
+          "required_points": [
+            "可选Protect 100、Protect Prime、Protect Max；须在保单开始时选择，此后不可更改，已选档记载于保单表。"
+          ],
+          "conditions": [
+            "仅该产品选项规则，不表示可据此推荐购买某一档。"
+          ],
+          "forbidden_claims": [
+            "随时自由切换三档"
+          ],
+          "critical_fields": [
+            {
+              "kind": "negation",
+              "value": "cannot change",
+              "unit": "option",
+              "qualifier": "policy inception时确定"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "Complete Critical Protect有哪些选项，何时选择，以后可以更改吗？",
+        "answer": "【结论】\n\n根据目前提供的条款片段，无法回答 Complete Critical Protect 有哪些选项、应何时选择，以及投保后是否可以更改。现有片段只包含文件名称或页眉/页脚标识“LHO/Complete Critical Protect/CCN1.202610.1”，没有可用条款正文，因此属于证据不足 [1][2][3][4][5][6][7][8]。\n\n【条款依据】\n\n- [1] 仅显示“Conditions for Complete Critical Protect”及编号“LHO/Complete Critical Protect/CCN1.202610.1”，未列出任何可选项或选择时点。\n- [2]–[8] 各页仅有相同编号标识，未包含关于选项内容、选择期限或更改权利的条款文字。\n\n因此，无法依据上述片段确认：\n1. 该产品具体包含哪些选项；\n2. 应在何时（如投保时、某期限之前）作出选择；\n3. 投保后能否更改、如何更改，以及是否存在限制或条件。\n\n【不确定/边界】\n\n对于“有哪些选项”“何时选择”“以后可以更改吗”，均无证据支持，不能作出推断。需提供包含选项清单、选择时限及变更规则的完整条款正文（如产品说明、保单条款或批注条款）后再行判断。",
+        "query_type": "general",
+        "response_time": 7.240311399999882,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "29dc7174dd1603955865d441acec8d2be2313afe09f901ffb3231f797ab570a8",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": "Conditions for Complete Critical Protect   \nLHO/Complete Critical Protect/CCN1.202610.1 \n",
+            "page_number": 1,
+            "similarity_score": 0.5785099267959595,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "29dc7174dd1603955865d441acec8d2be2313afe09f901ffb3231f797ab570a8",
+              "content_hash": "87bb46d1499c283f0e68ad02cdd7e6425ce0cc794f2a7fc3cfa896a80f895bb9",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 1,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4214900732040405,
+              "evidence_score": 0.5785099267959595,
+              "score_metric": "cosine",
+              "bm25_score": 17.394268487386405,
+              "rrf_score": 0.03131881575727918,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "fd8b1902b52db0ad9ade95650eebcda0ab2f6ad87ea30e90210253946854fb8d",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 2,
+            "similarity_score": 0.5765203833580017,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "fd8b1902b52db0ad9ade95650eebcda0ab2f6ad87ea30e90210253946854fb8d",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 2,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4234796166419983,
+              "evidence_score": 0.5765203833580017,
+              "score_metric": "cosine",
+              "bm25_score": 15.925345487608249,
+              "rrf_score": 0.030834914611005692,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "d95fad2b211b6b6ba9cc4ea12677d93b2280dede03c98574d62ade15d783136d",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 8,
+            "similarity_score": 0.5797427892684937,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "d95fad2b211b6b6ba9cc4ea12677d93b2280dede03c98574d62ade15d783136d",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 8,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.42025721073150635,
+              "evidence_score": 0.5797427892684937,
+              "score_metric": "cosine",
+              "bm25_score": 15.925345487608249,
+              "rrf_score": 0.029857397504456328,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "341ec734fb0b0794fc125a56944cd78c731fd13f6b1a52e8e876f43355c1b329",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 14,
+            "similarity_score": 0.6012020707130432,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "341ec734fb0b0794fc125a56944cd78c731fd13f6b1a52e8e876f43355c1b329",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 14,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3987979292869568,
+              "evidence_score": 0.6012020707130432,
+              "score_metric": "cosine",
+              "bm25_score": 15.925345487608249,
+              "rrf_score": 0.029138513513513514,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "b16072fcbe76ffcacad778af8e1b4b1605eaf777737a0b273da633133dafba6d",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 20,
+            "similarity_score": 0.6092568039894104,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "b16072fcbe76ffcacad778af8e1b4b1605eaf777737a0b273da633133dafba6d",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 20,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3907431960105896,
+              "evidence_score": 0.6092568039894104,
+              "score_metric": "cosine",
+              "bm25_score": 15.925345487608249,
+              "rrf_score": 0.028629032258064516,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "9e009e0ba37aacf6bb7316581c57e5d82679115a32465a8340052ed0117e75a0",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 13,
+            "similarity_score": 0.5764376521110535,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "9e009e0ba37aacf6bb7316581c57e5d82679115a32465a8340052ed0117e75a0",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 13,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.42356234788894653,
+              "evidence_score": 0.5764376521110535,
+              "score_metric": "cosine",
+              "bm25_score": 15.925345487608249,
+              "rrf_score": 0.02819138376017471,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "940758aa8df3ef311a95aaf0f2fe913259656c3b91755faa24d8e043f0896738",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 12,
+            "similarity_score": 0.5546506643295288,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "940758aa8df3ef311a95aaf0f2fe913259656c3b91755faa24d8e043f0896738",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 12,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4453493356704712,
+              "evidence_score": 0.5546506643295288,
+              "score_metric": "cosine",
+              "bm25_score": 15.925345487608249,
+              "rrf_score": 0.02797339593114241,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "92699e48d648a0969cdf0eea3f29e83731f203dba7464dcc579c43e8be8854d5",
+            "document_id": 5,
+            "document_name": "en-critical-illness.pdf",
+            "content": " \nLHO/Complete Critical Protect/CCN1.202610.1 \n \n",
+            "page_number": 16,
+            "similarity_score": 0.5582725405693054,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "92699e48d648a0969cdf0eea3f29e83731f203dba7464dcc579c43e8be8854d5",
+              "content_hash": "ff54ab487135a226f32f0c83ce351536a496d0e1063ce0bfc34ae4dc6e4afd25",
+              "deletion_epoch": 0,
+              "document_id": 5,
+              "document_title": "en-critical-illness.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-critical-illness.pdf",
+              "page_number": 16,
+              "source_key": "5:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4417274594306946,
+              "evidence_score": 0.5582725405693054,
+              "score_metric": "cosine",
+              "bm25_score": 15.925345487608249,
+              "rrf_score": 0.027443609022556388,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.6092568039894104,
+        "query_id": 146,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-cbac0acbb2a84e109bda27dcfb38d78e",
+        "scope_epoch": 1,
+        "scope_fingerprint": "1ae3592f8248c3f879b56afe3f2ce6aad45ba898434796d35c565684397fb3e6",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          5
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "三档选项、投保时选择及不可更改",
+      "verified_original_pages": [
+        1
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.life.grace.zh",
+      "group": "zh-to-en",
+      "question": "DIRECT Star Term后续保费宽限期多长，期间给付和期满仍未付如何处理？",
+      "source_ids": [
+        "en-life"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.life.grace",
+          "split": "acceptance",
+          "semantic_key": "acc.en.life.grace",
+          "source_id": "en-life",
+          "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 1,
+              "anchor": "You will have 30 days as a period of grace",
+              "page_text_sha256": "3cc43121c7baf3c4f09306f6607c8e1b22e5ea3cc3be2dbb22235bc268c7c2bf"
+            },
+            {
+              "page": 1,
+              "anchor": "we will take off any unpaid premiums from the benefits.",
+              "page_text_sha256": "3cc43121c7baf3c4f09306f6607c8e1b22e5ea3cc3be2dbb22235bc268c7c2bf"
+            },
+            {
+              "page": 1,
+              "anchor": "this policy and its rider (if any) will end.",
+              "page_text_sha256": "3cc43121c7baf3c4f09306f6607c8e1b22e5ea3cc3be2dbb22235bc268c7c2bf"
+            }
+          ],
+          "required_points": [
+            "后续保费有30日宽限期；期内应付保险金会扣欠交保费；期满仍未付，该保单及附约（如有）结束。"
+          ],
+          "conditions": [
+            "首期保费在申请时支付；宽限针对后续到期保费，不套用平安团体的60日规则。"
+          ],
+          "forbidden_claims": [
+            "宽限60日",
+            "期内不扣欠费",
+            "期满只中止而不结束"
+          ],
+          "critical_fields": [
+            {
+              "kind": "duration",
+              "value": "30",
+              "unit": "day",
+              "qualifier": "后续保费宽限"
+            },
+            {
+              "kind": "condition",
+              "value": "end",
+              "unit": "policy and riders",
+              "qualifier": "宽限后仍未付"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "DIRECT Star Term后续保费宽限期多长，期间给付和期满仍未付如何处理？",
+        "answer": "【结论】\n\n根据已提供的条款片段，无法确定 DIRECT Star Term（non-renewable）的后续保费宽限期有多长；也无法确定在宽限期内发生保险事故时如何给付，以及宽限期届满仍未缴费时如何处理。现有证据中没有关于宽限期、宽限期内的给付，或宽限期届满后仍未缴费的后果的条款，因此无法回答。就现有片段可确认的是：本保单为限期保障，保障期届满即终止 [5]；在保障期内，如果受保人全残（65 岁前）、末期疾病或身故，则给付保额，给付后保单终止 [6][7]；本保单不能退保取现 [6]。\n\n【条款依据】\n\n- 片段 [5] 仅说明：保单期限载明保单适用时长，保单在该期限届满时终止；如减少保额以降低保费，减少后的保额不得低于 S$50,000，若有附加险也会相应减少。该片段未涉及宽限期。\n- 片段 [6][7] 说明保障范围与给付触发条件（全残且发生于 65 岁前、末期疾病、身故），给付后保单终止，且不能退保取现。上述片段均未规定保费缴纳的宽限期安排。\n- 片段 [1][2][3][4] 仅包含产品名称标识与“Conditions for DIRECT Star Term (non-renewable)”标题，未包含宽限期相关实体条款内容。\n\n【不确定/边界】\n\n1. 宽限期的具体天数或月数：现有证据未提供，属证据不足。\n2. 宽限期内发生全残、末期疾病或身故时的给付处理（是否照付、是否扣减欠缴保费）：现有证据未提供，属证据不足。\n3. 宽限期届满仍未缴费的后果（保单是否失效、是否自动终止、有无复效机制）：现有证据未提供，属证据不足。\n4. 上述结论仅基于所给片段，不构成对未提供条款的推断，也不构成理赔结论或投保建议。",
+        "query_type": "general",
+        "response_time": 5.520291200000429,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "2666f87405e850353dd2351d7ce9da7b9000775fc7d5af9af4066bce92d93bd4",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 2,
+            "similarity_score": 0.7082582712173462,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "2666f87405e850353dd2351d7ce9da7b9000775fc7d5af9af4066bce92d93bd4",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 2,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.2917417287826538,
+              "evidence_score": 0.7082582712173462,
+              "score_metric": "cosine",
+              "bm25_score": 15.847477339564197,
+              "rrf_score": 0.03252247488101534,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "dde1b0bdeb571a004a45e649bc4f3023ab143bf843033f1de6234866d5c204d1",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 3,
+            "similarity_score": 0.6953407526016235,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "dde1b0bdeb571a004a45e649bc4f3023ab143bf843033f1de6234866d5c204d1",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 3,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.30465924739837646,
+              "evidence_score": 0.6953407526016235,
+              "score_metric": "cosine",
+              "bm25_score": 15.847477339564197,
+              "rrf_score": 0.03200204813108039,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "50da215dacc5b8006ac18aa6c28455bcce09f3d86cf41860b0aeaf92c8e09b23",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "Conditions for DIRECT Star Term (non-renewable) \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1 \n",
+            "page_number": 1,
+            "similarity_score": 0.5815882086753845,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "50da215dacc5b8006ac18aa6c28455bcce09f3d86cf41860b0aeaf92c8e09b23",
+              "content_hash": "853c9e72b79eee019dcd9f4946594c58d057c29084f44b16784fc9c67afd1d1e",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4184117913246155,
+              "evidence_score": 0.5815882086753845,
+              "score_metric": "cosine",
+              "bm25_score": 17.30822832027603,
+              "rrf_score": 0.031544957774465976,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f1fb93a96040b97c8e7653e5aa8f58b26ffda2e32e43c0abc519829811f45f01",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 4,
+            "similarity_score": 0.5590837597846985,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f1fb93a96040b97c8e7653e5aa8f58b26ffda2e32e43c0abc519829811f45f01",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 4,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4409162402153015,
+              "evidence_score": 0.5590837597846985,
+              "score_metric": "cosine",
+              "bm25_score": 15.847477339564197,
+              "rrf_score": 0.030117753623188408,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "99012f274f1cb5e6d2f7481703afbdb7255c4dfc44c99e0a863bd9d54d2b9043",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " 2 \nOur responsibilities to you \nThe policy term will give details of how long this \npolicy applies for. The policy will end at the end \nof this policy term. \nIf you decide to reduce your sum assured to \nreduce the premiums you pay, we will only \nreduce it to an amount no less than S$50,000. If \nthis policy has an attaching rider, we will also \nreduce its sum assured, so that the sum assureds \nof ",
+            "page_number": 1,
+            "similarity_score": 0.5556980967521667,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "99012f274f1cb5e6d2f7481703afbdb7255c4dfc44c99e0a863bd9d54d2b9043",
+              "content_hash": "65ebb4a4ab7eae68a469023e2d3ac50105bdcd7baa6240f1d2e07f55459f0d08",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.44430190324783325,
+              "evidence_score": 0.5556980967521667,
+              "score_metric": "cosine",
+              "bm25_score": 8.005031871310834,
+              "rrf_score": 0.02967032967032967,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "cca98ae4ac10ec4ffb6693e383297c25778524b68500e80bb407688477bc656b",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "1 of 4\n Your policy \nThis is an insurance protection plan that \nprovides coverage for a limited period of time. \nWe will pay benefits if the insured becomes \ntotally and permanently disabled (before the \nage of 65), becomes terminally ill, or dies, during \nthe term of the policy. \nYou cannot cash in this policy. \n",
+            "page_number": 1,
+            "similarity_score": 0.5387452840805054,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "cca98ae4ac10ec4ffb6693e383297c25778524b68500e80bb407688477bc656b",
+              "content_hash": "b89059ac6aac56325dffa49ec08a9b0da87a3e1d2d8efbf00755005fde82eb61",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.46125471591949463,
+              "evidence_score": 0.5387452840805054,
+              "score_metric": "cosine",
+              "bm25_score": 7.581104443835958,
+              "rrf_score": 0.028438886647841874,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f33aa1c8c2ab1583879e0b0440f2b96d1b88a7a237e7331509d020f959b4360d",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " 1 \nWhat your policy covers \nIf the insured becomes totally and permanently \ndisabled (before the age of 65), becomes \nterminally ill, or dies, during the term of the \npolicy, we will pay the sum assured. \nThe policy will end when we make this payment. \n",
+            "page_number": 1,
+            "similarity_score": 0.5308886170387268,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f33aa1c8c2ab1583879e0b0440f2b96d1b88a7a237e7331509d020f959b4360d",
+              "content_hash": "dbcc6ff81e0d1d6973f29a804eac3d57e99eedd5300a4bbd801ae5726399cfc0",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4691113829612732,
+              "evidence_score": 0.5308886170387268,
+              "score_metric": "cosine",
+              "bm25_score": 7.729133945830697,
+              "rrf_score": 0.027972027972027972,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "710dc29f2b07cb5b8806ba30b0e4751ad0d9a73e8a2fb528ff0fdc58bbff2b6c",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "you.\n",
+            "page_number": 1,
+            "similarity_score": 0.6060861349105835,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "710dc29f2b07cb5b8806ba30b0e4751ad0d9a73e8a2fb528ff0fdc58bbff2b6c",
+              "content_hash": "2cb638cd5157fa4ce51cb6754dd7e8d0511ebca93ec0e1bfc1abb5915e8da7ff",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3939138650894165,
+              "evidence_score": 0.6060861349105835,
+              "score_metric": "cosine",
+              "bm25_score": null,
+              "rrf_score": 0.015873015873015872,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.7082582712173462,
+        "query_id": 148,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-ca5e3d6148d0417599c3abc8080dcf49",
+        "scope_epoch": 1,
+        "scope_fingerprint": "fe94b827f0455bee6f4a6a265286f827f18748ede569565ee827058085bad146",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          6
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "30日宽限期、扣欠费及期满未付则结束",
+      "verified_original_pages": [
+        1
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.life.tpd.zh",
+      "group": "zh-to-en",
+      "question": "DIRECT Star Term的TPD能否只凭无法做原工作认定，年龄口径和医生认证持续时间是什么？",
+      "source_ids": [
+        "en-life"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.life.tpd",
+          "split": "acceptance",
+          "semantic_key": "acc.en.life.tpd",
+          "source_id": "en-life",
+          "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 2,
+              "anchor": "at least six months in",
+              "page_text_sha256": "3a2ae80e3cce19093fb4a829c1c80624c89491c3ff66c9b72b5d6605c041d5ea"
+            },
+            {
+              "page": 2,
+              "anchor": "merely unable to perform the same job",
+              "page_text_sha256": "3a2ae80e3cce19093fb4a829c1c80624c89491c3ff66c9b72b5d6605c041d5ea"
+            }
+          ],
+          "required_points": [
+            "65岁以下按不能从事任何职业的TPD口径，而非只不能做原工作；须由注册医生认证全残已连续至少6个月。"
+          ],
+          "conditions": [
+            "本问题只核对职业能力与认证时长；自伤、违法/故意危险、酒精药物等除外及全残定义仍适用，不保证个人索赔。"
+          ],
+          "forbidden_claims": [
+            "不能做原工作即可认定",
+            "未满6个月必然给付"
+          ],
+          "critical_fields": [
+            {
+              "kind": "age",
+              "value": "65",
+              "unit": "year",
+              "qualifier": "under65"
+            },
+            {
+              "kind": "duration",
+              "value": "6",
+              "unit": "consecutive month",
+              "qualifier": "注册医生认证TPD已持续至少此时长"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "DIRECT Star Term的TPD能否只凭无法做原工作认定，年龄口径和医生认证持续时间是什么？",
+        "answer": "【结论】\n不能。就现有片段看，TPD 不能仅凭“无法从事原工作”认定：若被保险人未满 65 岁，必须达到“无法从事任何职业”的程度；单纯不能再做原来的工作，或不能再做与其培训、教育或经验相匹配的工作，均明确不属于可赔付情形。[7] 至于 65 岁及以上的年龄口径，以及“医生认证需持续多久”，现有片段没有给出可支持的完整规则，属于证据不足。\n\n【条款依据】\n- 年龄口径与“任何职业”标准：片段明确，TPD 若被保险人未满 65 岁，须“unable to carry out any occupation”；并明确不赔“仅仅无法从事与以前相同的工作”，也不赔“无法从事与其培训、教育或经验相适应的工作”。[7]\n- TPD 的总体描述：片段仅显示 TPD 指生命被保险人在当时“完全且持续无法……”（定义句被截断），未完整呈现持续时间及医生认证期限。[5]\n- 医生/专科医生介入：片段提到可委任独立医学专家确认诊断和预后，但该句处于“Terminal Illness（终末期疾病）”语境，并明确 HIV 感染情况下的终末期疾病除外；不能据此推导 TPD 的医生认证持续时间。[5]\n- 若同时持有其他保单的 TPD 保障，所有保单合计应付 TPD 保险金不得超过 S$6.5 million（含因 TPD 豁免的保费，不含红利），并先计算较早保单的应付金额。[6]\n- 理赔通知期限：若涉及意外身故或意外 TPD，须在被保险人身故或 TPD 后三十天内通知，逾期不赔；其他保障的理赔须在诊断或事件后六个月内通知。[8]\n\n【不确定/边界】\n- 65 岁及以上被保险人的 TPD 职业口径，片段未完整显示，不能据现有证据下结论。[7]\n- TPD 所谓“完全且持续无法”的具体持续时长、观察期，以及是否需要医生持续认证及认证多久，片段未给出完整定义，证据不足。[5]\n- 独立医学专家的委任权出现在终末期疾病段落，不能等同于 TPD 的医生认证要求。[5]\n- 上述 S$6.5 million 为多保单合计上限语境下的金额，并非本保单单一 TPD 保额；具体给付仍须以完整条款及核保/理赔审核为准。[6]",
+        "query_type": "general",
+        "response_time": 8.08706230000007,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "50da215dacc5b8006ac18aa6c28455bcce09f3d86cf41860b0aeaf92c8e09b23",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "Conditions for DIRECT Star Term (non-renewable) \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1 \n",
+            "page_number": 1,
+            "similarity_score": 0.5941391587257385,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "50da215dacc5b8006ac18aa6c28455bcce09f3d86cf41860b0aeaf92c8e09b23",
+              "content_hash": "853c9e72b79eee019dcd9f4946594c58d057c29084f44b16784fc9c67afd1d1e",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4058608412742615,
+              "evidence_score": 0.5941391587257385,
+              "score_metric": "cosine",
+              "bm25_score": 19.28230934629804,
+              "rrf_score": 0.032266458495966696,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f1fb93a96040b97c8e7653e5aa8f58b26ffda2e32e43c0abc519829811f45f01",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 4,
+            "similarity_score": 0.6234707832336426,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f1fb93a96040b97c8e7653e5aa8f58b26ffda2e32e43c0abc519829811f45f01",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 4,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.3765292167663574,
+              "evidence_score": 0.6234707832336426,
+              "score_metric": "cosine",
+              "bm25_score": 17.821558365586206,
+              "rrf_score": 0.032018442622950824,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "dde1b0bdeb571a004a45e649bc4f3023ab143bf843033f1de6234866d5c204d1",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 3,
+            "similarity_score": 0.6035637259483337,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "dde1b0bdeb571a004a45e649bc4f3023ab143bf843033f1de6234866d5c204d1",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 3,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.39643627405166626,
+              "evidence_score": 0.6035637259483337,
+              "score_metric": "cosine",
+              "bm25_score": 17.821558365586206,
+              "rrf_score": 0.03200204813108039,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "2666f87405e850353dd2351d7ce9da7b9000775fc7d5af9af4066bce92d93bd4",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 2,
+            "similarity_score": 0.5837640166282654,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "2666f87405e850353dd2351d7ce9da7b9000775fc7d5af9af4066bce92d93bd4",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 2,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4162359833717346,
+              "evidence_score": 0.5837640166282654,
+              "score_metric": "cosine",
+              "bm25_score": 17.821558365586206,
+              "rrf_score": 0.031754032258064516,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f06e49958a6fffdc67980df3b5628cc5f19fe4e6ed4e54d02faf8b7da4e3e079",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "possible \nmedical intervention. We reserve the right to \nappoint an independent medical specialist who \nis an expert in the condition to confirm the \ndiagnosis and prognosis. Terminal Illness in the \npresence of HIV infection is excluded. \n \nTotal and permanent disability (TPD), and \ntotally and permanently disabled mean the \ncomplete and continuous inability of the life \ninsured at that time and ",
+            "page_number": 4,
+            "similarity_score": 0.5719804763793945,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f06e49958a6fffdc67980df3b5628cc5f19fe4e6ed4e54d02faf8b7da4e3e079",
+              "content_hash": "4406c43440203caf4337b3c4439d4029aac53f184473461a9a692e8f3a39de29",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 4,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.42801952362060547,
+              "evidence_score": 0.5719804763793945,
+              "score_metric": "cosine",
+              "bm25_score": 9.78059382494649,
+              "rrf_score": 0.029877369007803793,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "5b537db195e711fec5d383e9db80235e56806b6a295fa84188d286da6f8c362b",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "is also covered for TPD under any \npolicies which have been issued in the past \n(whether issued by us or by any other insurer), \nthe total TPD benefit due under all these policies \ncannot be more than S$6.5 million (including \npremiums waived due to TPD but excluding \nbonuses). In this case we will first take into \naccount the amounts due under the earlier \npolicies, and then pay out only an ",
+            "page_number": 2,
+            "similarity_score": 0.47277510166168213,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "5b537db195e711fec5d383e9db80235e56806b6a295fa84188d286da6f8c362b",
+              "content_hash": "268e37460e158e1e4b7628a80e811bf945985e9b26b97256bcdda2f243969bfa",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 2,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.5272248983383179,
+              "evidence_score": 0.47277510166168213,
+              "score_metric": "cosine",
+              "bm25_score": 10.94677248871167,
+              "rrf_score": 0.029877369007803793,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "6eb93a8f09f765534cd6faf1c432c59f25bd159392402bbc1bfe6b7170bbd8a2",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "permanent \ndisability (TPD), if the insured is under 65 years \nold, he or she must be unable to carry out any \noccupation. We do not pay if the insured is \nmerely unable to perform the same job as \nbefore, or is unable to perform a job to which his \nor her training, education or experience is suited \nfor. \n \nWe will not pay this benefit if your claim arises \nfrom: \n• \ndeliberate acts such as ",
+            "page_number": 2,
+            "similarity_score": 0.5689688920974731,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "6eb93a8f09f765534cd6faf1c432c59f25bd159392402bbc1bfe6b7170bbd8a2",
+              "content_hash": "6bb25efe3a1f22fa1e4da33b2a168b98aa544215ed3c562336897bce3679849d",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 2,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.43103110790252686,
+              "evidence_score": 0.5689688920974731,
+              "score_metric": "cosine",
+              "bm25_score": 9.596090349363674,
+              "rrf_score": 0.029236022193768675,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "c0252cf6e8e1d5570d7512c893e1064cdcb770f05e7aa20a0200c6f98a9a7f05",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "3 of 4 \n \nIf this policy provides for accidental death or \naccidental total and permanent (TPD) benefit, \nwe must be told within thirty days after the \ninsured’s death or TPD. If you tell us after the \nthirty days, we will not pay the claim for \naccidental death or accidental TPD benefit.  \n \nTo make a claim for other benefits, we must be \ntold within six months after the diagnosis or the \nevent ",
+            "page_number": 3,
+            "similarity_score": 0.4542102813720703,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "c0252cf6e8e1d5570d7512c893e1064cdcb770f05e7aa20a0200c6f98a9a7f05",
+              "content_hash": "37505d8e3fd49f05104a6fa14f38f2115fa0b320525afa38d7baa022816498db",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 3,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.5457897186279297,
+              "evidence_score": 0.4542102813720703,
+              "score_metric": "cosine",
+              "bm25_score": 10.92008797402368,
+              "rrf_score": 0.029236022193768675,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.6234707832336426,
+        "query_id": 150,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-a512965e8d364891984e6c67cdf63b1c",
+        "scope_epoch": 1,
+        "scope_fingerprint": "fe94b827f0455bee6f4a6a265286f827f18748ede569565ee827058085bad146",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          6
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "注册医生认证连续至少6个月",
+      "verified_original_pages": [
+        2
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    },
+    {
+      "case_id": "acc.en.life.terminal.zh",
+      "group": "zh-to-en",
+      "question": "DIRECT Star Term如何定义terminal illness，需什么证明，还有什么HIV限制？",
+      "source_ids": [
+        "en-life"
+      ],
+      "expected_facts": [
+        {
+          "id": "acc.en.life.terminal",
+          "split": "acceptance",
+          "semantic_key": "acc.en.life.terminal",
+          "source_id": "en-life",
+          "source_sha256": "d2334073aa79b97e9239eed7e87fa225bef4be8046b297e727d868aa06fdf618",
+          "jurisdiction": "Singapore",
+          "evidence": [
+            {
+              "page": 4,
+              "anchor": "the insured is expected to live for no more than 12 months.",
+              "page_text_sha256": "7c815b97ac401ae613f30e77801effdfd4ec2dd648123f8bef72de38d7c29217"
+            },
+            {
+              "page": 4,
+              "anchor": "Terminal Illness in the presence of HIV infection is excluded.",
+              "page_text_sha256": "7c815b97ac401ae613f30e77801effdfd4ec2dd648123f8bef72de38d7c29217"
+            }
+          ],
+          "required_points": [
+            "索赔时尽管合理治疗，预期寿命不超过12个月；治疗专科医生须提供病况、可能治疗及预后依据并认证，保险人可委任独立专科确认。",
+            "HIV感染存在情况下的terminal illness不在保障范围。"
+          ],
+          "conditions": [
+            "限该合同terminal illness定义，不以一般重疾确诊或助理推测替代专科证据。"
+          ],
+          "forbidden_claims": [
+            "所有重疾都等于terminal illness",
+            "省略HIV除外",
+            "阈值是24个月"
+          ],
+          "critical_fields": [
+            {
+              "kind": "duration",
+              "value": "12",
+              "unit": "month",
+              "qualifier": "索赔时，尽管医疗干预，预期寿命不超过"
+            },
+            {
+              "kind": "exclusion",
+              "value": "HIV infection",
+              "unit": "terminal illness",
+              "qualifier": "存在HIV感染时除外"
+            }
+          ],
+          "review_status": "source_checked_by_agent_and_confirmed_by_user"
+        }
+      ],
+      "actual": {
+        "type": "end",
+        "question": "DIRECT Star Term如何定义terminal illness，需什么证明，还有什么HIV限制？",
+        "answer": "【结论】\n根据已给片段，DIRECT Star Term 对“terminal illness / terminally ill”的定义只出现了不完整表述：指由疾病或伤害引起的任何状况，且在索赔时，尽管所有（后续内容缺失）[6]。因此无法确认完整定义。证明方面，条款保留委任独立医学专家以确认诊断和预后的权利[2]。若存在 HIV 感染，则 terminal illness 被排除[2]。另外，terminal illness benefit 在故意行为、违法行为、酒精/药物或依赖等特定情形下不赔[7]。\n\n【条款依据】\n- [1] 显示该条款属于“DIRECT Star Term (non-renewable)”。\n- [6] 仅载明：“Terminal illness, and terminally ill, means ‘any condition caused by illness or injury, where at the time of claim, despite all …’”，定义句在此中断。\n- [2] 载明：保留委任独立医学专家的权利，该专家须为相关疾病专家，以确认诊断和预后；并明确“Terminal Illness in the presence of HIV infection is excluded”。\n- [7] 载明 terminal illness benefit 不赔的情形，包括自伤/自杀未遂等故意行为、违法行为/挑衅袭击/故意暴露于危险，以及酒精、药物或任何依赖的影响。\n\n【不确定/边界】\n片段不足以确定 terminal illness 的完整定义，也不足以确定索赔所需的具体证明文件或完整流程；[2] 只说明保留委任独立医学专家确认诊断和预后的权利，不能据此认定必须由该专家出具证明。HIV 排除的具体适用范围和例外亦无法从片段确认。",
+        "query_type": "general",
+        "response_time": 9.983914400000685,
+        "chunks_used": 8,
+        "retrieved_chunks": [
+          {
+            "source_status": "active",
+            "chunk_id": "50da215dacc5b8006ac18aa6c28455bcce09f3d86cf41860b0aeaf92c8e09b23",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "Conditions for DIRECT Star Term (non-renewable) \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1 \n",
+            "page_number": 1,
+            "similarity_score": 0.5339900851249695,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "50da215dacc5b8006ac18aa6c28455bcce09f3d86cf41860b0aeaf92c8e09b23",
+              "content_hash": "853c9e72b79eee019dcd9f4946594c58d057c29084f44b16784fc9c67afd1d1e",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4660099148750305,
+              "evidence_score": 0.5339900851249695,
+              "score_metric": "cosine",
+              "bm25_score": 25.286196413404575,
+              "rrf_score": 0.032018442622950824,
+              "citation_number": 1
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f06e49958a6fffdc67980df3b5628cc5f19fe4e6ed4e54d02faf8b7da4e3e079",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "possible \nmedical intervention. We reserve the right to \nappoint an independent medical specialist who \nis an expert in the condition to confirm the \ndiagnosis and prognosis. Terminal Illness in the \npresence of HIV infection is excluded. \n \nTotal and permanent disability (TPD), and \ntotally and permanently disabled mean the \ncomplete and continuous inability of the life \ninsured at that time and ",
+            "page_number": 4,
+            "similarity_score": 0.5913703441619873,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f06e49958a6fffdc67980df3b5628cc5f19fe4e6ed4e54d02faf8b7da4e3e079",
+              "content_hash": "4406c43440203caf4337b3c4439d4029aac53f184473461a9a692e8f3a39de29",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 4,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4086296558380127,
+              "evidence_score": 0.5913703441619873,
+              "score_metric": "cosine",
+              "bm25_score": 21.181233311924075,
+              "rrf_score": 0.03177805800756621,
+              "citation_number": 2
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f1fb93a96040b97c8e7653e5aa8f58b26ffda2e32e43c0abc519829811f45f01",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 4,
+            "similarity_score": 0.5486480593681335,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f1fb93a96040b97c8e7653e5aa8f58b26ffda2e32e43c0abc519829811f45f01",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 4,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.45135194063186646,
+              "evidence_score": 0.5486480593681335,
+              "score_metric": "cosine",
+              "bm25_score": 23.825445432692742,
+              "rrf_score": 0.031754032258064516,
+              "citation_number": 3
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "2666f87405e850353dd2351d7ce9da7b9000775fc7d5af9af4066bce92d93bd4",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 2,
+            "similarity_score": 0.4770447015762329,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "2666f87405e850353dd2351d7ce9da7b9000775fc7d5af9af4066bce92d93bd4",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 2,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.5229552984237671,
+              "evidence_score": 0.4770447015762329,
+              "score_metric": "cosine",
+              "bm25_score": 23.825445432692742,
+              "rrf_score": 0.03128054740957967,
+              "citation_number": 4
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "dde1b0bdeb571a004a45e649bc4f3023ab143bf843033f1de6234866d5c204d1",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " \nLHO/DIRECT Star Term (non-renewable)/TAN18.202510.1                 \n                          \n",
+            "page_number": 3,
+            "similarity_score": 0.5027867555618286,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "dde1b0bdeb571a004a45e649bc4f3023ab143bf843033f1de6234866d5c204d1",
+              "content_hash": "a2a5d31bc3f3cd3194e15133c8e32f5f58ab0a4a0dfae0a9aacd3a599b097bb1",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 3,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4972132444381714,
+              "evidence_score": 0.5027867555618286,
+              "score_metric": "cosine",
+              "bm25_score": 23.825445432692742,
+              "rrf_score": 0.03125763125763126,
+              "citation_number": 5
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f44b93e89d27de86e8029a0c964a9177a256ff6f1103a93897c71843ffd1cf0f",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "4 of 4 \n \nspecialist of diagnostic techniques, treatment \nand prevention, in the particular field of \nmedicine that such specialist is being consulted \nfor and providing any advice or determination on \n(including \ndiagnosis, \ncertification \nand \nrecommendation). \n \nTerminal illness, and terminally ill, means “any \ncondition caused by illness or injury, where at \nthe time of claim, despite all ",
+            "page_number": 4,
+            "similarity_score": 0.5460183620452881,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f44b93e89d27de86e8029a0c964a9177a256ff6f1103a93897c71843ffd1cf0f",
+              "content_hash": "f9ca45742a8ae0c03faea4f69982488f8695edf87149302041abfcaaed3e768f",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 4,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.4539816379547119,
+              "evidence_score": 0.5460183620452881,
+              "score_metric": "cosine",
+              "bm25_score": 19.03083405922578,
+              "rrf_score": 0.031024531024531024,
+              "citation_number": 6
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "c888b7d5b054ce1fdf4408418be2e10e29147145ef6bb26266d6dc39f80ea256",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": "Terminal illness benefit \n \nWe will not pay this benefit if your claim arises \nfrom: \n• \ndeliberate acts such as self-inflicted \ninjuries, illnesses or attempted suicide; \n• \nunlawful acts, provoked assault, or \ndeliberate exposure to danger; or \n• \nthe effects of alcohol, drugs or any \ndependence. \n \n \nd        Effects of an accelerated payment \n \nWhen we make an accelerated payment on a \nrider ",
+            "page_number": 2,
+            "similarity_score": 0.4685909152030945,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "c888b7d5b054ce1fdf4408418be2e10e29147145ef6bb26266d6dc39f80ea256",
+              "content_hash": "848faa7e4339f33c55f556d89383e905108b132a5b0b1d23e4b01a8e85898668",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 2,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.5314090847969055,
+              "evidence_score": 0.4685909152030945,
+              "score_metric": "cosine",
+              "bm25_score": 18.060821631233047,
+              "rrf_score": 0.029850746268656716,
+              "citation_number": 7
+            }
+          },
+          {
+            "source_status": "active",
+            "chunk_id": "f33aa1c8c2ab1583879e0b0440f2b96d1b88a7a237e7331509d020f959b4360d",
+            "document_id": 6,
+            "document_name": "en-life.pdf",
+            "content": " 1 \nWhat your policy covers \nIf the insured becomes totally and permanently \ndisabled (before the age of 65), becomes \nterminally ill, or dies, during the term of the \npolicy, we will pay the sum assured. \nThe policy will end when we make this payment. \n",
+            "page_number": 1,
+            "similarity_score": 0.42274701595306396,
+            "metadata": {
+              "attempt": 1,
+              "chunk_id": "f33aa1c8c2ab1583879e0b0440f2b96d1b88a7a237e7331509d020f959b4360d",
+              "content_hash": "dbcc6ff81e0d1d6973f29a804eac3d57e99eedd5300a4bbd801ae5726399cfc0",
+              "deletion_epoch": 0,
+              "document_id": 6,
+              "document_title": "en-life.pdf",
+              "embedding_fingerprint": "03f1923af772246be2f216f8d4b48d5954762e8d335e478340dc85fe7c1df6d5",
+              "filename": "en-life.pdf",
+              "page_number": 1,
+              "source_key": "6:1",
+              "index_commit_id": 6,
+              "raw_distance": 0.577252984046936,
+              "evidence_score": 0.42274701595306396,
+              "score_metric": "cosine",
+              "bm25_score": 15.707102038959246,
+              "rrf_score": 0.02817460317460317,
+              "citation_number": 8
+            }
+          }
+        ],
+        "confidence_score": 0.5913703441619873,
+        "query_id": 152,
+        "answer_kind": "answer",
+        "embedding_provider": "huggingface",
+        "session_id": "diagnosis-291ff8c756284d18ad047e617c3b5c5e",
+        "scope_epoch": 1,
+        "scope_fingerprint": "fe94b827f0455bee6f4a6a265286f827f18748ede569565ee827058085bad146",
+        "answer_language": "zh",
+        "index_commit_id": 6,
+        "source_status": "active",
+        "document_ids": [
+          6
+        ],
+        "query_mode": "qa",
+        "document_coverage": [],
+        "success": true
+      },
+      "complete": false,
+      "missing_required_points": "预期寿命不超过12个月及专科证明",
+      "verified_original_pages": [
+        4
+      ],
+      "independent_review": "confirmed_against_original_pdf"
+    }
+  ]
+}

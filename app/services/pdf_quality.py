@@ -72,15 +72,26 @@ def _unreadable_page(page, text):
         return True
     # Filled vector artwork can contain unreadable outlines, even with a header.
     filled = []
+    words = [fitz.Rect(word[:4]) for word in page.get_text("words")]
     for drawing in page.get_drawings():
         fill = drawing.get("fill")
         rect = drawing["rect"] & page.rect
         if (fill is None or all(channel >= .98 for channel in fill)
                 or not lacks_text_layer(rect)):
             continue
-        filled.append(rect)
         if rect.get_area() / area >= 0.20:
             return True
+        # Table rules and their tiny corner joins are filled rectangles too.
+        # Short headings may have a real text layer but fewer than 40 characters.
+        # Exempt only simple rectangles, never arbitrary paths/outlined glyphs.
+        items = drawing.get("items", ())
+        if len(items) == 1 and items[0][0] == "re":
+            if min(rect.width, rect.height) <= 1:
+                continue
+            if any((rect & word).get_area() >= 0.5 * word.get_area()
+                   for word in words if word.get_area() > 0):
+                continue
+        filled.append(rect)
     if len(filled) >= 20 and _union_area(filled) / area >= 0.01:
         return True
     return False

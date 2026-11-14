@@ -148,3 +148,61 @@ def test_tiled_scan_cannot_masquerade_as_blank_page(tmp_path):
     with pytest.raises(PDFQualityError) as error:
         parse_pdf(tmp_path / 'tiled-scan.pdf')
     assert error.value.pages == (2,)
+
+
+@pytest.mark.parametrize("decoration", ["rules", "short_headers", "header_and_joins"])
+def test_text_tables_with_filled_decoration_are_not_outlined_text(tmp_path, decoration):
+    path = tmp_path / "table.pdf"
+    with fitz.open() as document:
+        page = document.new_page()
+        page.insert_text((40, 45), "Readable insurance terms and conditions")
+        if decoration == "rules":
+            # PDF producers often represent table rules as filled rectangles.
+            for row in range(20):
+                page.draw_rect(fitz.Rect(30, 100 + row * 20, 550, 100.6 + row * 20),
+                               fill=(0, 0, 0), width=0)
+        elif decoration == "short_headers":
+            for row in range(20):
+                y = 80 + row * 30
+                page.draw_rect(fitz.Rect(30, y, 300, y + 24), fill=(0, 0, 0), width=0)
+                page.insert_text((40, y + 16), f"Benefit {row}", color=(1, 1, 1))
+        else:
+            page.draw_rect(fitz.Rect(30, 80, 550, 104), fill=(0, 0, 0), width=0)
+            page.insert_text((40, 96), "Benefits", color=(1, 1, 1))
+            for row in range(19):
+                y = 120 + row * 20
+                page.draw_rect(fitz.Rect(30, y, 30.6, y + .6), fill=(0, 0, 0), width=0)
+        document.save(path)
+    result = parse_pdf(path)
+    assert result.page_count == 1
+    assert "Readable insurance terms and conditions" in result.pages[0].text
+    if decoration != "rules":
+        assert "Benefit" in result.pages[0].text
+
+
+def test_large_filled_region_with_one_readable_label_still_rejected(tmp_path):
+    path = tmp_path / "large-vector.pdf"
+    with fitz.open() as document:
+        page = document.new_page()
+        page.draw_rect(fitz.Rect(30, 80, 560, 800), fill=(0, 0, 0))
+        page.insert_text((40, 100), "Benefits", color=(1, 1, 1))
+        document.save(path)
+    with pytest.raises(PDFQualityError, match="unreadable_pages"):
+        parse_pdf(path)
+
+
+def test_compound_rectangles_with_text_only_in_the_gap_remain_suspect(tmp_path):
+    path = tmp_path / "compound-outlines.pdf"
+    with fitz.open() as document:
+        page = document.new_page()
+        for row in range(20):
+            y = 80 + row * 30
+            shape = page.new_shape()
+            shape.draw_rect(fitz.Rect(30, y, 50, y + 20))
+            shape.draw_rect(fitz.Rect(90, y, 110, y + 20))
+            shape.finish(fill=(0, 0, 0), width=0)
+            shape.commit()
+            page.insert_text((60, y + 15), "A")
+        document.save(path)
+    with pytest.raises(PDFQualityError, match="unreadable_pages"):
+        parse_pdf(path)

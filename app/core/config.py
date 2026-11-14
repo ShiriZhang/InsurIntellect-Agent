@@ -77,6 +77,7 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = Field(default="BAAI/bge-m3", description="嵌入模型（兼容性）")
 
     # 数据库配置
+    DATA_DIR: str = Field(default="./data", description="系统备份与维护数据根目录")
     DATABASE_URL: str = Field(default="sqlite:///./data/database/app.db", description="数据库URL")
 
     # 文件上传配置（作品集 v1 不提供 UI 上传；预置 samples/ + simple_ingest.py）

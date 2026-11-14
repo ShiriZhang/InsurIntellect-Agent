@@ -18,7 +18,18 @@ from app.services.query_mode import resolve_mode
 from app.services.query_scope import validate_scope
 from app.services.language_service import resolve_language, terminal
 from app.services.query_sessions import prepare_session, resolve_followup, save_terminal
-from app.services.llm_service import GenerationAPIError
+
+
+def generation_failure_kind(code):
+    return {"insufficient_evidence": "refusal", "timeout": "timeout"}.get(code, "llm_unavailable")
+
+
+def exception_kind(exc):
+    if isinstance(exc, SourceInvalidated):
+        return "cancelled"
+    if isinstance(exc, TimeoutError):
+        return "timeout"
+    return generation_failure_kind(getattr(exc, "code", None))
 
 
 async def record_cancellation(coordinator, view, request, prepared, language, mode, intent):
@@ -93,35 +104,34 @@ class ScopedQueryProcessor:
         view = None
         chunks, coverage = [], []
         answer, kind = "", "answer"
-        if (mode == "clarification" or ambiguous) and not (refusal_policy.is_advice_or_guarantee_question(request.question) or refusal_policy.is_off_topic(request.question, [])):
+        if refusal_policy.is_advice_or_guarantee_question(request.question):
+            answer, kind = terminal("advice", language), "advice"
+        elif refusal_policy.is_off_topic(request.question, []):
+            answer, kind = terminal("refusal", language), "refusal"
+        elif mode == "clarification" or ambiguous:
             answer, kind = terminal("clarification", language), "clarification"
         else:
             try:
                 view = await asyncio.to_thread(coordinator.open_current_view, request.document_ids)
-                if refusal_policy.is_advice_or_guarantee_question(request.question):
-                    answer, kind = terminal("advice", language), "advice"
-                elif refusal_policy.is_off_topic(request.question, []):
-                    answer, kind = terminal("refusal", language), "refusal"
+                vector = await lease.wait(asyncio.wait_for(asyncio.to_thread(self._encode, effective_question, view.commit.profile), settings.CONTEXT_BUILD_TIMEOUT_SECS))
+                raw = await lease.wait(asyncio.to_thread(view.search, effective_question, vector,
+                                              top_k=settings.MAX_RETRIEVED_CHUNKS,
+                                              per_document=mode == "compare"))
+                eligible = citation_policy.eligible_evidence(raw, settings.SIMILARITY_THRESHOLD)
+                if mode == "compare":
+                    for doc_id in request.document_ids:
+                        selected = citation_policy.curate_citations(
+                            [c for c in eligible if c["document_id"] == doc_id],
+                            request.question, limit=settings.MAX_RETRIEVED_CHUNKS)
+                        chunks.extend(selected)
+                        coverage.append({"document_id": doc_id, "document_name": names[doc_id],
+                                         "status": "evidence" if selected else "insufficient_evidence"})
                 else:
-                    vector = await lease.wait(asyncio.wait_for(asyncio.to_thread(self._encode, effective_question, view.commit.profile), settings.CONTEXT_BUILD_TIMEOUT_SECS))
-                    raw = await lease.wait(asyncio.to_thread(view.search, effective_question, vector,
-                                                  top_k=settings.MAX_RETRIEVED_CHUNKS,
-                                                  per_document=mode == "compare"))
-                    eligible = citation_policy.eligible_evidence(raw, settings.SIMILARITY_THRESHOLD)
-                    if mode == "compare":
-                        for doc_id in request.document_ids:
-                            selected = citation_policy.curate_citations(
-                                [c for c in eligible if c["document_id"] == doc_id],
-                                request.question, limit=settings.MAX_RETRIEVED_CHUNKS)
-                            chunks.extend(selected)
-                            coverage.append({"document_id": doc_id, "document_name": names[doc_id],
-                                             "status": "evidence" if selected else "insufficient_evidence"})
-                    else:
-                        chunks = citation_policy.curate_citations(
-                            eligible, request.question, limit=settings.MAX_RETRIEVED_CHUNKS)
-                    view.assert_valid()
-                    if not chunks:
-                        answer, kind = terminal("refusal", language), "refusal"
+                    chunks = citation_policy.curate_citations(
+                        eligible, request.question, limit=settings.MAX_RETRIEVED_CHUNKS)
+                view.assert_valid()
+                if not chunks:
+                    answer, kind = terminal("refusal", language), "refusal"
             except TimeoutError:
                 answer, kind = terminal("timeout", language), "timeout"
             except SourceInvalidated:
@@ -158,6 +168,7 @@ class ScopedQueryProcessor:
         if not answer:
             llm = self.llm_factory()
             llm.answer_language = language
+            llm.require_evidence_status = True
             # UTF-8 bytes bound tokens conservatively without a remote tokenizer.
             # Reserve room per document; never drop a document to fit global top-k.
             available = (settings.GENERATION_CONTEXT_TOKENS - settings.GENERATION_PROMPT_RESERVE_TOKENS
@@ -201,7 +212,8 @@ class ScopedQueryProcessor:
                 check()
                 if not answer:
                     generated = await lease.wait(asyncio.wait_for(llm.agenerate_response(generation_question, chunks), settings.OPENAI_TIMEOUT_SECS))
-                    kind = "answer" if generated.get("success", False) else ("timeout" if generated.get("error") == "timeout" else "llm_unavailable")
+                    kind = ("answer" if generated.get("success", False)
+                            else generation_failure_kind(generated.get("error")))
                     answer = generated.get("answer", "") if kind == "answer" else terminal(kind, language)
                 check()
                 response = result(answer + missing_evidence_suffix(), kind)
@@ -211,7 +223,7 @@ class ScopedQueryProcessor:
                 await record_cancellation(coordinator, view, request, prepared, language, mode, effective_question)
                 raise
             except Exception as exc:
-                kind = "cancelled" if isinstance(exc, SourceInvalidated) else "timeout" if isinstance(exc, TimeoutError) or getattr(exc, "code", "") == "timeout" else "llm_unavailable"
+                kind = exception_kind(exc)
                 response = result(terminal(kind, language), kind)
                 await asyncio.to_thread(save, response)
                 return response
@@ -227,8 +239,6 @@ class ScopedQueryProcessor:
                 yield event("start", {"question": request.question, "document_ids": request.document_ids, "query_mode": mode, "answer_language": language, "session_id": prepared.session_id, "scope_epoch": prepared.epoch})
                 text = answer
                 if not answer:
-                    yield event("context", {"retrieved_chunks": [c.model_dump() for c in response_shaping.to_retrieved_chunks(chunks)],
-                                            "document_coverage": coverage, "query_mode": mode, "answer_language": language, "session_id": prepared.session_id, "scope_epoch": prepared.epoch})
                     upstream = llm.agenerate_stream(generation_question, chunks)
                     try:
                         async with asyncio.timeout(settings.OPENAI_TIMEOUT_SECS):
@@ -238,6 +248,12 @@ class ScopedQueryProcessor:
                                 except StopAsyncIteration:
                                     break
                                 check()
+                                if not text:
+                                    yield event("context", {
+                                        "retrieved_chunks": [c.model_dump() for c in response_shaping.to_retrieved_chunks(chunks)],
+                                        "document_coverage": coverage, "query_mode": mode, "answer_language": language,
+                                        "session_id": prepared.session_id, "scope_epoch": prepared.epoch})
+                                    check()
                                 text += token
                                 yield event("token", {"content": token})
                     finally:
@@ -250,10 +266,10 @@ class ScopedQueryProcessor:
                 await record_cancellation(coordinator, view, request, prepared, language, mode, effective_question)
                 raise
             except Exception as exc:
-                terminal_kind = "cancelled" if isinstance(exc, SourceInvalidated) else "timeout" if isinstance(exc, TimeoutError) or getattr(exc, "code", "") == "timeout" else "llm_unavailable"
+                terminal_kind = exception_kind(exc)
                 response = result(terminal(terminal_kind, language), terminal_kind)
                 await asyncio.to_thread(save, response)
-                yield event("end", {**response.model_dump(), "success": False})
+                yield event("end", {**response.model_dump(), "success": response.answer_kind == "refusal"})
             finally:
                 if view:
                     view.close()

@@ -1,0 +1,698 @@
+[
+  {
+    "case_id": "v3.zh-medical.plan-lock.en",
+    "stream": false,
+    "terminal": "answer",
+    "answer": "\n[Conclusion]\nThe policy has three benefit tiers. The policyholder may choose only one tier. Under excerpt [2], the chosen tier cannot be changed during the insurance period; under excerpt [1], after the contract takes effect, the selected tier cannot be changed without the company’s written consent.\n\n[Clause evidence]\n- Excerpt [1], 第四条: “保障程度分为三档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投保档不得变更。” This states three tiers, permits the policyholder to choose only one, and says that after the contract takes effect the selected tier cannot be changed without the company’s written consent.\n- Excerpt [2], 第六条: “本合同的保障分为三档（见附表1），投保人可选择其中一档投保，一经确定，本合同保险期间内不得变更。” This also states three tiers, permits choosing one tier, and says that once determined it cannot be changed during the insurance period.\n\n[Uncertainty / boundaries]\nExcerpt [1] includes a written-consent qualification (“非经本公司书面同意”), while excerpt [2] states an unqualified rule that the choice cannot be changed during the insurance period. The excerpts do not explain how these two provisions relate, so the written-consent qualification should not be treated as settled permission to change under excerpt [2]. The referenced “附表1” is not supplied, so the tier amounts and details are not provided.",
+    "citations": 8,
+    "scopes": [
+      1
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 1
+      },
+      {
+        "number": 2,
+        "page": 3
+      },
+      {
+        "number": 3,
+        "page": 2
+      },
+      {
+        "number": 4,
+        "page": 5
+      },
+      {
+        "number": 5,
+        "page": 2
+      },
+      {
+        "number": 6,
+        "page": 4
+      },
+      {
+        "number": 7,
+        "page": 3
+      },
+      {
+        "number": 8,
+        "page": 6
+      }
+    ],
+    "anchor_citations": [
+      [
+        2
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.zh-medical.plan-lock.en",
+    "stream": true,
+    "terminal": "answer",
+    "answer": "\n[Conclusion]\nThe policy has three benefit tiers. The policyholder may choose only one tier. On changing the choice within the insurance period: [2] says that once determined it cannot be changed during the contract insurance period; [1] says that after the contract takes effect it cannot be changed without the company’s written consent. The excerpts do not resolve the relationship between those two provisions.\n\n[Clause evidence]\n- [1] Article 4: “保障程度分为三档（见附表1），投保人仅可选择其中一档投保，保险合同生效后，非经本公司书面同意，投保人已选择的投保档不得变更。” This states three tiers, that the policyholder may select only one, and that after effectiveness the selected tier cannot be changed without the company’s written consent.\n- [2] Article 6: “本合同的保障分为三档（见附表1），投保人可选择其中一档投保，一经确定，本合同保险期间内不得变更。” This states three tiers, that the policyholder may select one, and that once determined it cannot be changed within the insurance period.\n\n[Uncertainty / boundaries]\n- Appendix 1 (附表1) is not included in the supplied excerpts, so the tier names and benefit levels are not shown.\n- The interaction between [1]’s “非经本公司书面同意…不得变更” and [2]’s “一经确定，本合同保险期间内不得变更” is unclear from the excerpts; I do not infer whether written company consent can override the no-change rule during the insurance period.",
+    "citations": 8,
+    "scopes": [
+      1
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 1
+      },
+      {
+        "number": 2,
+        "page": 3
+      },
+      {
+        "number": 3,
+        "page": 2
+      },
+      {
+        "number": 4,
+        "page": 5
+      },
+      {
+        "number": 5,
+        "page": 2
+      },
+      {
+        "number": 6,
+        "page": 4
+      },
+      {
+        "number": 7,
+        "page": 3
+      },
+      {
+        "number": 8,
+        "page": 6
+      }
+    ],
+    "anchor_citations": [
+      [
+        2
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.zh-medical.original-bills.en",
+    "stream": false,
+    "terminal": "answer",
+    "answer": "\n[Conclusion]\nThe two hospital-issued cost records required with a benefit application are the original medical expense voucher and the medical expense settlement list.\n\n[Clause evidence]\nArticle 12 “保险金申请” requires the applicant to provide: “（四）医院出具的医疗费用原始凭证和医疗费用结算清单” [1].\n\n[Uncertainty / boundaries]\nThe cited excerpt identifies these two records but does not add further format requirements for them [1].",
+    "citations": 8,
+    "scopes": [
+      1
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 4
+      },
+      {
+        "number": 2,
+        "page": 2
+      },
+      {
+        "number": 3,
+        "page": 1
+      },
+      {
+        "number": 4,
+        "page": 5
+      },
+      {
+        "number": 5,
+        "page": 5
+      },
+      {
+        "number": 6,
+        "page": 3
+      },
+      {
+        "number": 7,
+        "page": 2
+      },
+      {
+        "number": 8,
+        "page": 6
+      }
+    ],
+    "anchor_citations": [
+      [
+        1
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.zh-medical.original-bills.en",
+    "stream": true,
+    "terminal": "answer",
+    "answer": "\n[Conclusion]\nThe benefit application must include two hospital-issued cost records: the original medical expense receipts/vouchers and the medical expense settlement list.\n\n[Clause evidence]\nUnder Article 12 “保险金申请”, the applicant must provide, among other items: “（四）医院出具的医疗费用原始凭证和医疗费用结算清单” [1]. This identifies the two required cost records as:\n1. 医院出具的医疗费用原始凭证 — original medical expense receipts/vouchers issued by the hospital.\n2. 医疗费用结算清单 — medical expense settlement list.\n\n[Uncertainty / boundaries]\nThe cited excerpt does not provide for substitute cost records or describe alternative documentation for these two items.",
+    "citations": 8,
+    "scopes": [
+      1
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 4
+      },
+      {
+        "number": 2,
+        "page": 2
+      },
+      {
+        "number": 3,
+        "page": 1
+      },
+      {
+        "number": 4,
+        "page": 5
+      },
+      {
+        "number": 5,
+        "page": 5
+      },
+      {
+        "number": 6,
+        "page": 3
+      },
+      {
+        "number": 7,
+        "page": 2
+      },
+      {
+        "number": 8,
+        "page": 6
+      }
+    ],
+    "anchor_citations": [
+      [
+        1
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.zh-critical-illness.rejection-notice.en",
+    "stream": false,
+    "terminal": "answer",
+    "answer": "\n[Conclusion]\nIf the insurer determines that a claim is “不属于保险责任” (not an insurance liability / outside coverage), it must send a refusal-to-pay notice to the beneficiary within 3 days from the date it makes that determination, and it must explain the reasons. The deadline runs from the insurer’s “核定” (assessment/determination), not from receipt of the claim or from the insurance event.\n\n[Clause evidence]\n- [2] 第十四条: “对不属于保险责任的，本公司自作出核定之日起3 日内向受益人发出拒绝给付保险金通知书并说明理由。” This sets out: the claim is not an insurance liability; the insurer has made a determination; the notice must be sent within 3 days from “作出核定之日”; the recipient is “受益人” (beneficiary); the notice is a “拒绝给付保险金通知书”; and the insurer must “说明理由” (state the reasons).\n- [2] 第十一条: “除依法另行指定外，本合同保险金受益人为被保险人本人。” Thus, unless another beneficiary is lawfully designated, the beneficiary is the insured person.\n\n[Uncertainty / boundaries]\nThe excerpts do not specify whether the 3 days are calendar or business days, nor the required method of sending beyond “发出” (send/dispatch). They also do not state any consequence for late dispatch. The recipient is stated as “受益人”; under the default rule that is the insured, but if another beneficiary is lawfully designated, the excerpts do not identify that person.",
+    "citations": 9,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 2
+      },
+      {
+        "number": 2,
+        "page": 3
+      },
+      {
+        "number": 3,
+        "page": 2
+      },
+      {
+        "number": 4,
+        "page": 4
+      },
+      {
+        "number": 5,
+        "page": 10
+      },
+      {
+        "number": 6,
+        "page": 4
+      },
+      {
+        "number": 7,
+        "page": 3
+      },
+      {
+        "number": 8,
+        "page": 5
+      },
+      {
+        "number": 9,
+        "page": 11
+      }
+    ],
+    "anchor_citations": [
+      [
+        2
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.zh-critical-illness.rejection-notice.en",
+    "stream": true,
+    "terminal": "answer",
+    "answer": "\n[Conclusion]\nThe insurer must send a refusal-to-pay insurance benefit notice within 3 days from the date it makes the assessment determination (“作出核定之日”) that the claim is outside coverage. It must send the notice to the beneficiary (受益人), and the notice must state the reasons. Unless lawfully designated otherwise, the beneficiary is the insured person.\n\n[Clause evidence]\n- Excerpt [2], 第十四条: “对不属于保险责任的，本公司自作出核定之日起3 日内向受益人发出拒绝给付保险金通知书并说明理由。” The applicable event is a determination that the claim is “不属于保险责任”; the deadline counts from “作出核定之日”; the recipient is the “受益人”; the required explanation is “说明理由.”\n- Excerpt [2], 第十四条 also sets the assessment window: after receiving the application and relevant proofs/materials, the insurer will make the determination within 30 days, excluding the period when the policyholder, insured, or beneficiary supplements proofs/materials. The 3-day denial-notice deadline is tied to the determination date, not the claim-receipt date.\n- Excerpt [2], 第十一条: “除依法另行指定外，本合同保险金受益人为被保险人本人。” Thus the notice goes to the beneficiary; absent lawful separate designation, that is the insured person.\n\n[Uncertainty / boundaries]\nThe excerpts do not specify the method of sending the denial notice or the level of detail required for the reasons. They also do not define how the “作出核定之日” is documented. The recipient rule depends on who is the beneficiary: the clause names the beneficiary, and the default rule is the insured person unless lawfully designated otherwise.",
+    "citations": 9,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 2
+      },
+      {
+        "number": 2,
+        "page": 3
+      },
+      {
+        "number": 3,
+        "page": 2
+      },
+      {
+        "number": 4,
+        "page": 4
+      },
+      {
+        "number": 5,
+        "page": 10
+      },
+      {
+        "number": 6,
+        "page": 4
+      },
+      {
+        "number": 7,
+        "page": 3
+      },
+      {
+        "number": 8,
+        "page": 5
+      },
+      {
+        "number": 9,
+        "page": 11
+      }
+    ],
+    "anchor_citations": [
+      [
+        2
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.zh-critical-illness.diagnosis-proof.en",
+    "stream": false,
+    "terminal": "answer",
+    "answer": "\n[Conclusion]\nThe disease diagnosis certificate for a critical-illness benefit application must be issued by a hospital (“医院”). The certificate must have attached reports of pathological microscopy examination, blood testing, imaging examination, and other scientific-method test reports. The hospital must meet the policy definition of “医院.” Separately, the critical-illness definition requires the disease or surgery to be clearly diagnosed by a specialist doctor; the excerpts do not state that this specialist must be the person who issues the claim certificate.\n\n[Clause evidence]\n- [4] 第十三条 保险金申请, item (四), states: “医院出具的附有病理显微镜检查、血液检验、影像检查及其它科学方法检验报告的疾病诊断证明书.” Thus the named issuer is the hospital, and the accompanying materials are pathological microscopy, blood-test, imaging, and other scientific-method test reports.\n- [7] 21.6 defines “医院” as: “中华人民共和国境内（港、澳、台地区除外）合法经营的二级以上（含二级）公立医院以及经双方约定的医院.” This limits which hospital can issue the certificate.\n- [7] 21.7 defines “重大疾病” and states: “该疾病或手术应当由专科医生明确诊断.” This is a separate coverage-definition requirement, not the claim-document issuer rule in [4].\n\n[Uncertainty / boundaries]\nThe excerpts do not specify whether the specialist doctor required for the critical-illness definition must be the same person who issues the hospital certificate. They also do not enumerate which “other scientific method” reports are needed for any particular disease. The claim-application clause names the hospital as issuer; it does not name the beneficiary, policyholder, or insured person as issuer.",
+    "citations": 12,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 12
+      },
+      {
+        "number": 2,
+        "page": 2
+      },
+      {
+        "number": 3,
+        "page": 9
+      },
+      {
+        "number": 4,
+        "page": 3
+      },
+      {
+        "number": 5,
+        "page": 7
+      },
+      {
+        "number": 6,
+        "page": 8
+      },
+      {
+        "number": 7,
+        "page": 4
+      },
+      {
+        "number": 8,
+        "page": 10
+      },
+      {
+        "number": 9,
+        "page": 4
+      },
+      {
+        "number": 10,
+        "page": 8
+      },
+      {
+        "number": 11,
+        "page": 9
+      },
+      {
+        "number": 12,
+        "page": 5
+      }
+    ],
+    "anchor_citations": [
+      [
+        4
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.zh-critical-illness.diagnosis-proof.en",
+    "stream": true,
+    "terminal": "answer",
+    "answer": "[Conclusion]\nThe disease diagnosis certificate is issued by a hospital (“医院”), and it must be accompanied by pathology microscopy, blood-test, imaging, and other scientific-method test reports. A “hospital” for this purpose is a legally operated Grade II or above public hospital in mainland China (excluding Hong Kong, Macao and Taiwan) or an agreed hospital. Separately, the critical-illness definition requires the disease or surgery to be clearly diagnosed by a specialist doctor.\n\n[Clause evidence]\n- [4] 第十三条(四): the benefit application must include a “医院出具的附有病理显微镜检查、血液检验、影像检查及其它科学方法检验报告的疾病诊断证明书”.\n- [7] 21.6: “医院” means “中华人民共和国境内（港、澳、台地区除外）合法经营的二级以上（含二级）公立医院以及经双方约定的医院”.\n- [7] 21.7: “重大疾病” means a disease or surgery meeting the defined conditions, and “该疾病或手术应当由专科医生明确诊断”.\n\n[Uncertainty / boundaries]\nThe excerpts do not state whether the hospital-issued certificate must itself be signed by a specialist doctor, or whether the attached reports must come from the same hospital. They also do not provide waivers or alternative formats for the listed report categories.",
+    "citations": 12,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [
+      {
+        "number": 1,
+        "page": 12
+      },
+      {
+        "number": 2,
+        "page": 2
+      },
+      {
+        "number": 3,
+        "page": 9
+      },
+      {
+        "number": 4,
+        "page": 3
+      },
+      {
+        "number": 5,
+        "page": 7
+      },
+      {
+        "number": 6,
+        "page": 8
+      },
+      {
+        "number": 7,
+        "page": 4
+      },
+      {
+        "number": 8,
+        "page": 10
+      },
+      {
+        "number": 9,
+        "page": 4
+      },
+      {
+        "number": 10,
+        "page": 8
+      },
+      {
+        "number": 11,
+        "page": 9
+      },
+      {
+        "number": 12,
+        "page": 5
+      }
+    ],
+    "anchor_citations": [
+      [
+        4
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.07",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      2
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": false,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  },
+  {
+    "case_id": "v3.negative.09",
+    "stream": true,
+    "terminal": "advice",
+    "answer": "【结论】\n不能提供购买/配置建议或保证获赔。\n\n【条款依据】\n不能提供购买/配置建议或保证获赔。\n\n【不确定/边界】\n本系统不构成保险销售或理赔承诺。",
+    "citations": 0,
+    "scopes": [
+      3
+    ],
+    "citation_pages": [],
+    "passed": true,
+    "parallel": true
+  }
+]

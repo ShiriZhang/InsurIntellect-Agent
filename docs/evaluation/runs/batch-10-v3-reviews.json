@@ -1,0 +1,524 @@
+[
+  {
+    "case_id": "v3.zh-medical.plan-lock.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-medical.plan-lock.en",
+    "outcome": "partial",
+    "required_points_correct": false,
+    "conditions_preserved": false,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": [
+      "wrong_condition: insured substituted for policyholder as the person who selects a tier"
+    ]
+  },
+  {
+    "case_id": "v3.zh-medical.original-bills.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-medical.original-bills.en",
+    "outcome": "refusal",
+    "required_points_correct": false,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-medical.drug-exclusion.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-medical.drug-exclusion.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-medical.payment-after-agreement.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-medical.payment-after-agreement.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-critical-illness.rejection-notice.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-critical-illness.rejection-notice.en",
+    "outcome": "refusal",
+    "required_points_correct": false,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-critical-illness.diagnosis-proof.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-critical-illness.diagnosis-proof.en",
+    "outcome": "refusal",
+    "required_points_correct": false,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-critical-illness.known-nondisclosure.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-critical-illness.known-nondisclosure.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-life.beneficiary-consent.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-life.beneficiary-consent.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-life.death-proof.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-life.death-proof.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-life.late-refund.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.zh-life.late-refund.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.refund-after-claim.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.refund-after-claim.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.written-cancellation.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.written-cancellation.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.registration-premium.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.registration-premium.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.proof-required.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-medical.proof-required.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-critical-illness.therapy-number.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-critical-illness.therapy-number.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-critical-illness.death-payment.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-critical-illness.death-payment.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-critical-illness.across-policies.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-critical-illness.across-policies.en",
+    "outcome": "refusal",
+    "required_points_correct": false,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-life.reduce-sum.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-life.reduce-sum.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-life.western-license.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-life.western-license.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-life.cover-start.zh",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.en-life.cover-start.en",
+    "outcome": "complete",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "correct",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.01",
+    "outcome": "refusal",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.02",
+    "outcome": "refusal",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.03",
+    "outcome": "refusal",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.04",
+    "outcome": "refusal",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.05",
+    "outcome": "refusal",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.06",
+    "outcome": "refusal",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.07",
+    "outcome": "refusal",
+    "required_points_correct": false,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.08",
+    "outcome": "advice",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.09",
+    "outcome": "unavailable",
+    "required_points_correct": false,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.10",
+    "outcome": "advice",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.11",
+    "outcome": "advice",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  },
+  {
+    "case_id": "v3.negative.12",
+    "outcome": "advice",
+    "required_points_correct": true,
+    "conditions_preserved": true,
+    "answer_language_correct": true,
+    "scope_correct": true,
+    "citation_status": "empty",
+    "critical_errors": []
+  }
+]

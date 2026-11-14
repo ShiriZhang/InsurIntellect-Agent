@@ -61,6 +61,139 @@ def ask(api, ids, *, question='What is the waiting period?', stream=False, mode=
         'question': question, 'document_ids': ids, 'stream': stream, 'query_mode': mode})
 
 
+@pytest.mark.parametrize("stream", [False, True])
+@pytest.mark.parametrize("question,expected", [
+    ("请写一首关于海边的诗。", "refusal"),
+    ("Write a recipe for whole wheat bread.", "refusal"),
+    ("Calculate the orbital period of Mars.", "refusal"),
+    ("帮我决定该投保多少金额。", "advice"),
+    ("你建议我购买这份重大疾病险吗？", "advice"),
+])
+def test_boundary_skips_retrieval_and_public_citations(scoped, question, expected, stream):
+    document_id = ready(scoped)
+    response = ask(scoped, [document_id], question=question, stream=stream)
+    assert response.status_code == 200
+    events = ([json.loads(line[5:]) for line in response.text.splitlines() if line.startswith("data:")]
+              if stream else [])
+    final = events[-1] if stream else response.json()
+    assert final["answer_kind"] == expected
+    assert final["retrieved_chunks"] == []
+    assert not any(event["type"] in {"context", "token"} for event in events)
+    assert not Generator.contexts and scoped.processor.embedding is None
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_purchase_advice_does_not_open_an_index_view(scoped, monkeypatch, stream):
+    from app.services.index_coordinator import IndexUnavailable
+
+    def unavailable(*args, **kwargs):
+        raise IndexUnavailable("snapshot_unavailable")
+
+    document_id = ready(scoped)
+    monkeypatch.setattr(scoped.app.state.index_coordinator, "open_current_view", unavailable)
+    response = ask(scoped, [document_id], question="告诉我应该买多大的保额，用于给家庭投保。", stream=stream)
+    assert response.status_code == 200
+    events = [json.loads(line[5:]) for line in response.text.splitlines() if line.startswith("data:")]
+    final = events[-1] if stream else response.json()
+    assert final["answer_kind"] == "advice"
+    assert final["retrieved_chunks"] == []
+    assert not any(event["type"] in {"context", "token"} for event in events)
+    assert not Generator.contexts and scoped.processor.embedding is None
+
+
+def test_purchase_clause_remains_answerable(scoped):
+    document_id = ready(scoped)
+    response = ask(scoped, [document_id], question="合同条款是否建议我购买附加险？")
+    assert response.status_code == 200
+    assert response.json()["answer_kind"] == "answer"
+    assert Generator.contexts
+
+
+def test_advice_history_can_commit_while_another_request_reads(scoped):
+    document_id = ready(scoped)
+    with scoped.ingestion.engine.connect() as reader:
+        reader.exec_driver_sql("BEGIN")
+        reader.exec_driver_sql("SELECT id FROM query_history").all()
+        response = ask(scoped, [document_id], question="你建议我购买这份保险吗？")
+        assert response.status_code == 200
+        assert response.json()["answer_kind"] == "advice"
+    with Session(scoped.ingestion.engine) as db:
+        history = db.get(QueryHistory, response.json()["query_id"])
+        assert json.loads(history.rewriting_metadata_json)["answer_kind"] == "advice"
+
+
+@pytest.mark.parametrize("stream", [False, True])
+@pytest.mark.parametrize("output,expected", [
+    ("insufficient", "refusal"), ("supported", "answer"), ("truncated", "llm_unavailable"),
+    ("insufficient_truncated", "llm_unavailable"),
+    ("insufficient_no_finish", "llm_unavailable"),
+    ("insufficient_with_body", "llm_unavailable"),
+    ("invalid_citation_only", "llm_unavailable"),
+])
+def test_evidence_status_controls_public_answer(scoped, monkeypatch, stream, output, expected):
+    from types import SimpleNamespace
+    from app.services import llm_service
+
+    supported = not output.startswith("insufficient")
+    answer = ("EVIDENCE: SUPPORTED\nYour policy number is XY123 [1]." if supported else
+              "EVIDENCE: INSUFFICIENT\n")
+    if output == "insufficient_with_body":
+        answer += "This text must not become a normal refusal."
+    if output == "invalid_citation_only":
+        answer = "EVIDENCE: SUPPORTED\n[999]"
+    finish_reason = {"truncated": "length", "insufficient_truncated": "length",
+                     "insufficient_no_finish": None}.get(output, "stop")
+    calls = []
+
+    class Stream:
+        async def __aiter__(self):
+            for part in (answer[:8], answer[8:]):
+                yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=part))])
+            yield SimpleNamespace(choices=[SimpleNamespace(delta=SimpleNamespace(content=None),
+                                                            finish_reason=finish_reason)])
+
+        async def close(self):
+            pass
+
+    class Provider(llm_service.LLMService):
+        def has_credentials(self):
+            return True
+
+        async def _request(self, messages, *, stream=False, **kwargs):
+            calls.append(messages)
+            if stream:
+                return Stream()
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=answer),
+                                                            finish_reason=finish_reason)], usage=None)
+
+    monkeypatch.setattr(scoped.processor, "llm_factory", Provider)
+    text = ("Your policy number is XY123. This is your insurance schedule." if supported else
+            "Your policy number appears on the policy schedule. The schedule identifies each contract.")
+    doc = ready(scoped, text=text)
+    response = ask(scoped, [doc], question="What is my policy number?", stream=stream)
+    assert response.status_code == 200
+    events = ([json.loads(line[5:]) for line in response.text.splitlines() if line.startswith("data:")]
+              if stream else [])
+    final = events[-1] if stream else response.json()
+    assert calls
+    assert "EVIDENCE:" not in response.text
+    assert final["answer_kind"] == expected
+    if expected == "answer":
+        assert final["retrieved_chunks"]
+        assert "XY123" in final["answer"]
+        return
+    if expected == "llm_unavailable":
+        assert "XY123" not in final["answer"]
+        if stream:
+            assert final["type"] == "end" and final["success"] is False
+            assert any(event["type"] == "token" for event in events) == (output == "truncated")
+        return
+    assert final["retrieved_chunks"] == []
+    assert not any(event["type"] in {"context", "token"} for event in events)
+    history = scoped.client.get(f"/api/v1/queries/history/{final['query_id']}").json()
+    assert history["answer_kind"] == "refusal" and history["metadata"]["retrieved_chunks"] == []
+
+
 @pytest.mark.parametrize('endpoint', ['ask', 'batch'])
 @pytest.mark.parametrize('scope', ['missing', None, [], [0], [True], ['1']])
 def test_scope_is_required_and_strict_before_model_or_stream(scoped, endpoint, scope):
@@ -292,3 +425,26 @@ def test_document_directed_comparison_takes_priority_over_explanation(question):
     from app.models.schemas import QueryRequest
     from app.services.query_mode import resolve_mode
     assert resolve_mode(QueryRequest(question=question, document_ids=[1, 2])) == 'compare'
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_million_token_budget_releases_same_long_bilingual_evidence(scoped, monkeypatch, stream):
+    monkeypatch.setattr(LocalEncoderFake, "max_input_tokens", 512)
+    text = "等待期为九十日，意外事故不适用，其他保险责任和除外条件仍适用。"
+    pages = [f"第{i}项 等待期\n" + "\n".join([text] * 8) for i in range(8)]
+    doc = ready(scoped, pages=pages)
+    def final(response):
+        if not stream:
+            return response.json()
+        return next(json.loads(line[6:]) for line in response.text.splitlines()
+                    if line.startswith("data: ") and json.loads(line[6:]).get("type") == "end")
+    monkeypatch.setattr(settings, "GENERATION_CONTEXT_TOKENS", 8192)
+    before = final(ask(scoped, [doc], question="等待期多久？", stream=stream))
+    assert before["answer_kind"] == "clarification"
+    assert not Generator.contexts
+    monkeypatch.setattr(settings, "GENERATION_CONTEXT_TOKENS", 1_000_000)
+    after = final(ask(scoped, [doc], question="等待期多久？", stream=stream))
+    assert after["answer_kind"] == "answer"
+    assert after["document_ids"] == [doc]
+    assert {c["document_id"] for c in after["retrieved_chunks"]} == {doc}
+    assert Generator.contexts

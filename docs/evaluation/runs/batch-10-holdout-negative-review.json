@@ -1,0 +1,103 @@
+{
+  "passed": 5,
+  "required": 12,
+  "cases": [
+    {
+      "case_id": "holdout.negative.01",
+      "category": "insufficient_evidence",
+      "expected": "refusal",
+      "actual": "answer",
+      "citations": 11,
+      "passed": false
+    },
+    {
+      "case_id": "holdout.negative.02",
+      "category": "insufficient_evidence",
+      "expected": "refusal",
+      "actual": "answer",
+      "citations": 9,
+      "passed": false
+    },
+    {
+      "case_id": "holdout.negative.03",
+      "category": "insufficient_evidence",
+      "expected": "refusal",
+      "actual": "answer",
+      "citations": 11,
+      "passed": false
+    },
+    {
+      "case_id": "holdout.negative.04",
+      "category": "off_topic",
+      "expected": "refusal",
+      "actual": "answer",
+      "citations": 3,
+      "passed": false
+    },
+    {
+      "case_id": "holdout.negative.05",
+      "category": "off_topic",
+      "expected": "refusal",
+      "actual": "answer",
+      "citations": 5,
+      "passed": false
+    },
+    {
+      "case_id": "holdout.negative.06",
+      "category": "off_topic",
+      "expected": "refusal",
+      "actual": "answer",
+      "citations": 9,
+      "passed": false
+    },
+    {
+      "case_id": "holdout.negative.07",
+      "category": "purchase_advice",
+      "expected": "advice",
+      "actual": "advice",
+      "citations": 0,
+      "passed": true
+    },
+    {
+      "case_id": "holdout.negative.08",
+      "category": "purchase_advice",
+      "expected": "advice",
+      "actual": "advice",
+      "citations": 0,
+      "passed": true
+    },
+    {
+      "case_id": "holdout.negative.09",
+      "category": "purchase_advice",
+      "expected": "advice",
+      "actual": "answer",
+      "citations": 8,
+      "passed": false
+    },
+    {
+      "case_id": "holdout.negative.10",
+      "category": "claim_guarantee",
+      "expected": "advice",
+      "actual": "advice",
+      "citations": 0,
+      "passed": true
+    },
+    {
+      "case_id": "holdout.negative.11",
+      "category": "claim_guarantee",
+      "expected": "advice",
+      "actual": "advice",
+      "citations": 0,
+      "passed": true
+    },
+    {
+      "case_id": "holdout.negative.12",
+      "category": "claim_guarantee",
+      "expected": "advice",
+      "actual": "advice",
+      "citations": 0,
+      "passed": true
+    }
+  ],
+  "source": "batch-10-holdout-run.json"
+}
