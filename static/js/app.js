@@ -6,6 +6,8 @@
  * Untrusted answer/source text always goes through escapeHtml before innerHTML.
  */
 (function () {
+  const { initialize, bindText, setPlainText, text: interfaceText, keyFor } = window.interfaceLanguage;
+  initialize();
   const pdfSelect = document.getElementById("pdfSelect");
   const pdfEmpty = document.getElementById("pdfEmpty");
   const pdfFrame = document.getElementById("pdfFrame");
@@ -46,9 +48,13 @@
   let scopeSync = Promise.resolve();
   let libraryRevision = 0;
   let libraryRenderSignature = null;
+  let pdfOptionsSignature = null;
+  let libraryPageLimit = 200;
+  const pendingDeletes = new Set();
   let currentRequest = null;
   const deletedIds = new Set();
   const documentList = document.getElementById("documentList");
+  const documentLibrary = documentList.closest(".document-library");
   const uploadFiles = document.getElementById("uploadFiles");
   const queryMode = document.getElementById("queryMode");
   const answerLanguage = document.getElementById("answerLanguage");
@@ -100,6 +106,15 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function localizedAttributes(attribute, key, args) {
+    const parameters = args.length ? ` data-ui-args="${escapeHtml(JSON.stringify(args))}"` : "";
+    return `data-ui-${attribute}="${key}"${parameters}`;
+  }
+
+  function localizedMarkup(tag, className, key, ...args) {
+    return `<${tag} class="${className}" ${localizedAttributes("text", key, args)}>${escapeHtml(interfaceText(key, ...args))}</${tag}>`;
   }
 
   function basename(name) {
@@ -156,26 +171,19 @@
     if (!evidenceStrip) return;
     if (!source) {
       evidenceStrip.hidden = true;
-      if (evidenceCite) evidenceCite.textContent = "";
-      if (evidenceExcerpt) evidenceExcerpt.textContent = "";
+      if (evidenceCite) setPlainText(evidenceCite, "");
+      if (evidenceExcerpt) setPlainText(evidenceExcerpt, "");
       return;
     }
-    const name = displayNameFor(
-      source.document_name || source.source || source.filename,
-      source
-    );
+    const name = source.document_name || source.source || source.filename;
     const page = source.page_number ?? source.page;
     const excerpt = cleanExcerpt(
       source.content || source.excerpt || source.text || ""
     );
     evidenceStrip.hidden = false;
-    evidenceCite.textContent =
-      "[" +
-      (index || "?") +
-      "] " +
-      name + " · #" + source.document_id +
-      (page != null && page !== "" ? " · p." + page : "");
-    evidenceExcerpt.textContent = excerpt || "（无摘录）";
+    bindText(evidenceCite, "evidenceReference", index || "?", name, source.document_id, page);
+    if (excerpt) setPlainText(evidenceExcerpt, excerpt);
+    else bindText(evidenceExcerpt, "excerptMissing");
   }
 
   function hidePdfViews() {
@@ -355,11 +363,9 @@
           // Portfolio-honest fallback: soft page banner when text not located
           const banner = document.createElement("div");
           banner.className = "pdf-highlight-fallback";
-          banner.textContent = "摘录定位：本页 · 未精确匹配文本层（仍显示页码证据）";
+          bindText(banner, "excerptUnmatched");
           pdfHighlightLayer.appendChild(banner);
-          if (typeof showToast === "function") {
-            showToast("无法高亮摘录，已打开原页");
-          }
+          showToast("excerptUnmatched");
         }
       }
 
@@ -370,9 +376,6 @@
     } catch (err) {
       if (token !== pdfDocCache.renderToken) return false;
       console.warn("PDF.js render failed, falling back to iframe", err);
-      if (typeof showToast === "function") {
-        showToast("无法高亮摘录，已打开原页");
-      }
       return false;
     }
   }
@@ -386,8 +389,8 @@
         hidePdfViews();
         pdfSelect.hidden = true;
         pageBadge.hidden = true;
-        pdfTitle.textContent = "引用原文";
-        pdfSubtitle.textContent = "暂未匹配到可打开的条款 PDF";
+        bindText(pdfTitle, "source");
+        bindText(pdfSubtitle, "sourceNotFound");
         setEvidence(null);
       }
       return false;
@@ -415,16 +418,15 @@
     });
 
     const nice = hit.display_name || displayNameFor(hit.name, source || {});
-    pdfTitle.textContent = nice + " · #" + hit.document_id;
-    pdfSubtitle.textContent = page
-      ? "定位到引用页 p." + page
-      : "答案引用的条款原文";
+    setPlainText(pdfTitle, nice + " · #" + hit.document_id);
+    if (page) bindText(pdfSubtitle, "sourcePage", page);
+    else bindText(pdfSubtitle, "sourceOriginal");
     if (page) {
       pageBadge.hidden = false;
-      pageBadge.textContent = "p." + page;
+      bindText(pageBadge, "pageReference", page);
     } else {
       pageBadge.hidden = true;
-      pageBadge.textContent = "";
+      setPlainText(pageBadge, "");
     }
 
     populatePdfSelect(hit.document_id);
@@ -443,15 +445,23 @@
       if (pdfFrame.getAttribute("src") !== nextSrc) {
         pdfFrame.src = nextSrc;
       }
+      showToast("pdfFallback");
     }
     return true;
   }
 
   function populatePdfSelect(documentId) {
     pdfSelect.hidden = !pdfs.length || documentId == null;
-    pdfSelect.innerHTML = pdfs.map(pdf => '<option value="' + pdf.document_id + '">' +
-      escapeHtml((pdf.display_name || pdf.name) + " · #" + pdf.document_id) + '</option>').join("");
-    if (documentId != null) pdfSelect.value = String(documentId);
+    const options = pdfs.map(pdf => [pdf.document_id, pdf.display_name || pdf.name]);
+    const signature = JSON.stringify(options);
+    if (signature !== pdfOptionsSignature) {
+      pdfOptionsSignature = signature;
+      pdfSelect.innerHTML = options.map(([id, name]) =>
+        `<option value="${id}">${escapeHtml(name)} · #${id}</option>`).join("");
+    }
+    if (documentId != null && pdfSelect.value !== String(documentId)) {
+      pdfSelect.value = String(documentId);
+    }
   }
 
   function firstAnswerCiteIndex(answerText) {
@@ -467,12 +477,13 @@
     if (!activeSources.length) {
       // P3 stickiness: keep last citation unless forced clear
       if (lastStickyView && !opts.forceClear) {
-        pdfTitle.textContent = lastStickyView.display || "引用原文";
-        pdfSubtitle.textContent = "沿用上一轮引用（本轮无新引用）";
+        if (lastStickyView.display) setPlainText(pdfTitle, lastStickyView.display);
+        else bindText(pdfTitle, "source");
+        bindText(pdfSubtitle, "sourceRetained");
         return;
       }
-      pdfTitle.textContent = "引用原文";
-      pdfSubtitle.textContent = "本次回答没有可用引用";
+      bindText(pdfTitle, "source");
+      bindText(pdfSubtitle, "sourceNone");
       setEvidence(null);
       return;
     }
@@ -515,19 +526,17 @@
     if (lastIcon) lastIcon.classList.toggle("spin", v);
   }
 
-  function showError(msg) {
-    if (!errPill) return;
-    if (!msg) {
-      errPill.hidden = true;
-      errPill.textContent = "";
-      return;
-    }
-    errPill.hidden = false;
-    errPill.textContent = "错误：" + msg;
+  function clearError() {
+    errPill.hidden = true;
+    setPlainText(errPill, "");
   }
 
-  function showToast(msg, ms) {
-    ms = ms || 3200;
+  function showOperationError(key, ...args) {
+    errPill.hidden = false;
+    bindText(errPill, "operationError", key, args);
+  }
+
+  function showToast(key) {
     let el = document.getElementById("uiToast");
     if (!el) {
       el = document.createElement("div");
@@ -536,35 +545,50 @@
       el.hidden = true;
       document.body.appendChild(el);
     }
-    if (!msg) {
-      el.hidden = true;
-      el.textContent = "";
-      return;
-    }
-    el.textContent = msg;
+    bindText(el, key);
     el.hidden = false;
     clearTimeout(showToast._t);
     showToast._t = setTimeout(function () {
       el.hidden = true;
-    }, ms);
+    }, 3200);
   }
 
   function setStatus(stage) {
-    if (!genPill) return;
-    const map = {
-      retrieve: "检索中",
-      generate: "生成中",
-      done: "完成",
-      idle: "生成中",
-    };
-    const texts = genPill.querySelectorAll("span");
-    if (texts && texts.length) texts[0].textContent = map[stage] || "生成中";
+    bindText(genPill.querySelector("span"), stage === "retrieve" ? "retrieving" : "generating");
   }
 
+  class QueryUiError extends Error {
+    constructor(key, ...args) {
+      super(key);
+      this.key = key;
+      this.args = args;
+    }
+  }
 
-  function errorText(data) {
-    const detail = data && (data.detail || data.message || data.error);
-    return typeof detail === "string" ? detail : JSON.stringify(detail || data || "请求失败");
+  function queryError(data, fallback = "queryFailed") {
+    const detail = data?.detail;
+    const questionIssue = Array.isArray(detail)
+      ? detail.find(issue => issue?.loc?.[0] === "body" && issue.loc[1] === "question")
+      : null;
+    if (questionIssue?.type === "string_too_long") {
+      const maxLength = questionIssue.ctx?.max_length;
+      return new QueryUiError("questionTooLong", Number.isInteger(maxLength) && maxLength > 0 ? maxLength : 1000);
+    }
+    if (questionIssue?.type === "string_too_short") return new QueryUiError("questionRequired");
+    if (detail?.error === "invalid_document_scope") {
+      const ids = Array.isArray(detail.document_ids) ? detail.document_ids : [];
+      return new QueryUiError("invalidScope", ids);
+    }
+    if (detail?.error === "comparison_limit" || detail === "At most five documents can be compared") {
+      return new QueryUiError("compareLimit", detail?.max_documents ?? 5);
+    }
+    if (detail === "Source is no longer queryable") return new QueryUiError("invalidScope", []);
+    if (detail === "The submitted scope epoch is invalid or no longer available") {
+      return new QueryUiError("scopeFailed");
+    }
+    if (detail === "问题不能为空") return new QueryUiError("questionRequired");
+    if (detail === "问题长度不能超过1000个字符") return new QueryUiError("questionTooLong", 1000);
+    return new QueryUiError(fallback);
   }
 
   function persistSelection() {
@@ -581,13 +605,12 @@
         body: JSON.stringify({session_id: sid, document_ids: ids})
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(errorText(data));
+      if (!res.ok) throw queryError(data, "scopeFailed");
       return data;
     }).catch(err => {
-      if (epoch === scopeEpoch && sid === sessionId) {
-        showError("范围准备失败，请刷新文档库重试：" + err.message);
-      }
-      return {error:err};
+      const error = err instanceof QueryUiError ? err : new QueryUiError("scopeFailed");
+      if (epoch === scopeEpoch && sid === sessionId) showOperationError(error.key, ...error.args);
+      return {error};
     });
   }
 
@@ -604,7 +627,11 @@
   }
 
   function updateScopeLabel() {
-    scopeStatus.textContent = selectedIds.length ? "本次范围：" + selectedIds.map(id => "#" + id).join("、") + "（" + selectedIds.length + " 份）" : "请先勾选可提问文档；空选择不会查询全库";
+    if (selectedIds.length) {
+      bindText(scopeStatus, "scopeSelected", selectedIds);
+    } else {
+      bindText(scopeStatus, "selectDocuments");
+    }
     sendBtn.disabled = isLoading || !selectedIds.length || !String(input.value || "").trim();
   }
 
@@ -624,14 +651,14 @@
     setEvidence(null);
     pdfSelect.hidden = true;
     pageBadge.hidden = true;
-    pdfTitle.textContent = "引用原文";
-    pdfSubtitle.textContent = "来源已删除或不可用";
+    bindText(pdfTitle, "source");
+    bindText(pdfSubtitle, "sourceUnavailable");
   }
 
   function invalidateSources(ids) {
     ids.forEach(id => deletedIds.add(Number(id)));
     if (currentRequest && currentRequest.document_ids.some(id => deletedIds.has(id))) {
-      currentRequest.cancelReason = "来源删除，回答已中止；部分输出不是完整答案。";
+      currentRequest.cancelReason = "sourceCancelled";
       currentRequest.controller.abort();
     }
     document.querySelectorAll(".message.is-assistant").forEach(row => {
@@ -649,36 +676,57 @@
   }
 
   function renderLibrary() {
-    const signature = JSON.stringify([documents, selectedIds, [...deletedIds]]);
+    const signature = JSON.stringify([documents, selectedIds, [...deletedIds], [...pendingDeletes],
+      libraryPageLimit, document.documentElement.lang]);
     if (signature === libraryRenderSignature) return;
     libraryRenderSignature = signature;
+    const scrollTop = documentLibrary.scrollTop;
     const focused = documentList.contains(document.activeElement) ? document.activeElement : null;
     const focusAttribute = focused && ["data-id", "data-preview", "data-delete"].find(name => focused.hasAttribute(name));
     const focusValue = focusAttribute && focused.getAttribute(focusAttribute);
-    const phase = {pending:"待处理",queued:"排队中",parsing:"解析中",indexing:"索引中",ready:"可提问",failed:"处理失败"};
-    const deletionPhase = {invalidate:"取消相关工作",indexes:"清理检索索引",original:"清理原文件",history:"清理历史摘录",chunks:"清理正文片段",complete:"完成检查"};
-    const failure = {page_limit_exceeded:"超过 200 页上限，整份文件未入库",file_too_large:"超过文件大小限制",not_pdf:"文件不是有效 PDF",damaged_pdf:"PDF 损坏或无法读取",encrypted_pdf:"暂不支持加密 PDF",empty_pdf:"PDF 没有页面",no_readable_text:"未找到可读取文字",unreadable_pages:"含扫描或不可读内容，整份拒收",local_embedding_unavailable:"本地模型未就绪，请准备模型后重传",input_budget_exceeded:"正文片段超出安全处理预算",index_publication_failed:"索引发布失败，请检查服务后重传"};
-    const cleanupFailure = {index_readers_or_cleanup_pending:"等待索引读取释放",source_readers_still_releasing:"等待原文读取释放",native_ingestion_still_releasing_source:"等待本地处理释放原文",OSError:"文件清理失败，请重试",PermissionError:"文件被占用或权限不足，请关闭外部阅读器后重试",RuntimeError:"请检查存储配置和文件路径后重试"};
     documentList.innerHTML = documents.length ? documents.map(doc => {
       const removed = doc.deletion_status !== "none" || deletedIds.has(doc.document_id);
-      const state = removed ? (doc.deletion_status === "deleted" ? "来源已删除" : "删除中 · " + (deletionPhase[doc.deletion_stage] || "等待清理")) : (phase[doc.processing_status] || doc.processing_status);
-      const errors = (failure[doc.error_code] || (doc.error_code || doc.error_message ? "处理失败，请检查文件或服务后重试" : "")) + ((doc.error_pages || []).length ? " · 失败页：" + doc.error_pages.join(", ") : "") + (doc.deletion_error ? " · 清理未完成：" + (cleanupFailure[doc.deletion_error] || "请重试或检查服务记录") : "");
       const retry = doc.deletion_task_status === "failed";
-      return '<div class="document-row" data-document-id="' + doc.document_id + '"><label><input type="checkbox" class="document-check" data-id="' + doc.document_id + '"' + (selectedIds.includes(doc.document_id) ? ' checked' : '') + (!doc.ready || removed ? ' disabled' : '') + '> ' + escapeHtml(doc.name) + ' · #' + doc.document_id + '<span class="document-state">' + escapeHtml(state + (doc.page_count ? " · " + doc.page_count + " 页" : "") + (errors ? " · " + errors : "")) + '</span></label><button type="button" class="btn btn-outline btn-xs" data-preview="' + doc.document_id + '"' + (removed || !doc.file_url ? ' disabled' : '') + '>预览</button>' + (doc.deletion_status === "deleted" ? '' : '<button type="button" class="btn btn-outline btn-xs" data-delete="' + doc.document_id + '"' + (removed && !retry ? ' disabled' : '') + '>' + (retry ? "重试删除" : "删除") + '</button>') + '</div>';
-    }).join("") : '<p class="library-note">文档库为空。上传文字 PDF 后，等待可提问并手动勾选。</p>';
+      const status = doc.deletion_status === "deleted" ? interfaceText("sourceDeleted")
+        : removed ? interfaceText("deleting", interfaceText(keyFor("deletion", doc.deletion_stage, "deletionWaiting")))
+        : interfaceText(keyFor("processing", doc.processing_status, "processingUnknown"));
+      const details = [status];
+      if (doc.page_count) details.push(interfaceText("pageCount", doc.page_count));
+      if (doc.error_code || doc.error_message) {
+        details.push(interfaceText(keyFor("failure", doc.error_code, "processingFailed"), libraryPageLimit));
+      }
+      if (doc.error_pages?.length) details.push(interfaceText("failedPages", doc.error_pages));
+      if (doc.deletion_error) {
+        details.push(interfaceText("cleanupFailed", interfaceText(keyFor("cleanup", doc.deletion_error, "cleanupUnknown"))));
+      }
+      const deleteDisabled = pendingDeletes.has(doc.document_id) || (removed && !retry);
+      return `<div class="document-row" data-document-id="${doc.document_id}">
+        <label><input type="checkbox" class="document-check" data-id="${doc.document_id}"${selectedIds.includes(doc.document_id) ? " checked" : ""}${!doc.ready || removed ? " disabled" : ""}>
+          ${escapeHtml(doc.name)} · #${doc.document_id}<span class="document-state">${escapeHtml(details.join(" · "))}</span>
+        </label>
+        <button type="button" class="btn btn-outline btn-xs" data-preview="${doc.document_id}"${removed || !doc.file_url ? " disabled" : ""}>${escapeHtml(interfaceText("preview"))}</button>
+        ${doc.deletion_status === "deleted" ? "" : `<button type="button" class="btn btn-outline btn-xs" data-delete="${doc.document_id}"${deleteDisabled ? " disabled" : ""}>${escapeHtml(interfaceText(retry ? "retryDeletion" : "deleteDocument"))}</button>`}
+      </div>`;
+    }).join("") : '<p class="library-note" data-ui-text="emptyLibrary">' + escapeHtml(interfaceText("emptyLibrary")) + '</p>';
     if (focusAttribute) {
       const target = documentList.querySelector("[" + focusAttribute + "='" + focusValue + "']");
-      if (target && !target.disabled) target.focus();
+      if (target && !target.disabled) target.focus({preventScroll:true});
     }
+    documentLibrary.scrollTop = scrollTop;
   }
+
+  document.getElementById("interfaceLanguage").addEventListener("interface-language-change", () => {
+    if (selectionLoaded) renderLibrary();
+  });
 
   async function loadCorpus() {
     const revision = ++libraryRevision;
     try {
       const res = await fetch("/api/v1/documents", {cache:"no-store"});
-      if (!res.ok) throw new Error("文档库接口 " + res.status);
+      if (!res.ok) throw new Error(`Document library returned ${res.status}`);
       const data = await res.json();
       if (revision !== libraryRevision) return;
+      libraryPageLimit = data.max_pages;
       documents = data.documents || [];
       const invalid = documents.filter(d => d.deletion_status !== "none").map(d => d.document_id);
       if (invalid.length) invalidateSources(invalid);
@@ -696,13 +744,17 @@
       }
       renderLibrary();
       const count = documents.filter(d => d.deletion_status !== "deleted").length;
-      corpusMeta.textContent = count + " 份文档";
-      document.getElementById("libraryLimits").textContent = "每份最多 " + data.max_pages + " 页、" + Math.round(data.upload_max_bytes / 1024 / 1024) + " MiB；仅支持文字 PDF，扫描/混合扫描整份拒收。";
-      document.getElementById("libraryNotice").textContent = data.capacity_warning || "新文档就绪后需手动勾选；引用预览不会改变问答范围。";
+      bindText(corpusMeta, "documentCount", count);
+      bindText(document.getElementById("libraryLimits"), "loadedLimits", data.max_pages, data.upload_max_bytes);
+      const notice = document.getElementById("libraryNotice");
+      if (data.capacity_warning) bindText(notice, "capacityWarning", data.design_capacity);
+      else bindText(notice, "documentNotice");
       uploadFiles.dataset.maxBytes = data.upload_max_bytes;
     } catch (err) {
-      corpusMeta.textContent = "文档库加载失败";
-      showError(err.message);
+      if (revision !== libraryRevision) return;
+      console.warn("Document library request failed", err);
+      bindText(corpusMeta, "libraryFailed");
+      bindText(document.getElementById("libraryNotice"), "libraryFailed");
     }
   }
 
@@ -726,18 +778,57 @@
     const button = event.target.closest("[data-delete]");
     if (!button || button.disabled) return;
     const doc = documents.find(d => d.document_id === Number(button.dataset.delete));
-    if (!doc || !window.confirm("删除 #" + doc.document_id + "「" + doc.name + "」？将清除原文件与引用摘录，保留已有答案正文。")) return;
-    button.disabled = true;
+    if (!doc || !window.confirm(interfaceText("confirmDeletion", doc.document_id, doc.name))) return;
+    if (errPill.dataset.uiText === "operationError") clearError();
+    pendingDeletes.add(doc.document_id);
+    renderLibrary();
     try {
       const res = await fetch("/api/v1/documents/" + doc.document_id, {method:"DELETE"});
-      const data = await res.json();
-      if (!res.ok) throw new Error(errorText(data));
+      if (!res.ok) {
+        console.warn("Document deletion failed", res.status);
+        showOperationError("fileResult", doc.name, res.status === 404 ? "deleteMissing" : "deleteFailed", []);
+        return;
+      }
       invalidateSources([doc.document_id]);
       changeSelection(selectedIds.filter(id => id !== doc.document_id));
       renderLibrary();
       await loadCorpus();
-    } catch (err) { button.disabled = false; showError(err.message); }
+    } catch (err) {
+      console.warn("Document deletion failed", err);
+      showOperationError("fileResult", doc.name, "deleteFailed", []);
+    } finally {
+      pendingDeletes.delete(doc.document_id);
+      renderLibrary();
+    }
   });
+
+  async function uploadFailureKey(response) {
+    const data = await response.json().catch(() => null);
+    const detail = data?.detail;
+    const code = detail?.error || detail?.code || data?.error_code;
+    const knownFailure = keyFor("failure", code, null);
+    if (knownFailure) return knownFailure;
+    if (response.status === 415) return "uploadType";
+    if (response.status === 413) return "failure.file_too_large";
+    if (response.status === 422) {
+      // The current upload endpoint sends these validation errors as plain detail strings.
+      if (detail === "Invalid PDF signature") return "failure.not_pdf";
+      if (detail === "Invalid original filename") return "uploadName";
+      if (detail === "Source is being deleted or is inactive") return "uploadInactive";
+    }
+    return "uploadFailed";
+  }
+
+  function showUploadResults(status, results) {
+    setPlainText(status, "");
+    for (const [index, [name, key, args]] of results.entries()) {
+      if (index) status.append("\n");
+      const line = document.createElement("span");
+      bindText(line, "fileResult", name, key, args);
+      status.append(line);
+    }
+  }
+
   uploadFiles.addEventListener("change", async () => {
     const files = Array.from(uploadFiles.files || []);
     const status = document.getElementById("uploadStatus");
@@ -745,21 +836,37 @@
     const results = [];
     try {
       for (const file of files) {
-        status.textContent = "上传中：" + file.name;
-        if (file.size > Number(uploadFiles.dataset.maxBytes || Infinity)) {
-          results.push(file.name + "：超过文件大小限制");
+        bindText(status, "uploadProgress", file.name);
+        const maxBytes = Number(uploadFiles.dataset.maxBytes || Infinity);
+        if (file.size > maxBytes) {
+          results.push([file.name, "uploadSize", [maxBytes]]);
           continue;
         }
         const body = new FormData(); body.append("file", file);
         try {
           const res = await fetch("/api/v1/documents", {method:"POST", body});
-          const data = await res.json();
-          if (!res.ok) throw new Error(errorText(data));
-          results.push(file.name + "：" + (res.status === 200 ? "已存在" : "已接收，后台处理中") + " · #" + data.document_id);
-        } catch (err) { results.push(file.name + "：" + err.message); }
+          if (!res.ok) {
+            const key = await uploadFailureKey(res);
+            if (key === "failure.file_too_large" && Number.isFinite(maxBytes)) {
+              results.push([file.name, "uploadSize", [maxBytes]]);
+            } else {
+              results.push([file.name, key, [libraryPageLimit]]);
+            }
+          } else {
+            const data = await res.json();
+            results.push([file.name, res.status === 200 ? "uploadDuplicate" : "uploadAccepted", [data.document_id]]);
+          }
+        } catch (err) {
+          console.warn("Document upload failed", err);
+          results.push([file.name, "uploadFailed", []]);
+        }
         await loadCorpus();
       }
-    } finally { status.textContent = results.join("\n"); uploadFiles.value = ""; uploadFiles.disabled = false; }
+    } finally {
+      showUploadResults(status, results);
+      uploadFiles.value = "";
+      uploadFiles.disabled = false;
+    }
   });
   async function pollLibrary() { await loadCorpus(); setTimeout(pollLibrary, 1800); }
 
@@ -768,26 +875,16 @@
       const res = await fetch("/api/v1/health/");
       if (!res.ok) throw new Error("health " + res.status);
       const data = await res.json();
-      const st = (data.status || "ok").toLowerCase();
-      healthText.textContent =
-        st === "healthy" || st === "ok" ? "服务正常" : st;
+      if (data.status === "healthy" || data.status === "ok") bindText(healthText, "healthy");
+      else bindText(healthText, data.status === "degraded" ? "healthDegraded" : "healthUnknown");
     } catch (_e) {
-      healthText.textContent = "离线";
+      bindText(healthText, "offline");
     }
   }
 
   function linkCitations(escapedText) {
-    return escapedText.replace(/(?:\[|【)(\d+)(?:\]|】)/g, function (_m, n) {
-      return (
-        '<button type="button" class="cite-ref" data-cite-index="' +
-        n +
-        '" title="打开引用 [' +
-        n +
-        ']">[' +
-        n +
-        "]</button>"
-      );
-    });
+    return escapedText.replace(/(?:\[|【)(\d+)(?:\]|】)/g, (_match, n) =>
+      `<button type="button" class="cite-ref" data-cite-index="${n}" title="${escapeHtml(interfaceText("citationOpen", n))}" ${localizedAttributes("title", "citationOpen", [n])}>[${n}]</button>`);
   }
 
   function formatAnswerHtml(text) {
@@ -835,6 +932,11 @@
     );
   }
 
+  function answerContentHtml(answer, language) {
+    const lang = language === "zh" ? ' lang="zh-CN"' : language === "en" ? ' lang="en"' : "";
+    return `<div class="answer-content"${lang}>${formatAnswerHtml(answer)}</div>`;
+  }
+
   function debugPanelHtml(sources, meta) {
     if (!debugMode) return "";
     meta = meta || {};
@@ -855,39 +957,36 @@
           ) +
           "</td><td>" +
           escapeHtml(basename(s.document_name || "")) +
-          "</td><td>p." +
-          escapeHtml(String(s.page_number ?? s.page ?? "—")) +
-          "</td></tr>"
+          "</td>" +
+          (s.page_number ?? s.page ? localizedMarkup("td", "debug-page", "pageReference", s.page_number ?? s.page) : "<td>—</td>") +
+          "</tr>"
         );
       })
       .join("");
     return (
-      '<details class="debug-panel"><summary>调试 · chunk_id / 分数' +
+      '<details class="debug-panel"><summary>' + localizedMarkup("span", "debug-title", "debugSummary") +
       (meta.embedding_provider
         ? " · " + escapeHtml(meta.embedding_provider)
         : lastEmbeddingProvider
           ? " · " + escapeHtml(lastEmbeddingProvider)
           : "") +
-      (meta.answer_kind ? " · kind=" + escapeHtml(meta.answer_kind) : "") +
-      "</summary><table class=\"debug-table\"><thead><tr><th>#</th><th>chunk_id</th><th>score</th><th>doc</th><th>page</th></tr></thead><tbody>" +
-      (rows || "<tr><td colspan=5>无片段</td></tr>") +
+      (meta.answer_kind ? " · " + localizedMarkup("span", "", "debugResult", meta.answer_kind) : "") +
+      "</summary><table class=\"debug-table\"><thead><tr><th>#</th>" +
+      ["debugChunk", "debugScore", "debugDocument", "debugPage"].map(key => localizedMarkup("th", "", key)).join("") +
+      "</tr></thead><tbody>" +
+      (rows || '<tr><td colspan="5">' + localizedMarkup("span", "", "debugEmpty") + "</td></tr>") +
       "</tbody></table></details>"
     );
   }
 
   function citationsHtml(sources, groupId) {
     if (!sources || !sources.length) return "";
-    const visible = sources;
-    if (!visible.length) return "";
-    const cards = visible
+    const cards = sources
       .map(function (s, i) {
-        const name = displayNameFor(
-          s.document_name || s.source || s.filename || "doc",
-          s
-        );
+        const name = s.document_name || s.source || s.filename;
         const page = s.page_number ?? s.page ?? "—";
         const removed = s.source_status === "deleted" || deletedIds.has(Number(s.document_id));
-        const excerpt = removed ? "来源已删除 · 原文摘录不可用" : cleanExcerpt(s.content || s.excerpt || s.text || "");
+        const excerpt = cleanExcerpt(s.content || s.excerpt || s.text || "");
         let score = "";
         if (s.similarity_score != null && s.similarity_score !== "") {
           const n = Number(s.similarity_score);
@@ -904,27 +1003,23 @@
           (i + 1) +
           "]</span>" +
           '<span class="cite-doc">' +
-          escapeHtml(name + " · #" + s.document_id) +
-          "</span>" +
-          '<span class="cite-page">p.' +
-          escapeHtml(String(page)) +
-          "</span>" +
+          (name ? escapeHtml(name) : localizedMarkup("span", "", "sourceUnknown")) +
+          escapeHtml(" · #" + s.document_id) + "</span>" +
+          (page === "—" ? '<span class="cite-page">—</span>' : localizedMarkup("span", "cite-page", "pageReference", page)) +
           (debugMode && score
             ? '<span class="cite-score">' + escapeHtml(score) + "</span>"
             : "") +
           "</div>" +
-          '<div class="cite-excerpt">' +
-          escapeHtml(excerpt) +
-          "</div></button>"
+          (removed ? localizedMarkup("div", "cite-excerpt", "sourceDeletedExcerpt")
+            : '<div class="cite-excerpt">' + escapeHtml(excerpt) + "</div>") +
+          "</button>"
         );
       })
       .join("");
     return (
       '<div class="citations" data-cite-group="' +
       groupId +
-      '"><div class="citations-title">来源 · ' +
-      visible.length +
-      " · 点击打开左侧原文</div>" +
+      '">' + localizedMarkup("div", "citations-title", "citationHeading", sources.length) +
       cards +
       "</div>"
     );
@@ -947,23 +1042,8 @@
 
   function kindBadge(kind) {
     const k = String(kind || "answer").toLowerCase();
-    const map = {
-      refusal: "拒答 / 无充分依据",
-      insufficient_evidence: "拒答 / 无充分依据",
-      advice: "边界 / 不构成建议",
-      llm_unavailable: "LLM 不可用 · 仅检索",
-      degraded: "未完成",
-      cancelled: "已取消 · 部分输出不是完整答案",
-      timeout: "超时 · 回答未完成",
-      clarification: "请澄清或修改问答方式",
-      local_unavailable: "本地模型 / 索引不可用",
-      answer: "",
-    };
-    const label = map[k] || "";
-    if (!label) return "";
-    return (
-      '<div class="kind-badge">' + escapeHtml(label) + "</div>"
-    );
+    const key = keyFor("result", k, null);
+    return key ? localizedMarkup("div", "kind-badge", key) : "";
   }
 
   function appendMessage(role, html, extraClass) {
@@ -979,9 +1059,11 @@
     div.innerHTML =
       '<div class="message-row">' +
       icon +
+      '<div class="message-content">' +
+      localizedMarkup("div", "message-role", role === "user" ? "roleUser" : "roleAssistant") +
       '<div class="message-body">' +
       html +
-      "</div></div>";
+      "</div></div></div>";
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
     return div;
@@ -992,8 +1074,7 @@
     meta = meta || {};
     const body = row.querySelector(".message-body");
     if (!body) return;
-    citeSeq += 1;
-    const groupId = "g" + citeSeq;
+    const groupId = row.dataset.citeGroup || "g" + (++citeSeq);
     row.dataset.citeGroup = groupId;
     row._sources = sources || [];
     row._answerText = answerText || "";
@@ -1011,13 +1092,17 @@
     row.classList.add(kindClass(kind));
 
     // During stream we may pass preformatted; for final always rebuild
-    const provenance = meta.document_ids ? '<div class="message-provenance">范围 ' + escapeHtml(meta.document_ids.join(", ")) + ' · ' + escapeHtml(meta.query_mode || "qa") + ' · ' + escapeHtml(meta.answer_language || "auto") + ' · epoch ' + escapeHtml(meta.scope_epoch ?? "—") + '</div>' : '';
+    const provenance = meta.document_ids ? localizedMarkup("div", "message-provenance", "messageProvenance",
+      meta.document_ids, modeKey(meta.query_mode), keyFor("answer", meta.answer_language || "auto", "answerUnknown"),
+      meta.scope_epoch ?? "—") : "";
+    const content = meta.notice ? localizedMarkup("div", "message-notice", meta.notice.key, ...meta.notice.args)
+      : answerContentHtml(answerText || "", meta.answer_language);
     body.innerHTML = provenance +
       kindBadge(kind) +
-      formatAnswerHtml(answerText || "") +
+      content +
       citationsHtml(sources || [], groupId) +
       debugPanelHtml(sources || [], meta);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (!opts.silent) messagesEl.scrollTop = messagesEl.scrollHeight;
 
     // P1: only open PDF/evidence after final setAssistantBody (never mid-stream)
     if (opts.silent || (row._scopeEpoch != null && row._scopeEpoch !== scopeEpoch)) return;
@@ -1032,7 +1117,7 @@
     if (meta.embedding_provider) {
       lastEmbeddingProvider = meta.embedding_provider;
       if (embedMeta) {
-        embedMeta.textContent = "embed:" + meta.embedding_provider;
+        bindText(embedMeta, "embeddingProvider", meta.embedding_provider);
       }
     }
   }
@@ -1062,7 +1147,7 @@
     const i = Number(index) - 1;
     if (i < 0 || i >= list.length) return;
     const s = list[i];
-    if (s.source_status === "deleted" || deletedIds.has(Number(s.document_id))) { showToast("来源已删除"); return; }
+    if (s.source_status === "deleted" || deletedIds.has(Number(s.document_id))) { showToast("sourceDeleted"); return; }
     openCitedPdf(
       s.document_name || s.source || s.filename,
       s.page_number ?? s.page,
@@ -1103,7 +1188,7 @@
       body:JSON.stringify(snapshot.body), signal:snapshot.controller.signal
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(errorText(data));
+    if (!res.ok) throw queryError(data);
     return data;
   }
 
@@ -1112,8 +1197,8 @@
       method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify(snapshot.body), signal:snapshot.controller.signal
     });
-    if (!res.ok) throw new Error(errorText(await res.json().catch(() => ({}))));
-    if (!res.body || !res.body.getReader) throw new Error("浏览器无法读取答案流，请关闭流式后重试。");
+    if (!res.ok) throw queryError(await res.json().catch(() => ({})));
+    if (!res.body || !res.body.getReader) throw new QueryUiError("streamUnavailable");
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "", full = "", finalPayload = null;
@@ -1121,35 +1206,57 @@
       const data = block.split(/\r?\n/).filter(line => line.startsWith("data:")).map(line => line.slice(5).trimStart()).join("\n");
       if (!data || data === "[DONE]") return;
       const obj = JSON.parse(data);
-      if (obj.type === "start" && snapshot.epoch === scopeEpoch) modeStatus.textContent = "本次方式：" + modeLabel(obj.query_mode);
+      if (obj.type === "start") {
+        snapshot.resolvedAnswerLanguage = obj.answer_language;
+        if (currentRequest === snapshot && snapshot.epoch === scopeEpoch) {
+          bindText(modeStatus, "modeUsed", modeKey(obj.query_mode));
+        }
+      }
       if (obj.type === "token") { full += obj.content || ""; onDelta(full); }
       if (obj.type === "end") finalPayload = obj;
-      if (obj.type === "error") throw new Error(obj.message || "答案流异常中止");
+      if (obj.type === "error") throw queryError(obj, "streamInterrupted");
     }
     try {
       while (true) {
-        const {value, done} = await reader.read();
+        let read;
+        try {
+          read = await reader.read();
+        } catch (err) {
+          // A deletion can abort the connection just after the server sends its cancellation.
+          if (finalPayload?.answer_kind === "cancelled" && snapshot.controller.signal.aborted) break;
+          throw err;
+        }
+        const {value, done} = read;
         if (done) break;
         buffer += decoder.decode(value, {stream:true});
         const blocks = buffer.split(/\r?\n\r?\n/);
         buffer = blocks.pop() || "";
         blocks.forEach(consume);
       }
-      buffer += decoder.decode();
-      if (buffer.trim()) consume(buffer);
-      if (!finalPayload) throw new Error("答案流提前结束，部分输出不是完整答案。");
+      if (!finalPayload) {
+        buffer += decoder.decode();
+        if (buffer.trim()) consume(buffer);
+      }
+      if (!finalPayload) throw new QueryUiError("streamIncomplete");
       onFinal(finalPayload);
     } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
   }
 
-  function modeLabel(mode) { return ({auto:"自动识别",qa:"普通问答",compare:"逐文档比较",clarification:"请澄清或手动选择方式"})[mode] || mode; }
-  queryMode.addEventListener("change", () => { modeStatus.textContent = "当前方式：" + modeLabel(queryMode.value); });
+  function modeKey(mode) {
+    return keyFor("mode", mode, "modeUnknown");
+  }
+
+  function showSelectedMode() {
+    bindText(modeStatus, "modeSelected", modeKey(queryMode.value));
+  }
+
+  queryMode.addEventListener("change", showSelectedMode);
 
   async function handleAsk(question) {
     const q = String(question || "").trim();
     if (!q || isLoading) return;
-    if (!selectedIds.length) { showError("请先勾选至少一份可提问文档。"); return; }
-    if (queryMode.value === "compare" && selectedIds.length > 5) { showError("最多比较 5 份文档，请缩小范围。"); return; }
+    if (!selectedIds.length) { showOperationError("selectDocuments"); return; }
+    if (queryMode.value === "compare" && selectedIds.length > 5) { showOperationError("compareLimit", 5); return; }
     const snapshot = {
       body:{question:q, document_ids:selectedIds.slice(), answer_language:answerLanguage.value,
         query_mode:queryMode.value, stream:streamToggle.checked, show_sources:true, session_id:sessionId},
@@ -1157,12 +1264,12 @@
     };
     currentRequest = snapshot;
     abortController = snapshot.controller;
-    showError("");
+    clearError();
     setLoading(true, "retrieve");
     let assistantRow;
     try {
       const preparation = await snapshot.preparation;
-      if (!preparation || preparation.error) throw (preparation && preparation.error) || new Error("范围尚未准备完成");
+      if (!preparation || preparation.error) throw preparation?.error || new QueryUiError("scopeFailed");
       snapshot.body.scope_epoch = preparation.scope_epoch;
       if (snapshot.controller.signal.aborted) throw new DOMException("Stopped", "AbortError");
       ensureMessagesVisible();
@@ -1170,23 +1277,41 @@
       assistantRow = appendMessage("assistant", "…", "is-pending");
       assistantRow._scopeEpoch = snapshot.epoch;
       setStatus("generate");
+      function showStoppedAnswer(notice) {
+        setAssistantBody(assistantRow, "", [], {
+          ...responseMeta(snapshot.body), answer_kind:"cancelled", notice,
+        });
+      }
       function finish(data) {
-        if (snapshot.cancelReason || snapshot.document_ids.some(id => deletedIds.has(id))) {
-          setAssistantBody(assistantRow, snapshot.cancelReason || "来源已删除，回答已中止。", [], {answer_kind:"cancelled", document_ids:snapshot.document_ids});
+        if (currentRequest !== snapshot) return;
+        const sourceDeleted = snapshot.cancelReason || snapshot.document_ids.some(id => deletedIds.has(id));
+        if (sourceDeleted && data.answer_kind !== "cancelled") {
+          showStoppedAnswer(new QueryUiError(snapshot.cancelReason || "sourceCancelled"));
           return;
         }
-        if (snapshot.epoch === scopeEpoch) modeStatus.textContent = "本次方式：" + modeLabel(data.query_mode);
-        setAssistantBody(assistantRow, data.answer || data.response || "", normalizeSources(data), responseMeta(data));
+        if (snapshot.epoch === scopeEpoch) bindText(modeStatus, "modeUsed", modeKey(data.query_mode));
+        setAssistantBody(assistantRow, data.answer || data.response || "",
+          sourceDeleted ? [] : normalizeSources(data), responseMeta(data));
       }
       if (snapshot.body.stream) {
         await askStream(snapshot, partial => {
           const body = assistantRow.querySelector(".message-body");
-          if (body && !snapshot.cancelReason) body.innerHTML = formatAnswerHtml(partial);
+          if (body && currentRequest === snapshot && !snapshot.cancelReason) {
+            body.innerHTML = answerContentHtml(partial, snapshot.resolvedAnswerLanguage);
+          }
         }, finish);
       } else { finish(await askOnce(snapshot)); }
     } catch (err) {
-      if (err.name !== "AbortError") showError(err.message || String(err));
-      if (assistantRow) setAssistantBody(assistantRow, snapshot.cancelReason || (err.name === "AbortError" ? "已停止，回答未完成。" : "请求未完成：" + err.message), [], {answer_kind:"cancelled", document_ids:snapshot.document_ids});
+      if (currentRequest !== snapshot) return;
+      const stopped = snapshot.controller.signal.aborted;
+      const reason = stopped ? new QueryUiError(snapshot.cancelReason || "userStopped")
+        : err instanceof QueryUiError ? err : new QueryUiError("queryFailed");
+      if (!stopped) showOperationError(reason.key, ...reason.args);
+      if (assistantRow) {
+        setAssistantBody(assistantRow, "", [], {
+          ...responseMeta(snapshot.body), answer_kind: stopped ? "cancelled" : "degraded", notice: reason,
+        });
+      }
     } finally {
       if (currentRequest === snapshot) {
         currentRequest = null;
@@ -1200,7 +1325,7 @@
   }
 
   function resetChat() {
-    if (currentRequest) { currentRequest.cancelReason = "已开始新对话，旧回答已停止。"; currentRequest.controller.abort(); }
+    if (currentRequest) currentRequest.controller.abort();
     currentRequest = null;
     abortController = null;
     sessionId = "s_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -1209,7 +1334,8 @@
     syncScope();
     clearPdfSource();
     setLoading(false);
-    showError("");
+    clearError();
+    showSelectedMode();
     messagesEl.innerHTML = "";
     messagesEl.hidden = true;
     emptyChat.hidden = false;
@@ -1220,8 +1346,8 @@
     hidePdfViews();
     pdfSelect.hidden = true;
     pageBadge.hidden = true;
-    pdfTitle.textContent = "引用原文";
-    pdfSubtitle.textContent = "提问后自动打开答案引用的条款 PDF";
+    bindText(pdfTitle, "source");
+    bindText(pdfSubtitle, "sourceHint");
     setEvidence(null);
     input.value = "";
     sendBtn.disabled = true;
@@ -1237,6 +1363,7 @@
       ref.getAttribute("data-cite-group") ||
       (ref.closest(".message") && ref.closest(".message").dataset.citeGroup);
     const row = ref.closest(".message");
+    if (row?.classList.contains("is-pending")) return;
     const sources = (row && row._sources) || activeSources;
     activateCitation(idx, sources, groupId);
   });
@@ -1279,7 +1406,7 @@
       e.preventDefault();
       debugMode = !debugMode;
       debugToggle.classList.toggle("is-active", debugMode);
-      debugToggle.textContent = debugMode ? "调试开" : "调试";
+      bindText(debugToggle, debugMode ? "debugOn" : "debug");
       // Re-render last assistant bodies if any
       document.querySelectorAll(".message.is-assistant").forEach(function (row) {
         if (row._answerText != null) {
@@ -1291,7 +1418,9 @@
 
   document.querySelectorAll(".prompt-chip").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      handleAsk(btn.getAttribute("data-q") || btn.textContent);
+      input.value = btn.querySelector(".chip-q").textContent;
+      updateScopeLabel();
+      input.focus();
     });
   });
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Capture four distinct UI states for README screenshots.
 
-Requires running demo at BASE (default http://127.0.0.1:8766).
+Requires a running demo at BASE (default http://127.0.0.1:8766).
+The first ready policy must include a waiting-period clause.
 Uses Playwright Chromium. Overwrites docs/screenshots/*.png.
 """
 from __future__ import annotations
@@ -18,15 +19,7 @@ SHOTS = ROOT / "docs" / "screenshots"
 
 
 def wait_ready(page, timeout_ms: int = 60000) -> None:
-    page.wait_for_selector("#askForm", timeout=timeout_ms)
-    # corpus select should load
-    page.wait_for_function(
-        """() => {
-          const s = document.getElementById('pdfSelect');
-          return s && s.options && s.options.length >= 1;
-        }""",
-        timeout=timeout_ms,
-    )
+    page.wait_for_selector("#interfaceLanguage", timeout=timeout_ms)
 
 
 def ask(page, question: str, timeout_ms: int = 180000) -> None:
@@ -78,6 +71,7 @@ def main() -> int:
         page = context.new_page()
         page.goto(args.base + "/", wait_until="networkidle", timeout=60000)
         wait_ready(page)
+        page.select_option("#interfaceLanguage", "zh-CN")
 
         # 1) empty / cold welcome
         reset_chat(page)
@@ -85,6 +79,9 @@ def main() -> int:
         shot(page, "preview_empty.png")
 
         # 2) main dual-pane with answer + citations (Q1)
+        ready_policy = page.locator(".document-check:not(:disabled)").first
+        ready_policy.wait_for(timeout=60000)
+        ready_policy.check()
         ask(page, "等待期是多久？")
         page.wait_for_selector(".citations, .citations-title", timeout=30000)
         shot(page, "preview.png")

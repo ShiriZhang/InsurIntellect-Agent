@@ -192,8 +192,12 @@ def run_workflow(browser, root, stream, report, save):
             # The browser aborts its fetch after deletion. Verify both its
             # visible terminal and the server's persisted cancellation.
             page.wait_for_function("document.getElementById('genPill').hidden")
-            visible = page.locator(".message.is-assistant").last.inner_text()
-            assert "来源删除" in visible or "来源已删除" in visible, visible
+            terminal_body = page.locator(".message.is-assistant").last.locator(".message-notice, .answer-content")
+            visible = terminal_body.inner_text()
+            assert any(text in visible for text in (
+                "The source was deleted and the answer stopped.",
+                "The answer was cancelled or its source was deleted.",
+            )), visible
             assert cancelled.wait(5) and closed.wait(5) and started_calls == [stream]
             deadline = time.monotonic() + 10
             cancelled_id = None
@@ -207,14 +211,15 @@ def run_workflow(browser, root, stream, report, save):
             assert cancelled_answer["answer_kind"] == "cancelled" and cancelled_answer["document_ids"] == ids[:2]
             assert not cancelled_answer["metadata"]["retrieved_chunks"]
             assert page.request.get(f"{url}/api/v1/documents/{first_id}/file").status == 410
-            page.wait_for_function("document.getElementById('documentList').textContent.includes('清理未完成')")
+            row = page.locator(f'[data-document-id="{first_id}"]')
+            state = row.locator(".document-state")
+            state.filter(has_text="Cleanup incomplete:").wait_for()
             record("provider_cancelled", cancelled_answer)
             result["embedding"] = ingestion.embedding.diagnostics()
 
         with serve_library(path) as (url, _, _):
             page.goto(url)
-            page.wait_for_function("document.getElementById('documentList').textContent.includes('来源已删除')",
-                                   timeout=30000)
+            state.filter(has_text="Source deleted").wait_for(timeout=30000)
             old = history(page, url, prior["query_id"])
             assert old["answer"] == prior["answer"]
             assert old["metadata"]["retrieved_chunks"]

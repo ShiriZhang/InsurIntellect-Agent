@@ -1,6 +1,7 @@
 """Loopback browser harness with a fresh managed library, real services by default."""
 from contextlib import contextmanager
 import asyncio
+from random import sample
 import socket
 import threading
 import time
@@ -21,6 +22,22 @@ from app.services.embedding_service import EmbeddingService
 from app.services.scoped_query import ScopedQueryProcessor
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def bind_browser_socket():
+    # An OS-assigned port can fall in Chromium's blocked range (for example, 6668).
+    # Bind directly in the dynamic/private range and retain the socket for Uvicorn.
+    sock = socket.socket()
+    last_error = None
+    for port in sample(range(49152, 65536), 32):
+        try:
+            sock.bind(("127.0.0.1", port))
+            return sock
+        except OSError as exc:
+            last_error = exc
+    sock.close()
+    raise RuntimeError("Could not bind a loopback port for browser tests") from last_error
+
 
 @contextmanager
 def serve_library(root, *, embedding_factory=EmbeddingService, processor=None, vectors=None):
@@ -50,9 +67,10 @@ def serve_library(root, *, embedding_factory=EmbeddingService, processor=None, v
     @app.get('/api/v1/health/')
     async def health(): return {'status':'healthy'}
     app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
+    sock = bind_browser_socket()
+    port = sock.getsockname()[1]
     previous = queries.query_service.scoped
     queries.query_service.scoped = processor or ScopedQueryProcessor()
-    sock = socket.socket(); sock.bind(('127.0.0.1',0)); port = sock.getsockname()[1]
     async def serve():
         try:
             await server.serve(sockets=[sock])

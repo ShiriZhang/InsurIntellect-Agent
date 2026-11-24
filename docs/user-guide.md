@@ -26,29 +26,43 @@ the local machine. Model downloads contain no document text or questions. Only
 the question, necessary same-scope intent context and selected evidence are sent
 to the configured generation API; the whole PDF is not uploaded there.
 
+## Choose the interface language
+
+The first visit uses **English**, regardless of your browser's language. Use the
+language menu at the top right to switch to **中文** or back to **English**. The
+same browser remembers your last choice. You can switch during an answer while
+keeping your draft, selection, open PDF page, and current request.
+
+**Answer language** is a separate control. It applies to each submitted question.
+Switching the interface updates buttons, status messages, and citation labels.
+Existing questions and answers, filenames, PDF content, and quoted evidence stay
+in their original languages.
+
 ## Empty library to a cited answer
 
-1. Upload one or several text PDFs using **上传 PDF**. Each file is accepted
+1. Upload one or several text PDFs using **Upload PDF**. Each file is accepted
    separately; other uploads can queue while a prior file is indexing. The default
    size limit is 20 MiB per file, displayed by the page and configurable. The
    200-page maximum is a hard limit. Scanned/mixed scanned or unreadable PDFs fail
    as a whole, with reason and affected pages; OCR is not provided. Blank pages
    preserve original page numbers.
-2. Wait for **可提问**, then explicitly check the documents to use. The initial
+2. Wait for **Ready**, then explicitly check the documents to use. The initial
    selection is empty. A new ready document does not join the selection. Refresh
-   restores only still-ready saved IDs; **清空选择** stays empty, including after
+   restores only still-ready saved IDs; **Clear selection** stays empty, including after
    refresh, and blocks submission. More than 50 retained documents shows a design
    capacity warning and still allows uploads.
-3. Choose answer language: follow the question, Chinese or English. The explicit
-   parameter wins over language wording inside the question. English explanations
-   keep source excerpts in their original language.
-4. Choose **普通问答** to find relevant clauses within the set; it does not promise
-   review of every document. **逐文档比较** checks each selected document, lists
+3. Under **Answer language**, choose **Follow question**, **Chinese**, or **English**.
+   Choosing Chinese or English takes priority over language instructions in the
+   question. Citation excerpts use the source language.
+4. Choose **Standard Q&A** to find relevant clauses within the selected set.
+   **Compare documents (up to 5)** checks each selected document, lists
    missing evidence individually and supports at most five documents. Ordinary QA
    can select more than five. Automatic mode displays its resolved mode; ambiguous
    intent returns clarification. Change the selector to override it.
-5. For example, select the uploaded sample and ask `What is the waiting period and
-   its accident exception?`. Streaming is on by default. Click a numbered citation
+5. Click an example to fill the editor in the current interface language. Edit it
+   if you like, then click **Send** after selecting documents. For example, ask
+   `What is the waiting period and its accident exception?`. Streaming is on by
+   default. Click a numbered citation
    to open that document ID and original page. Same filenames do not identify the
    source. The PDF preview and its dropdown never change query selection.
 
@@ -59,17 +73,17 @@ turn retrieves fresh evidence; an old assistant answer is not a fact source.
 Changing selection resets the active context, even if you change back before
 asking. The server records a new scope epoch. A question already in progress
 keeps its submitted scope and options; later results do not enter a new scope's
-context. **重置** starts a new conversation while keeping the document selection.
-**停止** stops the current request; truncated output is marked incomplete.
+context. **Reset** starts a new conversation while keeping the document selection.
+**Stop** ends the current request and marks partial output as incomplete.
 
 ## Delete and retained history
 
-Click **删除** on the specific ID/name and confirm. The document immediately leaves
+Click **Delete** on the specific ID/name and confirm. The document immediately leaves
 selection; related streaming answers stop. The UI reports deletion stage, failure
-and **重试删除**; it never shows completion before managed cleanup is finished.
+and **Retry deletion**; it never shows completion before managed cleanup is finished.
 Deletion clears the managed original, extracted text, vectors, keyword/source
 snapshots, old/temporary copies, historical citation excerpts and related context.
-Old citation cards show **来源已删除** without an excerpt or working file link.
+Old citation cards show **Source deleted** without an excerpt or working file link.
 Existing answer bodies are retained and may contain earlier quoted words/numbers;
 they do not become evidence for follow-ups. External input files, personal backups
 and provider-side copies are outside this local erasure boundary. Re-uploading

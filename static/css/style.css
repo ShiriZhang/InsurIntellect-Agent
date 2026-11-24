@@ -149,6 +149,17 @@ a {
   font-size: 0.72rem;
   color: hsl(var(--muted-foreground));
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select-trigger.interface-language {
+  flex-shrink: 0;
+  width: auto;
+}
+
+html[data-ui-localizing] body {
+  visibility: hidden;
 }
 
 /* ========== Buttons ========== */
@@ -516,9 +527,18 @@ a {
   animation: spin 1s linear infinite;
 }
 
-.message-body {
+.message-content {
   min-width: 0;
   flex: 1;
+}
+
+.message-role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.message-body {
   font-size: 0.9rem;
   line-height: 1.7;
   letter-spacing: -0.01em;
@@ -878,6 +898,11 @@ a {
 
   .control-right {
     max-width: 55%;
+  }
+
+  .empty-chat {
+    justify-content: safe center;
+    overflow-y: auto;
   }
 }
 

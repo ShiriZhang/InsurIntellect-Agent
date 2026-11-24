@@ -32,7 +32,9 @@ def main():
                 except Exception: browser=p.chromium.launch(headless=True)
                 context=browser.new_context(viewport={'width':1440,'height':1000})
                 page=context.new_page(); page.goto(url)
-                page.wait_for_function("document.getElementById('documentList').textContent.includes('文档库为空')")
+                page.get_by_text('The document library is empty.', exact=False).wait_for()
+                assert page.locator('#interfaceLanguage').input_value() == 'en'
+                assert page.locator('#sendBtn').is_disabled()
                 result['steps'].append('Empty managed library confirmed; submit disabled without selection.')
                 started=time.monotonic(); page.set_input_files('#uploadFiles',str(source))
                 print('Real upload accepted; waiting for local model ingestion.',flush=True)
@@ -63,7 +65,8 @@ def main():
                 document_id=final['document_ids'][0]
                 page.on('dialog',lambda dialog:dialog.accept()); started=time.monotonic(); page.click('[data-delete]')
                 page.wait_for_selector('.cite-card.is-deleted')
-                page.wait_for_function("document.getElementById('documentList').textContent.includes('来源已删除')",timeout=30000)
+                row = page.locator(f'[data-document-id="{document_id}"]')
+                row.locator('.document-state').filter(has_text='Source deleted').wait_for(timeout=30000)
                 assert page.request.get(url+f'/api/v1/documents/{document_id}/file').status==410
                 history=page.request.get(url+f"/api/v1/queries/history/{final['query_id']}").json()
                 assert history['answer']==final['answer']

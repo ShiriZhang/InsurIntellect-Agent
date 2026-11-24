@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InsurIntellect · 条款引用问答</title>
+  <title>InsurIntellect · Policy Clause Q&amp;A</title>
   <!--
     Visual shell from trangiabach/chat-pdf (Navbar + dual pane + tokens #1D9CFF).
     Product: ask first → cited answer → left pane follows citation PDF + evidence strip.
@@ -13,11 +13,12 @@
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" />
   <link rel="stylesheet" href="/static/fonts/fonts.css" />
   <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="/static/js/interface-language.js"></script>
 </head>
 <body>
   <header class="navbar">
     <div class="navbar-inner">
-      <a class="logo" href="/" aria-label="home">
+      <a class="logo" href="/" aria-label="Home" data-ui-aria-label="home">
         <span class="logo-icons" aria-hidden="true">
           <svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="#1D9CFF"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path fill="#fff" d="M14 2v6h6"/><path fill="#fff" d="M8 13h8v2H8zm0 4h5v2H8z"/></svg>
           <svg class="ico-sm" viewBox="0 0 24 24" width="11" height="11" fill="#1D9CFF"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
@@ -25,12 +26,16 @@
         </span>
         <span class="logo-sep">/</span>
         <span class="logo-title">InsurIntellect</span>
-        <span class="logo-sub">条款 PDF · 引用问答</span>
+        <span class="logo-sub" data-ui-text="tagline">Policy PDFs · Cited Q&amp;A</span>
       </a>
       <div class="toolbar">
-        <span id="healthText" class="toolbar-meta">检查中</span>
+        <span id="healthText" class="toolbar-meta" data-ui-text="checking">Checking service</span>
         <span id="corpusMeta" class="toolbar-meta"></span>
-        <span id="embedMeta" class="toolbar-meta" title="嵌入模型"></span>
+        <span id="embedMeta" class="toolbar-meta" title="Embedding model" data-ui-title="embedding"></span>
+        <select id="interfaceLanguage" class="select-trigger interface-language" aria-label="Interface language">
+          <option value="en" lang="en">English</option>
+          <option value="zh-CN" lang="zh-CN">中文</option>
+        </select>
       </div>
     </div>
   </header>
@@ -43,32 +48,32 @@
           <div class="control-left">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="#1D9CFF" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path fill="#fff" d="M14 2v6h6"/></svg>
             <div class="ai-picker-label">
-              <span class="ai-picker-title" id="pdfTitle">引用原文</span>
-              <span class="ai-picker-sub" id="pdfSubtitle">提问后自动打开答案引用的条款 PDF</span>
+              <span class="ai-picker-title" id="pdfTitle" data-ui-text="source">Cited source</span>
+              <span class="ai-picker-sub" id="pdfSubtitle" data-ui-text="sourceHint">The cited policy PDF opens after you ask a question</span>
             </div>
           </div>
           <div class="control-right">
-            <select id="pdfSelect" class="select-trigger select-compact" aria-label="切换引用文档" hidden>
-              <option value="">暂无引用文档</option>
+            <select id="pdfSelect" class="select-trigger select-compact" aria-label="Select cited document" data-ui-aria-label="selectSource" hidden>
+              <option value="" data-ui-text="noSource">No cited document</option>
             </select>
             <span id="pageBadge" class="page-badge" hidden></span>
           </div>
         </div>
         <details class="document-library" open>
-          <summary>文档库 · 选择本次问答范围</summary>
+          <summary data-ui-text="library">Document library · Select documents to ask about</summary>
           <div class="library-actions">
-            <label class="btn btn-outline btn-xs" for="uploadFiles">上传 PDF</label>
+            <label class="btn btn-outline btn-xs" for="uploadFiles" data-ui-text="upload">Upload PDF</label>
             <input id="uploadFiles" type="file" accept=".pdf,application/pdf" multiple />
-            <button type="button" id="clearSelection" class="btn btn-outline btn-xs">清空选择</button>
+            <button type="button" id="clearSelection" class="btn btn-outline btn-xs" data-ui-text="clear">Clear selection</button>
           </div>
-          <p id="libraryLimits" class="library-note">每份最多 200 页；仅支持文字 PDF。新文档就绪后需手动勾选。</p>
+          <p id="libraryLimits" class="library-note" data-ui-text="limits">Up to 200 pages per file. Text-based PDFs only. Select new documents when ready.</p>
           <p id="libraryNotice" class="library-note" role="status" aria-live="polite"></p>
           <p id="uploadStatus" class="library-note" role="status" aria-live="polite"></p>
-          <div id="documentList" class="document-list">正在读取文档库…</div>
+          <div id="documentList" class="document-list"><p class="library-note" data-ui-text="loadingLibrary">Loading document library…</p></div>
         </details>
         <div id="evidenceStrip" class="evidence-strip" hidden>
           <div class="evidence-strip-top">
-            <span class="evidence-label">当前证据</span>
+            <span class="evidence-label" data-ui-text="evidence">Current evidence</span>
             <span id="evidenceCite" class="evidence-cite"></span>
           </div>
           <div id="evidenceExcerpt" class="evidence-excerpt"></div>
@@ -77,8 +82,8 @@
           <div id="pdfEmpty" class="pdf-empty">
             <div class="pdf-empty-inner">
               <svg viewBox="0 0 24 24" width="56" height="56" fill="#1D9CFF" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" opacity=".25"/><path d="M14 2v6h6"/><path d="M8 13h8v1.5H8zm0 3.5h5V18H8z"/></svg>
-              <span class="pdf-empty-title">等待引用</span>
-              <span class="pdf-empty-desc">在右侧提问后，这里会打开答案所依据的条款 PDF，并高亮当前引用摘录。</span>
+              <span class="pdf-empty-title" data-ui-text="waitingSource">Waiting for citations</span>
+              <span class="pdf-empty-desc" data-ui-text="waitingHint">After you ask a question, the cited policy PDF opens here and highlights the excerpt.</span>
             </div>
           </div>
           <!-- PDF.js canvas viewer (highlight excerpt); iframe fallback if worker fails -->
@@ -87,11 +92,11 @@
             <div id="pdfTextLayer" class="pdf-text-layer"></div>
             <div id="pdfHighlightLayer" class="pdf-highlight-layer"></div>
           </div>
-          <iframe id="pdfFrame" class="pdf-frame" title="引用 PDF" hidden></iframe>
+          <iframe id="pdfFrame" class="pdf-frame" title="Cited PDF" data-ui-title="citedPdf" hidden></iframe>
         </div>
       </section>
 
-      <div class="resize-handle" id="resizeHandle" role="separator" aria-orientation="vertical" title="拖动调整宽度">
+      <div class="resize-handle" id="resizeHandle" role="separator" aria-orientation="vertical" title="Drag to resize the panels" data-ui-title="resize">
         <div class="resize-grip" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
 
@@ -101,65 +106,78 @@
           <div class="control-left">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="#1D9CFF" aria-hidden="true"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2zm6 10l.9 2.7L22 16l-3.1.9L18 20l-.9-3.1L14 16l3.1-.9L18 12z"/></svg>
             <div class="ai-picker-label">
-              <span class="ai-picker-title">条款问答</span>
-              <span class="ai-picker-sub">混合检索 · 有据才答 · 点击引用看原文</span>
+              <span class="ai-picker-title" data-ui-text="qa">Policy Q&amp;A</span>
+              <span class="ai-picker-sub" data-ui-text="qaHint">Answers cite policy evidence. Select a citation to see the source.</span>
             </div>
           </div>
           <label class="stream-label">
             <input type="checkbox" id="streamToggle" checked />
-            <span>流式输出</span>
+            <span data-ui-text="stream">Stream answers</span>
           </label>
         </div>
 
         <div class="query-controls">
-          <label>回答语言 <select id="answerLanguage" aria-label="回答语言"><option value="auto">跟随问题</option><option value="zh">中文</option><option value="en">English</option></select></label>
-          <label>问答方式 <select id="queryMode" aria-label="问答方式"><option value="auto">自动识别</option><option value="qa">普通问答</option><option value="compare">逐文档比较（最多 5 份）</option></select></label>
-          <span id="scopeStatus" role="status">请先勾选可提问文档</span>
-          <span id="modeStatus" role="status">当前方式：自动识别</span>
+          <label><span data-ui-text="answerLanguage">Answer language</span>
+            <select id="answerLanguage" aria-label="Answer language" data-ui-aria-label="answerLanguage">
+              <option value="auto" data-ui-text="followQuestion">Follow question</option>
+              <option value="zh" data-ui-text="chineseAnswer">Chinese</option>
+              <option value="en" data-ui-text="englishAnswer">English</option>
+            </select>
+          </label>
+          <label><span data-ui-text="queryMode">Query mode</span>
+            <select id="queryMode" aria-label="Query mode" data-ui-aria-label="queryMode">
+              <option value="auto" data-ui-text="autoMode">Auto-detect</option>
+              <option value="qa" data-ui-text="qaMode">Standard Q&amp;A</option>
+              <option value="compare" data-ui-text="compareMode">Compare documents (up to 5)</option>
+            </select>
+          </label>
+          <span id="scopeStatus" role="status" data-ui-text="selectDocuments">Select at least one ready document. An empty selection won’t search the whole library.</span>
+          <span id="modeStatus" role="status" data-ui-text="autoStatus">Current mode: Auto-detect</span>
         </div>
         <div class="ai-window" id="aiWindow">
           <div id="messages" class="messages" hidden></div>
 
           <div id="emptyChat" class="empty-chat">
             <svg viewBox="0 0 24 24" width="36" height="36" fill="#1D9CFF" aria-hidden="true"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5L12 2zm6 10l.9 2.7L22 16l-3.1.9L18 20l-.9-3.1L14 16l3.1-.9L18 12z"/></svg>
-            <span class="empty-lead">基于已入库保险条款提问</span>
-            <span class="empty-hint">答案分「结论 / 条款依据 / 不确定边界」；左侧自动打开被引用的 PDF。</span>
+            <span class="empty-lead" data-ui-text="emptyChat">Ask about your indexed insurance policies</span>
+            <span class="empty-hint" data-ui-text="emptyChatHint">Answers show the conclusion, clause evidence, and limits. Cited PDFs open on the left.</span>
             <div class="prompt-row">
-              <button type="button" class="prompt-chip" data-q="等待期是多久？" data-docs="重疾 · 寿险">
-                <span class="chip-q">等待期是多久？</span>
-                <span class="chip-docs">重疾 · 寿险</span>
+              <button type="button" class="prompt-chip">
+                <span class="chip-q" data-ui-text="exampleWaiting">What is the waiting period?</span>
+                <span class="chip-docs" data-ui-text="examplePolicies">Critical illness · Life insurance</span>
               </button>
-              <button type="button" class="prompt-chip" data-q="责任免除包括哪些情形？" data-docs="重疾 · 寿险">
-                <span class="chip-q">责任免除包括哪些情形？</span>
-                <span class="chip-docs">重疾 · 寿险</span>
+              <button type="button" class="prompt-chip">
+                <span class="chip-q" data-ui-text="exampleExclusions">What exclusions apply?</span>
+                <span class="chip-docs" data-ui-text="examplePolicies">Critical illness · Life insurance</span>
               </button>
-              <button type="button" class="prompt-chip is-boundary" data-q="这份保单保证我一定能获赔吗？" data-docs="边界拒答">
-                <span class="chip-q">这份保单保证我一定能获赔吗？</span>
-                <span class="chip-docs">边界拒答</span>
+              <button type="button" class="prompt-chip is-boundary">
+                <span class="chip-q" data-ui-text="exampleGuarantee">Does this policy guarantee my claim will be paid?</span>
+                <span class="chip-docs" data-ui-text="exampleBoundary">Claim guarantee</span>
               </button>
             </div>
-            <p class="legal-line">不构成销售 / 核保 / 理赔承诺 · Not regulated insurance advice</p>
+            <p class="legal-line" data-ui-text="disclaimer">This tool does not provide regulated insurance advice or make sales, underwriting, or claim commitments.</p>
           </div>
 
           <div class="composer-sticky">
             <form id="askForm" class="composer-form" autocomplete="off">
               <div id="genPill" class="gen-pill" hidden>
-                <span>生成中</span>
+                <span data-ui-text="generating">Generating</span>
                 <span class="spin">↻</span>
               </div>
               <div id="errPill" class="err-pill" hidden></div>
               <textarea
                 id="messageInput"
                 class="composer-textarea"
-                placeholder="问条款问题，例如：等待期是多久？"
+                placeholder="Ask about a policy clause, e.g. What is the waiting period?"
+                data-ui-placeholder="questionPlaceholder"
                 rows="3"
                 required
               ></textarea>
               <div class="composer-actions">
-                <button type="button" id="debugToggle" class="btn btn-outline btn-xs" title="显示 chunk_id / 分数调试">调试</button>
-                <button type="button" id="resetBtn" class="btn btn-outline btn-xs">重置</button>
-                <button type="button" id="stopBtn" class="btn btn-outline btn-xs" hidden>停止</button>
-                <button type="submit" id="sendBtn" class="btn btn-primary btn-xs" disabled>发送</button>
+                <button type="button" id="debugToggle" class="btn btn-outline btn-xs" title="Show chunk IDs and scores" data-ui-title="debugHint" data-ui-text="debug">Debug</button>
+                <button type="button" id="resetBtn" class="btn btn-outline btn-xs" data-ui-text="reset">Reset</button>
+                <button type="button" id="stopBtn" class="btn btn-outline btn-xs" data-ui-text="stop" hidden>Stop</button>
+                <button type="submit" id="sendBtn" class="btn btn-primary btn-xs" data-ui-text="send" disabled>Send</button>
               </div>
             </form>
           </div>
