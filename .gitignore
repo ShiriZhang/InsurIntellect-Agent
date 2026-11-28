@@ -120,4 +120,12 @@ app/models/**/*.pyo
 *.bak
 *.backup
 
+# AI workflow configuration, skills, and local planning artifacts
 .skills/
+/.agents/
+/.codex/
+/.claude/
+/openspec/
+/CONTEXT.md
+/CONTEXT-MAP.md
+/docs/adr/
