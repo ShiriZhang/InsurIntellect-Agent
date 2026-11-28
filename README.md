@@ -233,9 +233,11 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8766
 ```
 
 Open the local app, upload text PDFs, wait for readiness and explicitly select documents.
-New ready documents do not expand selection. Streaming is on by default; choose answer
-language and ordinary QA or comparison of at most five documents. Preview is independent
-from query scope. Models download/cache once and encode locally; CPU fallback can be slower.
+New ready documents do not expand selection. Ask in the message box. The answer follows
+the question’s main language unless you request another in the question. The page detects
+standard Q&A or a comparison of up to five documents and asks you to clarify unclear intent.
+Streaming is on by default. Preview is independent from query scope. Models are cached
+after download and encode locally. CPU fallback can be slower.
 The generation API receives only the necessary question/context/evidence.
 Public synthetic `samples/` can be uploaded or imported with
 `python -m scripts.simple_ingest --pdf-dir samples`. Deletion clears managed sources and

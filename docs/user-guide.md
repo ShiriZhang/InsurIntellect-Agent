@@ -33,16 +33,17 @@ language menu at the top right to switch to **中文** or back to **English**. T
 same browser remembers your last choice. You can switch during an answer while
 keeping your draft, selection, open PDF page, and current request.
 
-**Answer language** is a separate control. It applies to each submitted question.
 Switching the interface updates buttons, status messages, and citation labels.
-Existing questions and answers, filenames, PDF content, and quoted evidence stay
-in their original languages.
+Each answer uses the language requested in the question or follows the question’s
+main language. If that language is unclear, the answer uses Chinese. Existing
+questions and answers, filenames, PDF content, and excerpts keep their original languages.
 
 ## Empty library to a cited answer
 
-1. Upload one or several text PDFs using **Upload PDF**. Each file is accepted
-   separately; other uploads can queue while a prior file is indexing. The default
-   size limit is 20 MiB per file, displayed by the page and configurable. The
+1. In the left-hand document library, click **Upload PDF** to select one or more
+   text PDFs. The same button reads **上传 PDF** in the Chinese interface. Each file
+   is submitted separately and can queue while another file is indexing. The
+   default size limit is 20 MiB per file, displayed by the page and configurable. The
    200-page maximum is a hard limit. Scanned/mixed scanned or unreadable PDFs fail
    as a whole, with reason and affected pages; OCR is not provided. Blank pages
    preserve original page numbers.
@@ -51,20 +52,18 @@ in their original languages.
    restores only still-ready saved IDs; **Clear selection** stays empty, including after
    refresh, and blocks submission. More than 50 retained documents shows a design
    capacity warning and still allows uploads.
-3. Under **Answer language**, choose **Follow question**, **Chinese**, or **English**.
-   Choosing Chinese or English takes priority over language instructions in the
-   question. Citation excerpts use the source language.
-4. Choose **Standard Q&A** to find relevant clauses within the selected set.
-   **Compare documents (up to 5)** checks each selected document, lists
-   missing evidence individually and supports at most five documents. Ordinary QA
-   can select more than five. Automatic mode displays its resolved mode; ambiguous
-   intent returns clarification. Change the selector to override it.
-5. Click an example to fill the editor in the current interface language. Edit it
-   if you like, then click **Send** after selecting documents. For example, ask
-   `What is the waiting period and its accident exception?`. Streaming is on by
-   default. Click a numbered citation
-   to open that document ID and original page. Same filenames do not identify the
-   source. The PDF preview and its dropdown never change query selection.
+3. Ask in the message box or click an example to fill it, edit as needed, and
+   click **Send**. To request an answer language, say so in the question, such as
+   `What is the waiting period? Please answer in Chinese.` Streaming is on by default.
+4. The page shows the detected mode. **Standard Q&A** finds relevant clauses
+   across the selected documents. To check documents individually, ask `Compare the
+   waiting periods of these policies`. **Compare documents** supports up to five
+   documents and indicates which ones lack supporting evidence. Standard Q&A can
+   use more than five. If asked to clarify, name the document you mean or explicitly
+   ask for a comparison in the message box.
+5. Click a numbered citation to open the original page for its document ID. This
+   lets you distinguish documents with the same filename. The PDF preview has its
+   own dropdown and leaves the query selection intact.
 
 ## Follow-ups and cancellation
 
@@ -72,15 +71,17 @@ Keep selection unchanged for a follow-up such as `What about accidents?`. Each
 turn retrieves fresh evidence; an old assistant answer is not a fact source.
 Changing selection resets the active context, even if you change back before
 asking. The server records a new scope epoch. A question already in progress
-keeps its submitted scope and options; later results do not enter a new scope's
-context. **Reset** starts a new conversation while keeping the document selection.
+keeps its submitted scope and its resolved language and mode. Its result belongs
+to that scope. **Reset** starts a new conversation while keeping the document selection.
 **Stop** ends the current request and marks partial output as incomplete.
 
 ## Delete and retained history
 
-Click **Delete** on the specific ID/name and confirm. The document immediately leaves
-selection; related streaming answers stop. The UI reports deletion stage, failure
-and **Retry deletion**; it never shows completion before managed cleanup is finished.
+Click **Delete** next to the document ID and name, then confirm. The document leaves
+the query selection immediately, and related streaming answers stop. While cleanup is
+running, the left-hand library shows the document and its current stage. If cleanup
+fails, the row shows the reason and **Retry deletion**. Once cleanup completes, the
+document row disappears automatically and stays out of the list after a page reload.
 Deletion clears the managed original, extracted text, vectors, keyword/source
 snapshots, old/temporary copies, historical citation excerpts and related context.
 Old citation cards show **Source deleted** without an excerpt or working file link.

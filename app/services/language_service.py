@@ -6,7 +6,13 @@ TITLES = {"zh": ("【结论】", "【条款依据】", "【不确定/边界】")
 MESSAGES = {
  "refusal": ("未在已入库条款中找到充分依据。", "No sufficient evidence was found in the selected documents."),
  "advice": ("不能提供购买/配置建议或保证获赔。", "I cannot recommend purchases or allocations, or guarantee claim payment."),
- "clarification": ("请明确问题、所指文档或问答方式。", "Please clarify the question, document reference, or query mode."),
+ "clarification": (
+     "请在问题中写明你想查的条款或主题。涉及多份文档时，请说明所指文档，或明确要求逐份比较。"
+     "例如可以问「分别比较这两份保单的等待期」。",
+     "Please include the clause or topic you want to ask about. "
+     "If several documents are involved, name the one you mean or ask to compare them. "
+     "For example, ask “Compare the waiting periods of these two policies.”",
+ ),
  "budget": ("证据超过安全上下文预算，请缩小问题或文档范围。", "Evidence exceeds the safe context budget. Narrow the question or document scope."),
  "local_unavailable": ("本地模型或索引不可用，请检查配置及索引兼容性。", "The local model or index is unavailable. Check configuration and index compatibility."),
  "llm_unavailable": ("生成 API 不可用；尚未完成解释，仅可查看检索原文。", "The generation API is unavailable. Explanation is incomplete; retrieved source text may be viewed."),

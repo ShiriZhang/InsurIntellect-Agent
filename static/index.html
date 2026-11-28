@@ -62,8 +62,8 @@
         <details class="document-library" open>
           <summary data-ui-text="library">Document library · Select documents to ask about</summary>
           <div class="library-actions">
-            <label class="btn btn-outline btn-xs" for="uploadFiles" data-ui-text="upload">Upload PDF</label>
-            <input id="uploadFiles" type="file" accept=".pdf,application/pdf" multiple />
+            <button type="button" id="uploadButton" class="btn btn-outline btn-xs" data-ui-text="upload">Upload PDF</button>
+            <input id="uploadFiles" type="file" accept=".pdf,application/pdf" multiple hidden />
             <button type="button" id="clearSelection" class="btn btn-outline btn-xs" data-ui-text="clear">Clear selection</button>
           </div>
           <p id="libraryLimits" class="library-note" data-ui-text="limits">Up to 200 pages per file. Text-based PDFs only. Select new documents when ready.</p>
@@ -117,20 +117,6 @@
         </div>
 
         <div class="query-controls">
-          <label><span data-ui-text="answerLanguage">Answer language</span>
-            <select id="answerLanguage" aria-label="Answer language" data-ui-aria-label="answerLanguage">
-              <option value="auto" data-ui-text="followQuestion">Follow question</option>
-              <option value="zh" data-ui-text="chineseAnswer">Chinese</option>
-              <option value="en" data-ui-text="englishAnswer">English</option>
-            </select>
-          </label>
-          <label><span data-ui-text="queryMode">Query mode</span>
-            <select id="queryMode" aria-label="Query mode" data-ui-aria-label="queryMode">
-              <option value="auto" data-ui-text="autoMode">Auto-detect</option>
-              <option value="qa" data-ui-text="qaMode">Standard Q&amp;A</option>
-              <option value="compare" data-ui-text="compareMode">Compare documents (up to 5)</option>
-            </select>
-          </label>
           <span id="scopeStatus" role="status" data-ui-text="selectDocuments">Select at least one ready document. An empty selection won’t search the whole library.</span>
           <span id="modeStatus" role="status" data-ui-text="autoStatus">Current mode: Auto-detect</span>
         </div>

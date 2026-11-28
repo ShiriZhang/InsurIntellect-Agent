@@ -41,7 +41,7 @@ def main():
                 page.wait_for_selector('.document-check:not(:disabled)',timeout=300000)
                 result['ingestion_seconds']=round(time.monotonic()-started,2)
                 assert page.locator('.document-check:checked').count()==0
-                page.check('.document-check'); page.select_option('#answerLanguage','en')
+                page.check('.document-check')
                 started=time.monotonic()
                 with page.expect_response(lambda r:'/api/v1/queries/ask' in r.url and r.request.method=='POST',timeout=240000) as response:
                     page.fill('#messageInput','What is the waiting period and its accident exception?'); page.click('#sendBtn')
@@ -54,7 +54,7 @@ def main():
                 result['source_ids']=[c['document_id'] for c in final['retrieved_chunks']]
                 assert final['answer_kind']=='answer' and final['retrieved_chunks']
                 assert '90' in final['answer'] and '[' in final['answer']
-                assert final['answer_language']=='en'
+                assert final['answer_language']=='en' and final['query_mode']=='qa'
                 page.wait_for_selector('.cite-card')
                 page.locator('.cite-card').first.click()
                 page.wait_for_selector('#pdfJsView:not([hidden])',timeout=20000)
@@ -66,13 +66,14 @@ def main():
                 page.on('dialog',lambda dialog:dialog.accept()); started=time.monotonic(); page.click('[data-delete]')
                 page.wait_for_selector('.cite-card.is-deleted')
                 row = page.locator(f'[data-document-id="{document_id}"]')
-                row.locator('.document-state').filter(has_text='Source deleted').wait_for(timeout=30000)
+                row.wait_for(state='detached', timeout=30000)
+                assert page.request.get(url+f'/api/v1/documents/{document_id}').json()['deletion_status']=='deleted'
                 assert page.request.get(url+f'/api/v1/documents/{document_id}/file').status==410
                 history=page.request.get(url+f"/api/v1/queries/history/{final['query_id']}").json()
                 assert history['answer']==final['answer']
                 assert all('content' not in c for c in history['metadata']['retrieved_chunks'])
                 result['deletion_seconds']=round(time.monotonic()-started,2)
-                result['steps'].append('Deletion completed; file URL returns 410; old card has no excerpt; answer body retained.')
+                result['steps'].append('Deletion removed the document row; file URL returns 410; old card has no excerpt; answer body retained.')
                 result['embedding']=ingestion.embedding.diagnostics()
                 result['generation_model']=settings.generation_model()
                 result['status']='passed'

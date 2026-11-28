@@ -40,8 +40,9 @@ coverage of every document. `compare` recalls evidence independently for every
 selected document, reusing one locally encoded question vector; at most five
 unique IDs may be compared (422 before SSE). `auto` recognizes explicit Chinese
 and English comparison wording; ambiguous multi-document wording returns
-`answer_kind=clarification`. A manual qa/compare choice takes priority. Ordinary
-QA can search more than five documents.
+`answer_kind=clarification`. Direct API callers can give `qa` or `compare` priority
+over automatic detection by sending it explicitly. Ordinary QA can search more than
+five documents.
 
 Both transports expose actual `document_ids`, `query_mode`, and, for comparison,
 `document_coverage` (`evidence` or `insufficient_evidence` for each ID and name).
@@ -61,9 +62,11 @@ after generation.
 
 ## Bilingual answers and follow-ups
 
-`answer_language=auto|zh|en`: an explicit parameter wins, followed by a clear
-language instruction in the question, then the main question language. Ambiguous
-mixed input falls back to Chinese. Responses and SSE start/end include the resolved
+The webpage omits `query_mode` and `answer_language` to use their `auto` defaults.
+For direct API calls, `answer_language` accepts `auto`, `zh`, or `en`. Explicitly
+passing `zh` or `en` takes priority over the question. With `auto`, a clear
+language instruction in the question takes priority over the main question language.
+Ambiguous mixed input falls back to Chinese. Responses and SSE start/end include the resolved
 `answer_language`. English uses `[Conclusion]`, `[Clause evidence]`, and
 `[Uncertainty / boundaries]`; Chinese uses the existing three bracketed titles.
 Evidence remains in its original language. Refusal, advice, clarification, local

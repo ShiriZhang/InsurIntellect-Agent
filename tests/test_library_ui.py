@@ -156,6 +156,109 @@ def test_localized_home_and_editable_example_on_narrow_screen(ui):
     page.wait_for_function("document.getElementById('genPill').hidden")
 
 
+def test_single_localized_upload_button_opens_multifile_chooser(ui):
+    page, root, _, _, url = ui
+    expect = playwright.expect
+    actions = page.locator('.library-actions')
+    english = actions.get_by_role('button', name='Upload PDF', exact=True)
+    expect(english).to_have_count(1)
+    expect(actions.get_by_role('button')).to_have_count(2)  # Upload and clear selection.
+    expect(page.locator('#uploadFiles')).to_be_hidden()
+    upload(page, root)
+    page.locator('.document-check').check()
+
+    uploads = []
+
+    def record_upload(request):
+        if request.url == url + '/api/v1/documents' and request.method == 'POST':
+            uploads.append(request)
+
+    page.on('request', record_upload)
+    with page.expect_file_chooser() as opened:
+        english.press('Enter')
+    assert opened.value.is_multiple()
+    opened.value.set_files([])
+    expect(page.locator('.document-row')).to_have_count(1)
+    expect(page.locator('.document-check')).to_be_checked()
+
+    page.locator('#interfaceLanguage').select_option('zh-CN')
+    chinese = actions.get_by_role('button', name='上传 PDF', exact=True)
+    expect(chinese).to_have_count(1)
+    expect(english).to_have_count(0)
+    expect(actions.get_by_role('button')).to_have_count(2)
+    files = [make_pdf(root / f'{days}.pdf', [f'Waiting period is {days} days.']) for days in (180, 365)]
+    with page.expect_file_chooser() as opened:
+        chinese.press('Space')
+    opened.value.set_files([str(file) for file in files])
+    expect(page.locator('.document-check:not(:disabled)')).to_have_count(3)
+    expect(page.locator('.document-check:checked')).to_have_count(1)
+    expect(chinese).to_be_enabled()
+    assert len(uploads) == 2
+
+
+def test_document_qa_workflow_in_one_browser_session(ui):
+    page, root, _, _, _ = ui
+    expect = playwright.expect
+    actions = page.locator('.library-actions')
+    language = page.locator('#interfaceLanguage')
+    expect(actions.get_by_role('button', name='Upload PDF', exact=True)).to_have_count(1)
+    language.select_option('zh-CN')
+    upload_button = actions.get_by_role('button', name='上传 PDF', exact=True)
+    expect(upload_button).to_have_count(1)
+    expect(actions.get_by_role('button', name='Upload PDF', exact=True)).to_have_count(0)
+    expect(page.locator('#uploadFiles')).to_be_hidden()
+
+    first_pdf = make_pdf(root / 'policy-a.pdf', ['Waiting period is 90 days, except accidents.'])
+    second_pdf = make_pdf(root / 'policy-b.pdf', ['Waiting period is 180 days.'])
+    with page.expect_file_chooser() as chooser:
+        upload_button.click()
+    chooser.value.set_files([str(first_pdf), str(second_pdf)])
+    rows = page.locator('.document-row')
+    expect(page.locator('.document-check:not(:disabled)')).to_have_count(2)
+    expect(page.locator('.document-check:checked')).to_have_count(0)
+    page.locator('#messageInput').fill('What is the waiting period?')
+    expect(page.locator('#sendBtn')).to_be_disabled()
+
+    first_row = rows.filter(has_text=first_pdf.name)
+    second_row = rows.filter(has_text=second_pdf.name)
+    first_row.get_by_role('checkbox').check()
+    send(page, 'What is the waiting period?')
+    mode = page.locator('#modeStatus')
+    expect(mode).to_have_text('本次方式：普通问答')
+    ordinary = page.locator('.message.is-assistant').first
+    answer = ordinary.locator('.answer-content')
+    expect(answer).to_have_attribute('lang', 'en')
+    original_answer = answer.inner_text()
+    original_citation = ordinary.locator('.cite-card').filter(has_text=first_pdf.name)
+    expect(original_citation).to_contain_text('90 days')
+    expect(ordinary.locator('.cite-card')).to_have_count(1)
+
+    second_row.get_by_role('checkbox').check()
+    send(page, '这些期限呢？')
+    expect(mode).to_have_text('本次方式：需要澄清')
+    expect(page.locator('.answer-content').last).to_contain_text('分别比较这两份保单的等待期')
+    send(page, '这几份的等待期分别多久')
+    expect(mode).to_have_text('本次方式：逐文档比较')
+    comparison = page.locator('.message.is-assistant').last
+    expect(comparison.locator('.cite-card').filter(has_text=first_pdf.name)).to_be_visible()
+    expect(comparison.locator('.cite-card').filter(has_text=second_pdf.name)).to_be_visible()
+
+    language.select_option('en')
+    expect(mode).to_have_text('Mode used: Compare documents')
+    page.once('dialog', lambda dialog: dialog.accept())
+    first_row.get_by_role('button', name='Delete', exact=True).click()
+    expect(rows).to_have_count(1, timeout=10000)
+    expect(first_row).to_have_count(0)
+    expect(second_row.get_by_role('checkbox')).to_be_checked()
+    expect(page.locator('#corpusMeta')).to_have_text('1 document')
+    expect(answer).to_have_text(original_answer, use_inner_text=True)
+    expect(original_citation).to_be_disabled()
+    expect(original_citation.locator('.cite-excerpt')).to_have_text(
+        'Source deleted · original excerpt unavailable'
+    )
+    expect(comparison.locator('.cite-card').filter(has_text=second_pdf.name)).to_be_enabled()
+
+
 def test_upload_selection_persistence_empty_scope_and_pdf_independence(ui):
     page,root,_,_,_=ui
     assert page.is_checked('#streamToggle')
@@ -165,7 +268,6 @@ def test_upload_selection_persistence_empty_scope_and_pdf_independence(ui):
     assert not page.is_checked('.document-check')
     page.check('.document-check'); page.click('[data-preview]')
     assert page.is_checked('.document-check')
-    page.select_option('#answerLanguage','en')
     send(page,'What is the waiting period?')
     assert page.locator('.answer-section-label').first.text_content()=='Conclusion'
     assert page.locator('.cite-card').count()>0
@@ -195,18 +297,21 @@ def test_same_name_id_preview_deletion_and_html_escape(ui):
     assert len(set(labels))==2 and all('#' in label for label in labels)
     assert '#1' in page.locator('.cite-card').first.inner_text()
     assert page.locator('.document-check:checked').first.get_attribute('data-id')=='1'
+    page.locator('.document-check[data-id="2"]').check()
     page.on('dialog',lambda dialog:dialog.accept())
     page.locator('[data-delete]').first.click()
     page.wait_for_selector('.cite-card.is-deleted')
     assert 'Source deleted' in page.locator('.cite-card').first.inner_text()
     assert 'Waiting period' not in page.locator('.cite-card').first.inner_text()
     assert page.locator('.cite-card').first.is_disabled()
-    assert page.locator('.document-check:checked').count()==0
+    assert page.locator('.document-check:checked').count()==1
+    assert page.locator('.document-check:checked').get_attribute('data-id')=='2'
     assert page.request.get(url+'/api/v1/documents/1/file').status==410
     page.wait_for_function("document.getElementById('pdfSelect').options.length===1 && document.getElementById('pdfSelect').value==='2'")
+    playwright.expect(page.locator('[data-document-id="1"]')).to_have_count(0)
     unsafe='<img src=x onerror=alert(1)>.pdf'
     page.set_input_files('#uploadFiles',{'name':unsafe,'mimeType':'application/pdf','buffer':make_pdf(root/'third.pdf',['No cover for war.']).read_bytes()})
-    page.wait_for_function("document.querySelectorAll('.document-row').length===3")
+    page.wait_for_function("document.querySelectorAll('.document-row').length===2")
     assert page.locator('.document-row img').count()==0
     assert '<img' in page.locator('.document-row').last.inner_text()
 
@@ -216,6 +321,8 @@ def test_scope_changes_create_epochs_without_queries_and_modes(ui):
     upload(page,root); upload(page,root,'b.pdf','Waiting period is 180 days.')
     page.locator('.document-check').first.check()
     send(page,'Waiting period?')
+    mode = page.locator('#modeStatus')
+    playwright.expect(mode).to_have_text('Mode used: Standard Q&A')
     first=page.locator('.message-provenance').last.inner_text()
     page.locator('.document-check').nth(1).check()
     page.locator('.document-check').nth(1).uncheck()
@@ -223,11 +330,45 @@ def test_scope_changes_create_epochs_without_queries_and_modes(ui):
     assert page.locator('.message-provenance').last.inner_text()!=first
     assert 'Clarify your question' in page.locator('.kind-badge').last.inner_text()
     page.locator('.document-check').nth(1).check()
-    send(page,'Compare waiting periods')
-    assert 'Compare documents' in page.locator('#modeStatus').inner_text()
+    send(page,'Compare the waiting periods of these policies')
+    playwright.expect(mode).to_have_text('Mode used: Compare documents')
     page.click('#resetBtn')
     send(page,'这些期限呢？')
     assert 'Clarify your question' in page.locator('.kind-badge').last.inner_text()
+    playwright.expect(mode).to_have_text('Mode used: Clarification needed')
+    send(page,'这几份的等待期分别多久')
+    playwright.expect(mode).to_have_text('Mode used: Compare documents')
+    assert {chunk['document_id'] for chunk in BrowserGenerator.calls[-1][1]} == {1, 2}
+
+
+def test_clarification_uses_answer_language_and_localized_status(ui):
+    page, root, _, _, _ = ui
+    upload(page, root)
+    upload(page, root, 'second.pdf', 'Waiting period is 180 days.')
+    ready = page.locator('.document-check:not(:disabled)')
+    expect = playwright.expect
+    expect(ready).to_have_count(2)
+    for checkbox in ready.all():
+        checkbox.check()
+
+    send(page, '这些期限呢？')
+    first = page.locator('.answer-content').first
+    expect(first).to_have_attribute('lang', 'zh-CN')
+    expect(first).to_contain_text('分别比较这两份保单的等待期')
+    expect(page.locator('.kind-badge').first).to_have_text('Clarify your question in the message box')
+    body = first.inner_text()
+
+    page.select_option('#interfaceLanguage', 'zh-CN')
+    assert first.inner_text() == body
+    expect(page.locator('.kind-badge').first).to_have_text('请在输入框里明确问题')
+    expect(page.locator('#modeStatus')).to_have_text('本次方式：需要澄清')
+    page.locator('#streamToggle').uncheck()
+    send(page, 'What are their waiting periods?')
+    second = page.locator('.answer-content').last
+    expect(second).to_have_attribute('lang', 'en')
+    expect(second).to_contain_text('Compare the waiting periods of these two policies')
+    expect(page.locator('.kind-badge').last).to_have_text('请在输入框里明确问题')
+    assert not BrowserGenerator.calls
 
 
 def test_scope_snapshot_is_frozen_during_stream_and_deletion_interrupts(ui):
@@ -281,10 +422,12 @@ def test_upload_progress_and_errors_use_current_interface_language(ui):
     page.get_by_text(f'Uploading: {name}', exact=True).wait_for()
     expect = playwright.expect
     expect(page.locator('#uploadFiles')).to_be_disabled()
+    expect(page.get_by_role('button', name='Upload PDF', exact=True)).to_be_disabled()
     page.locator('#interfaceLanguage').select_option('zh-CN')
     expect(page.locator('#uploadStatus')).to_have_text(f'上传中：{name}')
     held[0].fulfill(status=500, json={'detail': 'Internal diagnostics must not be displayed'})
     expect(page.locator('#uploadStatus')).to_have_text(f'{name}：上传失败，请重试。')
+    expect(page.get_by_role('button', name='上传 PDF', exact=True)).to_be_enabled()
     page.locator('#interfaceLanguage').select_option('en')
     expect(page.locator('#uploadStatus')).to_have_text(f'{name}: Upload failed. Try again.')
     page.set_input_files('#uploadFiles', {'name': name, 'mimeType': 'application/pdf', 'buffer': b'%PDF-1.4'})
@@ -335,23 +478,37 @@ def test_document_error_page_numbers_and_unknown_codes_are_localized(ui):
     expect(unknown).not_to_contain_text('unknown_internal_code')
 
 
-def test_multi_upload_and_comparison_limit_does_not_limit_ordinary_qa(ui):
+@pytest.mark.parametrize('stream', [True, False])
+def test_multi_upload_and_comparison_limit_does_not_limit_ordinary_qa(ui, stream):
     page,root,_,_,_=ui
     paths=[make_pdf(root/f'{i}.pdf',[f'Policy {i}: waiting period is {90+i} days.']) for i in range(6)]
     page.set_input_files('#uploadFiles',[str(path) for path in paths])
     page.wait_for_function("document.querySelectorAll('.document-check:not(:disabled)').length===6",timeout=30000)
     assert page.locator('.document-check:checked').count()==0
     for checkbox in page.locator('.document-check').all(): checkbox.check()
-    page.select_option('#queryMode','qa')
-    send(page,'Explain waiting periods')
-    assert page.locator('.message.is-assistant').count()==1
-    page.select_option('#queryMode','compare')
-    page.fill('#messageInput','Compare waiting periods'); page.click('#sendBtn')
-    assert '5' in page.locator('#errPill').inner_text()
-    assert page.locator('.message.is-assistant').count()==1
-    page.select_option('#queryMode','auto')
-    send(page,'Compare waiting periods')
-    assert 'Select no more than 5 documents' in page.locator('#errPill').inner_text()
+    expect = playwright.expect
+    expect(page.locator('#queryMode')).to_have_count(0)
+    page.locator('#streamToggle').set_checked(stream)
+    with page.expect_response('**/api/v1/queries/ask') as ordinary:
+        send(page, 'Explain waiting periods')
+    assert ordinary.value.ok
+    assert 'query_mode' not in ordinary.value.request.post_data_json
+    expect(page.locator('#modeStatus')).to_have_text('Mode used: Standard Q&A')
+    if not stream:
+        # The production app wraps HTTPException details under "message".
+        def use_production_error_envelope(route):
+            response = route.fetch()
+            route.fulfill(status=response.status, json={
+                'error': True, 'message': response.json()['detail'], 'status_code': response.status,
+            })
+
+        page.route('**/api/v1/queries/ask', use_production_error_envelope)
+    with page.expect_response('**/api/v1/queries/ask') as compare:
+        send(page, 'Compare the waiting periods of these policies')
+    assert compare.value.status == 422
+    assert 'query_mode' not in compare.value.request.post_data_json
+    expect(page.locator('#errPill')).to_contain_text('Select no more than 5 documents')
+    expect(page.locator('#modeStatus')).to_have_text('Current mode: Auto-detect')
     assert len(BrowserGenerator.calls)==1
 
 
@@ -359,13 +516,32 @@ def test_deletion_failure_shows_retry_and_eventually_clears_pdf(ui):
     page,root,_,deletion,_=ui
     upload(page,root); page.check('.document-check'); send(page,'Waiting period?')
     page.wait_for_function("document.getElementById('pdfSelect').value==='1'")
-    deletion.fault=lambda stage: (_ for _ in ()).throw(OSError('failure')) if stage=='original' else None
+    answer = page.locator('.answer-content').inner_text()
+    allow_failure = threading.Event()
+
+    def fail_original_cleanup(stage):
+        if stage == 'original':
+            allow_failure.wait(12)
+            raise OSError('failure')
+
+    deletion.fault = fail_original_cleanup
     confirmations = []
     def confirm(dialog):
         confirmations.append(dialog.message)
         dialog.accept()
     page.on('dialog', confirm)
-    page.click('[data-delete]')
+    row = page.locator('[data-document-id="1"]')
+    expect = playwright.expect
+    try:
+        with page.expect_response(lambda response: response.request.method == 'DELETE') as accepted:
+            row.locator('[data-delete]').click()
+        assert accepted.value.status == 202
+        expect(row.locator('.document-state')).to_have_text('Deleting · Removing the original file · 1 page')
+        expect(row.get_by_role('checkbox')).to_be_disabled()
+        expect(row.get_by_role('checkbox')).not_to_be_checked()
+        expect(row.get_by_role('button', name='Preview')).to_be_disabled()
+    finally:
+        allow_failure.set()
     page.get_by_role('button', name='Retry deletion').wait_for(timeout=10000)
     assert confirmations[0].startswith('Delete #1')
     assert 'Cleanup incomplete' in page.locator('#documentList').inner_text()
@@ -374,10 +550,88 @@ def test_deletion_failure_shows_retry_and_eventually_clears_pdf(ui):
     assert page.locator('[data-delete]').inner_text()=='重试删除'
     assert page.locator('#pdfJsView').is_hidden() and page.locator('#pdfFrame').is_hidden()
     assert page.locator('#evidenceStrip').is_hidden()
-    deletion.fault=lambda stage:None
+    expect(page.locator('.answer-content')).to_have_text(answer, use_inner_text=True)
+    expect(page.locator('.cite-card')).to_have_class('cite-card is-deleted')
+    expect(page.locator('.cite-card .cite-excerpt')).to_have_text('来源已删除 · 原文摘录不可用')
+    def retry_on_request(route):
+        if route.request.method == 'DELETE':
+            deletion.fault = lambda stage: None
+        route.continue_()
+
+    page.route('**/api/v1/documents/1', retry_on_request)
     page.click('[data-delete]')
     assert confirmations[1].startswith('删除 #1')
-    page.wait_for_function("document.getElementById('documentList').textContent.includes('来源已删除')",timeout=10000)
+    expect(row).to_have_count(0, timeout=10000)
+    expect(page.get_by_text('文档库为空。', exact=False)).to_be_visible()
+    page.reload()
+    expect(page.get_by_text('文档库为空。', exact=False)).to_be_visible()
+    expect(row).to_have_count(0)
+
+
+def test_library_error_stays_visible_during_local_redraws(ui):
+    page, root, _, _, url = ui
+    upload(page, root)
+    page.locator('.document-check').check()
+    library_url = url + '/api/v1/documents'
+    page.route(library_url, lambda route: route.fulfill(status=503, json={}))
+    expect = playwright.expect
+    toolbar = page.locator('#corpusMeta')
+    expect(toolbar).to_have_text('Could not load the document library.')
+    page.locator('#interfaceLanguage').select_option('zh-CN')
+    assert toolbar.inner_text() == '无法加载文档库。'
+    page.locator('#clearSelection').click()
+    assert toolbar.inner_text() == '无法加载文档库。'
+    page.unroute(library_url)
+    expect(toolbar).to_have_text('1 份文档')
+
+
+def test_completed_delete_response_removes_row_before_library_refresh(ui):
+    page, root, _, _, url = ui
+    upload(page, root)
+    row = page.locator('[data-document-id="1"]')
+    row.get_by_role('checkbox').check()
+    page.on('dialog', lambda dialog: dialog.accept())
+    library_url = url + '/api/v1/documents'
+    before = page.request.get(library_url).json()
+    held_refreshes = []
+    pause_refreshes = True
+
+    def hold_refresh(route):
+        if pause_refreshes:
+            held_refreshes.append(route)
+        else:
+            route.continue_()
+
+    with page.expect_request(library_url):
+        page.route(library_url, hold_refresh)
+    try:
+        # Complete cleanup outside the page while its list refreshes are held.
+        assert page.request.delete(library_url + '/1').ok
+        assert page.evaluate("""async url => {
+          const deadline = performance.now() + 10000;
+          do {
+            const state = await (await fetch(url, {cache: 'no-store'})).json();
+            if (state.deletion_task_status === 'completed') return true;
+            await new Promise(resolve => setTimeout(resolve, 100));
+          } while (performance.now() < deadline);
+          return false;
+        }""", library_url + '/1')
+        with page.expect_response(lambda response: response.request.method == 'DELETE') as completed:
+            row.locator('[data-delete]').click()
+        assert completed.value.status == 200
+        expect = playwright.expect
+        expect(row).to_have_count(0)
+        expect(page.get_by_text('The document library is empty.', exact=False)).to_be_visible()
+
+        # Deliver the list request started before deletion after the 200 response.
+        held_refreshes.pop(0).fulfill(status=200, json=before)
+        page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+        expect(row).to_have_count(0)
+    finally:
+        pause_refreshes = False
+        for refresh in held_refreshes:
+            refresh.continue_()
+        page.unroute(library_url, hold_refresh)
 
 
 def test_stream_without_terminal_is_not_shown_as_completed(ui):
@@ -410,7 +664,6 @@ def test_backend_cancelled_body_keeps_its_answer_language_when_deletion_aborts_s
     page, root, _, _, _ = ui
     upload(page, root)
     page.check('.document-check')
-    page.select_option('#answerLanguage', 'zh')
     terminal_text = '回答已取消或来源已删除，未完成的输出不可作为完整答案。'
     terminal = {'type': 'end', 'answer_kind': 'cancelled', 'answer': terminal_text,
                 'answer_language': 'zh', 'document_ids': [1], 'query_mode': 'qa'}
@@ -431,7 +684,7 @@ def test_backend_cancelled_body_keeps_its_answer_language_when_deletion_aborts_s
         return Promise.resolve(new Response(body, {headers: {'Content-Type': 'text/event-stream'}}));
       };
     }""", events)
-    page.fill('#messageInput', 'What is the waiting period?')
+    page.fill('#messageInput', '等待期多久？')
     page.click('#sendBtn')
     expect = playwright.expect
     expect(page.locator('#modeStatus')).to_have_text('Mode used: Standard Q&A')
@@ -464,7 +717,6 @@ def test_language_switch_keeps_cited_pdf_page_and_draft_in_place(ui):
     name = '中英 Policy.pdf'
     upload(page, root, name, pages=['Policy conditions on page one.', 'Waiting period is 90 days on page two.'])
     page.check('.document-check')
-    page.select_option('#answerLanguage', 'en')
     send(page, 'Waiting period?')
     citation = page.locator('.cite-card').filter(has=page.locator('.cite-page', has_text='p.2')).first
     citation.click()
@@ -492,7 +744,7 @@ def test_language_switch_keeps_cited_pdf_page_and_draft_in_place(ui):
     expect(page.locator('#pdfSelect')).to_have_value('1')
     expect(page.locator('.document-check')).to_be_checked()
     expect(page.locator('#messageInput')).to_have_value(draft)
-    expect(page.locator('#answerLanguage')).to_have_value('en')
+    expect(page.locator('.answer-content').last).to_have_attribute('lang', 'en')
 
     assert not any(url.endswith(('/file', '/queries/session', '/queries/ask')) for url in requests)
     page.get_by_role('button', name='预览', exact=True).click()
@@ -533,6 +785,9 @@ def test_delayed_http_question_cannot_populate_returned_scope(ui):
     page.unroute('**/api/v1/queries/ask',delay)
     send(page,'What about accidents?')
     assert 'Clarify your question' in page.locator('.kind-badge').last.inner_text()
+    playwright.expect(page.locator('.answer-content').last).to_contain_text(
+        'Please include the clause or topic you want to ask about.'
+    )
 
 
 def test_chat_labels_switch_while_answers_and_sources_keep_their_language(ui):
@@ -540,12 +795,22 @@ def test_chat_labels_switch_while_answers_and_sources_keep_their_language(ui):
     filename = '中英 Policy.pdf'
     upload(page, root, filename)
     page.check('.document-check')
-    page.select_option('#answerLanguage', 'zh')
-    with page.expect_request('**/api/v1/queries/ask') as explicit:
-        send(page, 'What is the waiting period?')
-    assert explicit.value.post_data_json['answer_language'] == 'zh'
     expect = playwright.expect
-    answer = page.locator('.answer-sections').last
+    expect(page.locator('#answerLanguage')).to_have_count(0)
+    for question, language, heading in (
+        ('等待期多久？', 'zh-CN', '结论'),
+        ('What is the waiting period?', 'en', 'Conclusion'),
+        ('等待期多久？请用英文回答', 'en', 'Conclusion'),
+    ):
+        with page.expect_request('**/api/v1/queries/ask') as sent:
+            send(page, question)
+        assert sent.value.post_data_json['question'] == question
+        assert 'answer_language' not in sent.value.post_data_json
+        answer = page.locator('.answer-content').last
+        expect(answer).to_have_attribute('lang', language)
+        expect(answer.locator('.answer-section-label').first).to_have_text(heading)
+
+    answer = page.locator('.answer-sections').first
     body = answer.inner_text()
     assert '结论' in body
     card = page.locator('.cite-card').first
@@ -561,11 +826,9 @@ def test_chat_labels_switch_while_answers_and_sources_keep_their_language(ui):
     expect(card.locator('.cite-excerpt')).to_have_text(excerpt)
     expect(page.locator('.cite-ref').first).to_have_attribute('title', '打开引用 [1]')
 
-    page.select_option('#answerLanguage', 'auto')
-    with page.expect_request('**/api/v1/queries/ask') as automatic:
-        send(page, 'What is the waiting period?')
-    assert automatic.value.post_data_json['answer_language'] == 'auto'
-    expect(page.locator('.answer-section-label').nth(3)).to_have_text('Conclusion')
+    send(page, 'What is the waiting period?')
+    expect(page.locator('.answer-content').last).to_have_attribute('lang', 'en')
+    expect(page.locator('.answer-content').last.locator('.answer-section-label').first).to_have_text('Conclusion')
 
 
 @pytest.mark.parametrize('stream', [True, False])
@@ -588,13 +851,13 @@ def test_switch_during_an_answer_keeps_the_same_request_and_answer_language(ui, 
         page.check('.document-check')
     selected_scope = selection.value.json()
     expect(page.locator('#scopeStatus')).to_contain_text('本次范围：#1')
-    page.select_option('#answerLanguage', 'zh')
     page.locator('#streamToggle').set_checked(stream)
     requests = []
     tracked_paths = ('/queries/session', '/queries/ask')
     page.on('request', lambda request: requests.append(request) if request.url.endswith(tracked_paths) else None)
     try:
-        page.fill('#messageInput', 'What is the waiting period? (language switch)')
+        question = 'What is the waiting period? Please answer in Chinese. (language switch)'
+        page.fill('#messageInput', question)
         page.click('#sendBtn')
         assert BrowserGenerator.started.wait(10)
         expect(page.locator('#genPill')).to_contain_text('生成中')
@@ -609,7 +872,6 @@ def test_switch_during_an_answer_keeps_the_same_request_and_answer_language(ui, 
         expect(row.locator('.document-state')).to_contain_text('Ready')
         expect(page.locator('#scopeStatus')).to_contain_text('Scope: #1')
         expect(page.locator('.message-role').last).to_have_text('Assistant')
-        expect(page.locator('#answerLanguage')).to_have_value('zh')
         expect(page.locator('.document-check')).to_be_checked()
         if stream:
             assert answer.inner_text() == partial
@@ -634,7 +896,8 @@ def test_switch_during_an_answer_keeps_the_same_request_and_answer_language(ui, 
         expect(page.locator('#pdfTextLayer')).to_contain_text('Waiting period is 90 days')
         assert len(requests) == len(BrowserGenerator.calls) == 1
         sent = requests[0].post_data_json
-        assert sent['document_ids'] == [1] and sent['answer_language'] == 'zh'
+        assert sent['question'] == question and sent['document_ids'] == [1]
+        assert 'answer_language' not in sent
         assert sent['stream'] == stream
         assert sent['session_id'] == selected_scope['session_id']
         assert sent['scope_epoch'] == selected_scope['scope_epoch']

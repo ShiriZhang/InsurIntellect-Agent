@@ -140,17 +140,21 @@ def run_workflow(browser, root, stream, report, save):
                                    timeout=240000)
             ids = sorted(int(box.get_attribute("data-id")) for box in page.locator(".document-check").all())
             select(page, ids)
-            page.select_option("#answerLanguage", "en")
-            page.select_option("#queryMode", "compare")
-            page.fill("#messageInput", "Compare waiting periods.")
-            page.click("#sendBtn")
-            assert "5" in page.locator("#errPill").inner_text()
+            page.locator("#streamToggle").set_checked(stream)
+            page.fill("#messageInput", "Compare the waiting periods of these policies.")
+            with page.expect_response("**/api/v1/queries/ask") as limit:
+                page.click("#sendBtn")
+            assert limit.value.status == 422
+            assert limit.value.json()["detail"]["error"] == "comparison_limit"
+            page.locator("#errPill").filter(has_text="Select no more than 5 documents").wait_for()
+            page.wait_for_function("document.getElementById('genPill').hidden")
             record("six_document_limit", True)
             comparison = "Compare the waiting period of each selected policy."
             select(page, ids[:5])
             full = ask(page, comparison, stream)
             validate_scope(full, ids[:5])
             assert full["answer_kind"] == "answer"
+            assert full["query_mode"] == "compare" and full["answer_language"] == "en"
             assert [r["status"] for r in full["document_coverage"]] == ["evidence"] * 5
             assert {c["document_id"] for c in full["retrieved_chunks"]} == set(ids[:5])
             assert all(str(31 + i) in full["answer"] for i in range(5))
@@ -164,11 +168,11 @@ def run_workflow(browser, root, stream, report, save):
             assert ids[4] not in {c["document_id"] for c in partial["retrieved_chunks"]}
             record("controlled_partial_evidence", partial)
             page.click("#resetBtn")
-            page.select_option("#queryMode", "qa")
             select(page, ids[:1])
             prior = ask(page, "What is the waiting period?", stream)
             validate_scope(prior, ids[:1])
             assert prior["answer_kind"] == "answer" and "31" in prior["answer"]
+            assert prior["query_mode"] == "qa" and prior["answer_language"] == "en"
             followup = ask(page, "What about accidents?", stream)
             validate_scope(followup, ids[:1])
             assert followup["scope_epoch"] == prior["scope_epoch"] and followup["answer_kind"] == "answer"
@@ -180,7 +184,6 @@ def run_workflow(browser, root, stream, report, save):
             assert switched["scope_epoch"] > prior["scope_epoch"] and switched["answer_kind"] == "clarification"
             record("scope_switch", switched)
             select(page, ids[:2])
-            page.select_option("#queryMode", "compare")
             first_id = ids[0]
             deletion.fault = lambda stage: (_ for _ in ()).throw(OSError("test interruption")) if stage == "original" else None
 
@@ -219,7 +222,9 @@ def run_workflow(browser, root, stream, report, save):
 
         with serve_library(path) as (url, _, _):
             page.goto(url)
-            state.filter(has_text="Source deleted").wait_for(timeout=30000)
+            page.locator(f'[data-document-id="{ids[1]}"]').wait_for()
+            row.wait_for(state="detached")
+            assert page.request.get(f"{url}/api/v1/documents/{first_id}").json()["deletion_status"] == "deleted"
             old = history(page, url, prior["query_id"])
             assert old["answer"] == prior["answer"]
             assert old["metadata"]["retrieved_chunks"]
@@ -227,7 +232,6 @@ def run_workflow(browser, root, stream, report, save):
                 assert citation["source_status"] == "deleted" and "content" not in citation
             assert page.request.get(f"{url}/api/v1/documents/{first_id}/file").status == 410
             select(page, ids[1:2])
-            page.select_option("#queryMode", "qa")
             unaffected = ask(page, "What is the waiting period for this policy?", stream)
             validate_scope(unaffected, ids[1:2])
             assert unaffected["answer_kind"] == "answer" and "32" in unaffected["answer"]

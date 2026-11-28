@@ -55,9 +55,8 @@
   const deletedIds = new Set();
   const documentList = document.getElementById("documentList");
   const documentLibrary = documentList.closest(".document-library");
+  const uploadButton = document.getElementById("uploadButton");
   const uploadFiles = document.getElementById("uploadFiles");
-  const queryMode = document.getElementById("queryMode");
-  const answerLanguage = document.getElementById("answerLanguage");
   const scopeStatus = document.getElementById("scopeStatus");
   const modeStatus = document.getElementById("modeStatus");
 
@@ -566,7 +565,7 @@
   }
 
   function queryError(data, fallback = "queryFailed") {
-    const detail = data?.detail;
+    const detail = data?.detail ?? (data?.error === true ? data.message : undefined);
     const questionIssue = Array.isArray(detail)
       ? detail.find(issue => issue?.loc?.[0] === "body" && issue.loc[1] === "question")
       : null;
@@ -620,6 +619,7 @@
       selectedIds = next;
       libraryRenderSignature = null;
       scopeEpoch += 1;
+      showModeStatus();
       syncScope();
     }
     persistSelection();
@@ -675,8 +675,10 @@
     if (deletedIds.has(Number(currentView.document_id))) clearPdfSource();
   }
 
-  function renderLibrary() {
-    const signature = JSON.stringify([documents, selectedIds, [...deletedIds], [...pendingDeletes],
+  function renderLibrary({updateCount = false} = {}) {
+    const visibleDocuments = documents.filter(doc => doc.deletion_status !== "deleted");
+    if (updateCount) bindText(corpusMeta, "documentCount", visibleDocuments.length);
+    const signature = JSON.stringify([visibleDocuments, selectedIds, [...deletedIds], [...pendingDeletes],
       libraryPageLimit, document.documentElement.lang]);
     if (signature === libraryRenderSignature) return;
     libraryRenderSignature = signature;
@@ -684,11 +686,10 @@
     const focused = documentList.contains(document.activeElement) ? document.activeElement : null;
     const focusAttribute = focused && ["data-id", "data-preview", "data-delete"].find(name => focused.hasAttribute(name));
     const focusValue = focusAttribute && focused.getAttribute(focusAttribute);
-    documentList.innerHTML = documents.length ? documents.map(doc => {
+    documentList.innerHTML = visibleDocuments.length ? visibleDocuments.map(doc => {
       const removed = doc.deletion_status !== "none" || deletedIds.has(doc.document_id);
       const retry = doc.deletion_task_status === "failed";
-      const status = doc.deletion_status === "deleted" ? interfaceText("sourceDeleted")
-        : removed ? interfaceText("deleting", interfaceText(keyFor("deletion", doc.deletion_stage, "deletionWaiting")))
+      const status = removed ? interfaceText("deleting", interfaceText(keyFor("deletion", doc.deletion_stage, "deletionWaiting")))
         : interfaceText(keyFor("processing", doc.processing_status, "processingUnknown"));
       const details = [status];
       if (doc.page_count) details.push(interfaceText("pageCount", doc.page_count));
@@ -705,7 +706,7 @@
           ${escapeHtml(doc.name)} · #${doc.document_id}<span class="document-state">${escapeHtml(details.join(" · "))}</span>
         </label>
         <button type="button" class="btn btn-outline btn-xs" data-preview="${doc.document_id}"${removed || !doc.file_url ? " disabled" : ""}>${escapeHtml(interfaceText("preview"))}</button>
-        ${doc.deletion_status === "deleted" ? "" : `<button type="button" class="btn btn-outline btn-xs" data-delete="${doc.document_id}"${deleteDisabled ? " disabled" : ""}>${escapeHtml(interfaceText(retry ? "retryDeletion" : "deleteDocument"))}</button>`}
+        <button type="button" class="btn btn-outline btn-xs" data-delete="${doc.document_id}"${deleteDisabled ? " disabled" : ""}>${escapeHtml(interfaceText(retry ? "retryDeletion" : "deleteDocument"))}</button>
       </div>`;
     }).join("") : '<p class="library-note" data-ui-text="emptyLibrary">' + escapeHtml(interfaceText("emptyLibrary")) + '</p>';
     if (focusAttribute) {
@@ -742,9 +743,7 @@
       } else {
         changeSelection(selectedIds);
       }
-      renderLibrary();
-      const count = documents.filter(d => d.deletion_status !== "deleted").length;
-      bindText(corpusMeta, "documentCount", count);
+      renderLibrary({updateCount:true});
       bindText(document.getElementById("libraryLimits"), "loadedLimits", data.max_pages, data.upload_max_bytes);
       const notice = document.getElementById("libraryNotice");
       if (data.capacity_warning) bindText(notice, "capacityWarning", data.design_capacity);
@@ -782,6 +781,7 @@
     if (errPill.dataset.uiText === "operationError") clearError();
     pendingDeletes.add(doc.document_id);
     renderLibrary();
+    let updateCount = false;
     try {
       const res = await fetch("/api/v1/documents/" + doc.document_id, {method:"DELETE"});
       if (!res.ok) {
@@ -791,14 +791,26 @@
       }
       invalidateSources([doc.document_id]);
       changeSelection(selectedIds.filter(id => id !== doc.document_id));
-      renderLibrary();
-      await loadCorpus();
+      const current = documents.find(d => d.document_id === doc.document_id);
+      if (current) {
+        if (res.status === 200) {
+          current.deletion_status = "deleted";
+        } else if (current === doc || current.deletion_status === "none") {
+          current.deletion_status = "deleting";
+          current.deletion_task_status = "pending";
+          current.deletion_error = null;
+        }
+      }
+      pdfs = pdfs.filter(pdf => pdf.document_id !== doc.document_id);
+      if (currentView.document_id != null) populatePdfSelect(currentView.document_id);
+      updateCount = res.status === 200 && corpusMeta.dataset.uiText !== "libraryFailed";
+      void loadCorpus();
     } catch (err) {
       console.warn("Document deletion failed", err);
       showOperationError("fileResult", doc.name, "deleteFailed", []);
     } finally {
       pendingDeletes.delete(doc.document_id);
-      renderLibrary();
+      renderLibrary({updateCount});
     }
   });
 
@@ -829,9 +841,12 @@
     }
   }
 
+  uploadButton.addEventListener("click", () => uploadFiles.click());
   uploadFiles.addEventListener("change", async () => {
     const files = Array.from(uploadFiles.files || []);
+    if (!files.length) return;
     const status = document.getElementById("uploadStatus");
+    uploadButton.disabled = true;
     uploadFiles.disabled = true;
     const results = [];
     try {
@@ -866,6 +881,7 @@
       showUploadResults(status, results);
       uploadFiles.value = "";
       uploadFiles.disabled = false;
+      uploadButton.disabled = false;
     }
   });
   async function pollLibrary() { await loadCorpus(); setTimeout(pollLibrary, 1800); }
@@ -1093,7 +1109,7 @@
 
     // During stream we may pass preformatted; for final always rebuild
     const provenance = meta.document_ids ? localizedMarkup("div", "message-provenance", "messageProvenance",
-      meta.document_ids, modeKey(meta.query_mode), keyFor("answer", meta.answer_language || "auto", "answerUnknown"),
+      meta.document_ids, modeKey(meta.query_mode), keyFor("answer", meta.answer_language, "answerUnknown"),
       meta.scope_epoch ?? "—") : "";
     const content = meta.notice ? localizedMarkup("div", "message-notice", meta.notice.key, ...meta.notice.args)
       : answerContentHtml(answerText || "", meta.answer_language);
@@ -1207,9 +1223,9 @@
       if (!data || data === "[DONE]") return;
       const obj = JSON.parse(data);
       if (obj.type === "start") {
-        snapshot.resolvedAnswerLanguage = obj.answer_language;
+        snapshot.startEvent = obj;
         if (currentRequest === snapshot && snapshot.epoch === scopeEpoch) {
-          bindText(modeStatus, "modeUsed", modeKey(obj.query_mode));
+          showModeStatus(obj.query_mode);
         }
       }
       if (obj.type === "token") { full += obj.content || ""; onDelta(full); }
@@ -1246,25 +1262,24 @@
     return keyFor("mode", mode, "modeUnknown");
   }
 
-  function showSelectedMode() {
-    bindText(modeStatus, "modeSelected", modeKey(queryMode.value));
+  function showModeStatus(mode) {
+    if (mode) bindText(modeStatus, "modeUsed", modeKey(mode));
+    else bindText(modeStatus, "autoStatus");
   }
-
-  queryMode.addEventListener("change", showSelectedMode);
 
   async function handleAsk(question) {
     const q = String(question || "").trim();
     if (!q || isLoading) return;
     if (!selectedIds.length) { showOperationError("selectDocuments"); return; }
-    if (queryMode.value === "compare" && selectedIds.length > 5) { showOperationError("compareLimit", 5); return; }
     const snapshot = {
-      body:{question:q, document_ids:selectedIds.slice(), answer_language:answerLanguage.value,
-        query_mode:queryMode.value, stream:streamToggle.checked, show_sources:true, session_id:sessionId},
+      body:{question:q, document_ids:selectedIds.slice(),
+        stream:streamToggle.checked, show_sources:true, session_id:sessionId},
       document_ids:selectedIds.slice(), epoch:scopeEpoch, preparation:scopeSync, controller:new AbortController(), cancelReason:null
     };
     currentRequest = snapshot;
     abortController = snapshot.controller;
     clearError();
+    showModeStatus();
     setLoading(true, "retrieve");
     let assistantRow;
     try {
@@ -1279,7 +1294,7 @@
       setStatus("generate");
       function showStoppedAnswer(notice) {
         setAssistantBody(assistantRow, "", [], {
-          ...responseMeta(snapshot.body), answer_kind:"cancelled", notice,
+          ...responseMeta(snapshot.startEvent || snapshot.body), answer_kind:"cancelled", notice,
         });
       }
       function finish(data) {
@@ -1289,7 +1304,7 @@
           showStoppedAnswer(new QueryUiError(snapshot.cancelReason || "sourceCancelled"));
           return;
         }
-        if (snapshot.epoch === scopeEpoch) bindText(modeStatus, "modeUsed", modeKey(data.query_mode));
+        if (snapshot.epoch === scopeEpoch) showModeStatus(data.query_mode);
         setAssistantBody(assistantRow, data.answer || data.response || "",
           sourceDeleted ? [] : normalizeSources(data), responseMeta(data));
       }
@@ -1297,7 +1312,7 @@
         await askStream(snapshot, partial => {
           const body = assistantRow.querySelector(".message-body");
           if (body && currentRequest === snapshot && !snapshot.cancelReason) {
-            body.innerHTML = answerContentHtml(partial, snapshot.resolvedAnswerLanguage);
+            body.innerHTML = answerContentHtml(partial, snapshot.startEvent?.answer_language);
           }
         }, finish);
       } else { finish(await askOnce(snapshot)); }
@@ -1309,7 +1324,7 @@
       if (!stopped) showOperationError(reason.key, ...reason.args);
       if (assistantRow) {
         setAssistantBody(assistantRow, "", [], {
-          ...responseMeta(snapshot.body), answer_kind: stopped ? "cancelled" : "degraded", notice: reason,
+          ...responseMeta(snapshot.startEvent || snapshot.body), answer_kind: stopped ? "cancelled" : "degraded", notice: reason,
         });
       }
     } finally {
@@ -1335,7 +1350,7 @@
     clearPdfSource();
     setLoading(false);
     clearError();
-    showSelectedMode();
+    showModeStatus();
     messagesEl.innerHTML = "";
     messagesEl.hidden = true;
     emptyChat.hidden = false;
