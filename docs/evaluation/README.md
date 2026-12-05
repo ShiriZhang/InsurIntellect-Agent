@@ -1,4 +1,89 @@
-# 双语条款问答核对集 v1（任务 1.6）
+# Evaluation
+
+## Strata public benchmark preparation
+
+The benchmark uses the [Strata Insurance Corpus](https://huggingface.co/datasets/NikolaiSachok/strata-insurance-corpus)
+by Nikolai Sachok (CC BY 4.0). It uses synthetic insurance records. The pinned [Hugging Face revision](https://huggingface.co/datasets/NikolaiSachok/strata-insurance-corpus/commit/ec660d409e7c296a343f286d3dad8f648ffc0fbd)
+is `ec660d409e7c296a343f286d3dad8f648ffc0fbd`.
+
+1. Download `manifest.json` and `golden.jsonl` from the pinned revision. Run the following
+   command from the project root with the Hugging Face CLI installed.
+
+   ```powershell
+   hf download NikolaiSachok/strata-insurance-corpus manifest.json golden.jsonl --repo-type dataset --revision ec660d409e7c296a343f286d3dad8f648ffc0fbd --local-dir data/acceptance/strata
+   ```
+
+2. Resolve the selected Strata document IDs through `manifest.json`. Download the selected
+   English text PDFs using the same command, replacing `manifest.json golden.jsonl` with the
+   relative PDF paths from the manifest. Keep those paths under `data/acceptance/strata/`.
+   Use the manifest's SHA-256 for each PDF.
+3. Create `data/acceptance/strata/suite.json`. Record a `suite_version` and a `source` object
+   with `repository`, `revision`, `manifest_sha256`, and `golden_sha256`. Calculate the two
+   metadata file hashes from the downloaded originals. Put the PDF download list in
+   `documents`, keyed by the Strata document ID. Each entry contains `path` and `sha256`.
+   The local `source-lock.json` records the verified download inventory for `strata-v1`.
+   For the pinned revision, `manifest.json` has SHA-256
+   `a8fa1cde57b86ebd30c5e4c6b61afd7b8b67bf6b34bf69152ec54180986cf2fb` and `golden.jsonl` has
+   SHA-256 `a8642bb252e2419d3db8632d4e50320a3cc37867fa797498215e1e67850dfc7c`.
+4. Each entry in `positives` contains `id`, `question`, `scope`, `expected_terminal` (`complete`),
+   `reference_answer`, and `facts`. Each fact contains a `statement`, `conditions`, `values`
+   with `value` and `unit` where applicable, and an `evidence` list. Each evidence item contains
+   `document_id`, a one-based PDF `page`, and an exact `excerpt`. After a human checks the case
+   against the original PDFs, record `reviewer`, `conclusion` (`verified`), and the selected
+   document IDs and hashes in `review.pdf_sha256`. Record `review.case_sha256` from the JSON of
+   the validated case with `review` removed, sorted keys and unescaped Unicode, encoded as UTF-8.
+5. Add the reviewed `no_evidence` and `scope_control` cases and select the
+   `comparison_positive_ids`. A scope-control case preserves its paired positive question and
+   excludes that positive's supporting documents. Its review records the hashes of both the
+   selected and supporting PDFs. For settlement cases, the required answer is the amount paid
+   and currency. The original evidence retains the deductible wording.
+6. Freeze the final `suite.json` and save its SHA-256 as a single digest in `suite.sha256`.
+   Run `python -m scripts.run_strata_benchmark check` to verify the digest, source files,
+   mappings, annotations, and counts. The JSON summary reports 30 positives, 5 no-evidence
+   cases, 5 scope controls, and 10 comparisons for `strata-v1`. A validation error exits with a
+   nonzero status. `--sample` accepts a smaller fixture and labels the result as a sample.
+
+### Collect benchmark answers
+
+Run the collector from the repository root with the local embedding model and generation API
+configured. Give every run a new output directory.
+
+```powershell
+python -m scripts.run_strata_benchmark collect --output-dir data/acceptance/strata/runs/collection-01
+```
+
+The command validates the frozen suite, starts a fresh loopback library, uploads the PDFs,
+and records the streamed answers in `collection.json`. The report maps source document IDs and
+hashes to this run's integer document IDs. Failed or blocked cases remain in the report.
+Each completed application request keeps the ordered retrieval candidates, the selected source
+excerpts passed into generation, and the terminal event's public citation entries. The raw records
+include time to visible text, time to the terminal event, model call attempts, and provider finish
+reasons. A refusal before generation has no model call. A provider timeout or a length stop is a
+runtime failure.
+
+The collector also records the ten correct-evidence comparisons under `comparisons`, keyed by the
+same case IDs as the normal application requests. It reads the reviewed excerpts from the original
+PDFs and uses the same English streaming generation path. The reference answer and scoring rules
+stay in the suite.
+
+### Calibrate and score a saved collection
+
+Run the independent human-reviewed calibration examples with the configured generation light
+model, or pin a specific model with `--judge-model`. The calibration JSON records each expected
+and observed result, the scoring prompt fingerprint, and the scoring model parameters.
+
+```powershell
+python -m scripts.run_strata_benchmark calibrate --output data/acceptance/strata/calibration-stage3.json
+python -m scripts.run_strata_benchmark score --collection data/acceptance/strata/runs/collection-01/collection.json --calibration data/acceptance/strata/calibration-stage3.json --output-dir data/acceptance/strata/runs/scored-01
+```
+
+Use the same model for calibration and scoring. `scores.json` contains objective and semantic
+results for each planned item. `summary.md` groups results by planned count, actual evidence
+observations, and scored coverage. A valid citation on an unannotated page can support the answer
+while missing the gold-page metric. Runtime failures and indeterminate semantic judgments remain
+visible. Judge timing and provider calls are recorded separately from application generation.
+
+## 双语条款问答核对集 v1（任务 1.6）
 
 [bilingual-qa-v1.json](bilingual-qa-v1.json) 是供人工逐项评分的固定资料，绑定 task 1.5 的六份原 PDF 及清单 SHA-256；[检查报告](bilingual-qa-v1.check-report.json) 记录本次数据与实际原页锚点核对结果。资料由 Codex 阅读固定原文后编写，用户于 2026-10-26 至 2026-10-27 通过逐项卡片完成全部 54 项确认，`independent_human_review=completed`，详见[人工复核记录](bilingual-qa-v1.human-review.json)。其中一项中文问题经用户同意补充了“重疾给付何时结束”，使其与英文题等价；记录保留修订前后文本及题集哈希。此次是对展示资料和交互场景设计的复核，不是专业认证、实际模型输出评分或交互执行；真实模型及交互执行状态仍为 `not_run`。任务 1.6 完成资料准备，不代替 task 10.2、10.3 的实际验收。
 

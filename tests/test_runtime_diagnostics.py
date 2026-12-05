@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.api.endpoints import health
 from app.core.config import Settings
+from test_index_coordinator import library, publish  # noqa: F401
 
 
 def test_passive_checks_never_instantiate_model_or_provider(monkeypatch, tmp_path):
@@ -104,3 +105,24 @@ def test_restart_existing_library_can_explicitly_prepare_query_model(monkeypatch
         response = client.get("/ready")
         assert response.status_code == 200
         assert response.json()["local_embedding"]["device"] == "cpu"
+
+
+def test_health_diagnostics_handles_real_recovered_index_commit(monkeypatch, library):  # noqa: F811
+    from app.core import config
+
+    ingestion, coordinator, _ = library
+    _, commit_id = publish(library)
+    coordinator.recover()
+    cfg = Settings(_env_file=None, LOCAL_EMBEDDING_REVISION="fixed")
+    monkeypatch.setattr(config, "settings", cfg)
+    monkeypatch.setattr(health.db_manager, "health_check", AsyncMock(return_value=True))
+    app = FastAPI()
+    app.include_router(health.router)
+    app.state.document_ingestion = ingestion
+    app.state.index_coordinator = coordinator
+    with TestClient(app) as client:
+        body = client.get("/").json()
+        ready = client.get("/ready").json()
+        assert body["status"] == "degraded"
+        assert ready["index"]["commit_id"] == commit_id
+

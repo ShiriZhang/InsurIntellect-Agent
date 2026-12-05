@@ -195,7 +195,7 @@ class IndexCoordinator:
 
     def _activate(self, committed):
         self.fault("switch")
-        self.state.current = committed.id if committed else None
+        self.state.current = committed
         self.state.serving = True
 
     def _commit_version(self, previous, profile, pairs, epochs, relative, checksum, collection, candidate=None):

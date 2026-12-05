@@ -43,9 +43,11 @@ async def record_cancellation(coordinator, view, request, prepared, language, mo
 
 
 class ScopedQueryProcessor:
-    def __init__(self, embedding_factory=EmbeddingService, llm_factory=LLMService):
+    def __init__(self, embedding_factory=EmbeddingService, llm_factory=LLMService, *,
+                 observation_factory=None):
         self.embedding_factory = embedding_factory
         self.llm_factory = llm_factory
+        self.observation_factory = observation_factory
         self.embedding = None
         self._model_lock = threading.Lock()
 
@@ -91,6 +93,7 @@ class ScopedQueryProcessor:
 
     async def _process(self, db, request, *, coordinator, stream=False, lease):
         started = monotonic()
+        observation = self.observation_factory(request) if self.observation_factory else None
         names = await validate_scope(db, request)
         language = resolve_language(request.question, request.answer_language)
         prepared = await asyncio.to_thread(prepare_session, coordinator, request)
@@ -112,11 +115,17 @@ class ScopedQueryProcessor:
             answer, kind = terminal("clarification", language), "clarification"
         else:
             try:
+                retrieval_started = monotonic()
+                if observation is not None:
+                    observation.start_retrieval()
                 view = await asyncio.to_thread(coordinator.open_current_view, request.document_ids)
                 vector = await lease.wait(asyncio.wait_for(asyncio.to_thread(self._encode, effective_question, view.commit.profile), settings.CONTEXT_BUILD_TIMEOUT_SECS))
+                search_started = monotonic()
                 raw = await lease.wait(asyncio.to_thread(view.search, effective_question, vector,
                                               top_k=settings.MAX_RETRIEVED_CHUNKS,
                                               per_document=mode == "compare"))
+                if observation is not None:
+                    observation.record_retrieval(view, raw, retrieval_started, search_started)
                 eligible = citation_policy.eligible_evidence(raw, settings.SIMILARITY_THRESHOLD)
                 if mode == "compare":
                     for doc_id in request.document_ids:
@@ -167,6 +176,8 @@ class ScopedQueryProcessor:
         llm = None
         if not answer:
             llm = self.llm_factory()
+            if observation is not None:
+                observation.bind_generation(llm)
             llm.answer_language = language
             llm.require_evidence_status = True
             # UTF-8 bytes bound tokens conservatively without a remote tokenizer.

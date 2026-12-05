@@ -181,6 +181,9 @@ class LLMService:
         delay = base * (factor ** attempt_index)
         return min(delay, max_v)
 
+    async def _create_completion(self, **request):
+        return await self.client.chat.completions.create(**request)
+
     async def _request(self, messages, *, model=None, stream=False, **kwargs):
         if not self.has_credentials():
             raise GenerationAPIError("configuration" if self._client_configuration_error else "not_configured")
@@ -195,7 +198,7 @@ class LLMService:
             for attempt in range(attempts):
                 failure = None
                 try:
-                    response = await self.client.chat.completions.create(
+                    response = await self._create_completion(
                         model=model or self.model, messages=messages, stream=stream, **kwargs)
                     if stream:
                         if not hasattr(response, "__aiter__"):
